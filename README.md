@@ -55,7 +55,8 @@ Solo se muestran las fotos que están en Commons, que son siempre de licencia li
 Cada tarjeta enseña el autor (enlace a la página de la foto) y la licencia (enlace al texto
 de la licencia), como piden las licencias Creative Commons.
 
-Las respuestas se guardan 30 días en el navegador para no repetir peticiones.
+Las fotos de todas las tarjetas se piden juntas (2 peticiones por cada 25 personas)
+para no saturar a Wikimedia, y las respuestas se guardan 30 días en el navegador.
 Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
 
 Las películas siguen con emojis: sus pósteres tienen derechos de autor y no son libres.

@@ -1,6 +1,6 @@
 // Fotos con licencia libre desde Wikimedia Commons, con su atribución.
 //
-// Cómo funciona, en dos preguntas a Wikimedia:
+// Cómo funciona, en dos preguntas a Wikimedia (para todas las personas a la vez):
 //   1. A la Wikipedia: "¿qué foto usa el artículo de esta persona?"  → nombre del archivo
 //   2. A Commons:      "¿quién hizo esa foto y con qué licencia?"   → URL, autor, licencia
 // Si el archivo NO está en Commons (p. ej. una imagen con derechos reservados
@@ -12,7 +12,7 @@ const ANCHO = 400; // píxeles de la miniatura
 const CADUCIDAD_MS = 30 * 24 * 60 * 60 * 1000; // guardamos la respuesta 30 días
 const PREFIJO = "cinecards:foto:";
 
-const enCurso = new Map(); // evita pedir dos veces la misma foto a la vez
+const TAMANO_LOTE = 25; // personas por petición: pocas peticiones, como pide Wikimedia
 
 async function consultar(api, parametros) {
   const url = `${api}?${new URLSearchParams({ format: "json", formatversion: "2", origin: "*", ...parametros })}`;
@@ -26,51 +26,92 @@ function textoPlano(html = "") {
   return new DOMParser().parseFromString(html, "text/html").body.textContent.trim().replace(/\s+/g, " ");
 }
 
-async function pedirAWikimedia(tituloWiki) {
-  // 1) Archivo principal del artículo de Wikipedia
-  const wiki = await consultar(WIKIPEDIA, {
-    action: "query", prop: "pageimages", piprop: "name", redirects: "1", titles: tituloWiki,
-  });
-  const archivo = wiki.query?.pages?.[0]?.pageimage;
-  if (!archivo) return null;
-
-  // 2) Datos del archivo en Commons (solo existen si la foto es libre)
-  const commons = await consultar(COMMONS, {
-    action: "query", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: String(ANCHO), titles: `File:${archivo}`,
-  });
-  const pagina = commons.query?.pages?.[0];
-  const info = pagina?.imageinfo?.[0];
-  if (!info || pagina.missing) return null;
-
-  const meta = info.extmetadata ?? {};
-  const licencia = meta.LicenseShortName?.value;
-  if (!licencia) return null; // sin licencia clara, mejor no mostrarla
-
-  return {
-    url: info.thumburl ?? info.url,
-    pagina: info.descriptionurl,       // página del archivo en Commons
-    autor: textoPlano(meta.Artist?.value) || "Autor desconocido",
-    licencia: textoPlano(licencia),
-    licenciaUrl: meta.LicenseUrl?.value ?? null,
+// Wikimedia cambia un poco los títulos que le mandamos ("Bong_Joon_Ho" → "Bong Joon Ho",
+// redirecciones…) y nos dice cómo en "normalized" y "redirects". Esto deshace el camino.
+function traductor(query) {
+  const cambios = new Map([...(query.normalized ?? []), ...(query.redirects ?? [])].map((c) => [c.from, c.to]));
+  return (titulo) => {
+    let t = titulo;
+    for (let i = 0; i < 3 && cambios.has(t); i++) t = cambios.get(t);
+    return t;
   };
 }
 
+// Pide las fotos de VARIAS personas con solo dos peticiones. Devuelve Map título → foto (o null).
+async function pedirLote(titulos) {
+  // 1) Archivo principal del artículo de cada persona en la Wikipedia
+  const wiki = await consultar(WIKIPEDIA, {
+    action: "query", prop: "pageimages", piprop: "name", pilimit: "50", redirects: "1", titles: titulos.join("|"),
+  });
+  const finalWiki = traductor(wiki.query ?? {});
+  const archivoDe = new Map((wiki.query?.pages ?? []).map((p) => [p.title, p.pageimage]));
+  const archivos = [...new Set(titulos.map((t) => archivoDe.get(finalWiki(t))).filter(Boolean))];
+
+  // 2) Autor y licencia de cada archivo en Commons (solo existen si la foto es libre)
+  const fotoDe = new Map();
+  if (archivos.length) {
+    const commons = await consultar(COMMONS, {
+      action: "query", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: String(ANCHO),
+      titles: archivos.map((a) => `File:${a}`).join("|"),
+    });
+    const finalCommons = traductor(commons.query ?? {});
+    const paginas = new Map((commons.query?.pages ?? []).map((p) => [p.title, p]));
+    for (const archivo of archivos) {
+      const pagina = paginas.get(finalCommons(`File:${archivo}`));
+      const info = pagina?.imageinfo?.[0];
+      const meta = info?.extmetadata ?? {};
+      const licencia = meta.LicenseShortName?.value;
+      if (!info || pagina.missing || !licencia) continue; // sin licencia clara, mejor no mostrarla
+      fotoDe.set(archivo, {
+        url: info.thumburl ?? info.url,
+        pagina: info.descriptionurl, // página del archivo en Commons
+        autor: textoPlano(meta.Artist?.value) || "Autor desconocido",
+        licencia: textoPlano(licencia),
+        licenciaUrl: meta.LicenseUrl?.value ?? null,
+      });
+    }
+  }
+  return new Map(titulos.map((t) => [t, fotoDe.get(archivoDe.get(finalWiki(t))) ?? null]));
+}
+
+// ---------- Cola: junta las peticiones de todas las tarjetas que se dibujan a la vez ----------
+const enCurso = new Map();  // título → promesa (evita pedir dos veces lo mismo)
+const enCola = new Map();   // título → función que entrega el resultado
+let colaProgramada = false;
+
+async function vaciarCola() {
+  colaProgramada = false;
+  const pendientes = [...enCola.entries()];
+  enCola.clear();
+  for (let i = 0; i < pendientes.length; i += TAMANO_LOTE) {
+    const lote = pendientes.slice(i, i + TAMANO_LOTE);
+    try {
+      const resultados = await pedirLote(lote.map(([t]) => t));
+      for (const [titulo, entregar] of lote) {
+        const foto = resultados.get(titulo);
+        localStorage.setItem(PREFIJO + titulo, JSON.stringify({ fecha: Date.now(), foto }));
+        entregar(foto);
+      }
+    } catch {
+      lote.forEach(([, entregar]) => entregar(null)); // sin conexión o error: se queda la bandera
+    }
+  }
+}
+
 export function buscarFoto(tituloWiki) {
-  const clave = PREFIJO + tituloWiki;
   try {
-    const guardada = JSON.parse(localStorage.getItem(clave));
+    const guardada = JSON.parse(localStorage.getItem(PREFIJO + tituloWiki));
     if (guardada && Date.now() - guardada.fecha < CADUCIDAD_MS) return Promise.resolve(guardada.foto);
   } catch { /* caché rota: la pedimos de nuevo */ }
 
   if (!enCurso.has(tituloWiki)) {
-    const promesa = pedirAWikimedia(tituloWiki)
-      .then((foto) => {
-        localStorage.setItem(clave, JSON.stringify({ fecha: Date.now(), foto }));
-        return foto;
-      })
-      .catch(() => null) // sin conexión o error: la tarjeta se queda con la bandera
+    const promesa = new Promise((entregar) => enCola.set(tituloWiki, entregar))
       .finally(() => enCurso.delete(tituloWiki));
     enCurso.set(tituloWiki, promesa);
+    if (!colaProgramada) {
+      colaProgramada = true;
+      setTimeout(vaciarCola, 0); // espera a que todas las tarjetas pidan su foto
+    }
   }
   return enCurso.get(tituloWiki);
 }
