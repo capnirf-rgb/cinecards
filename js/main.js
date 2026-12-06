@@ -1,6 +1,7 @@
 // Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca el quiz.
 import { iniciarQuiz } from "./quiz.js";
 import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
+import { ponerFoto } from "./fotos.js";
 
 async function cargarDatos() {
   const respuesta = await fetch("data/cinecards.json");
@@ -21,15 +22,23 @@ function activarPestanas() {
 }
 
 // ---------- Tarjetas ----------
+// La tarjeta es un <div> con rol de botón (y no un <button>) para que
+// pueda llevar dentro los enlaces de la atribución de la foto.
 function crearTarjeta(frente, trasera) {
-  const tarjeta = document.createElement("button");
+  const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
+  tarjeta.tabIndex = 0;
+  tarjeta.setAttribute("role", "button");
   tarjeta.innerHTML = `
     <div class="tarjeta-interior">
       <div class="cara frontal">${frente}<span class="pista">Toca para voltear</span></div>
       <div class="cara trasera">${trasera}</div>
     </div>`;
-  tarjeta.addEventListener("click", () => tarjeta.classList.toggle("volteada"));
+  const voltear = () => tarjeta.classList.toggle("volteada");
+  tarjeta.addEventListener("click", voltear);
+  tarjeta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); voltear(); }
+  });
   return tarjeta;
 }
 
@@ -38,14 +47,17 @@ function listaObras(obras) {
 }
 
 function tarjetaPersona(p) {
-  const frente = `<div class="icono-grande">${p.bandera}</div><h3>${p.nombre}</h3>`;
+  // Mientras llega la foto (o si no hay), se ve la bandera en grande.
+  const frente = `<div class="foto-hueco"><div class="icono-grande">${p.bandera}</div></div><h3>${p.nombre}</h3>`;
   const trasera = `
     <h3>${p.nombre}</h3>
     <p class="dato"><strong>País:</strong> ${p.bandera} ${p.pais}</p>
     <p class="dato"><strong>Nació en:</strong> ${p.nacimiento}</p>
     <p class="dato"><strong>Obras clave:</strong></p>
     ${listaObras(p.obras)}`;
-  return crearTarjeta(frente, trasera);
+  const tarjeta = crearTarjeta(frente, trasera);
+  ponerFoto(tarjeta, p); // no esperamos: la foto aparece cuando llegue
+  return tarjeta;
 }
 
 function tarjetaPelicula(f) {

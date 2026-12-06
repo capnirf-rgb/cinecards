@@ -23,7 +23,8 @@ cinecards/
 └── js/
     ├── main.js         ← carga el JSON, dibuja las tarjetas, maneja las pestañas y el nivel
     ├── quiz.js         ← crea las preguntas y lleva la ronda
-    └── progreso.js     ← guarda nivel y puntos en el navegador (localStorage)
+    ├── progreso.js     ← guarda nivel y puntos en el navegador (localStorage)
+    └── fotos.js        ← busca fotos libres en Wikimedia Commons y su atribución
 ```
 
 ## Añadir contenido
@@ -44,3 +45,17 @@ artículo en la Wikipedia en inglés). Cada película lleva `titulo`, `anio`,
 Los puntos totales, las rondas jugadas y la mejor ronda de cada nivel se guardan
 en el navegador. Se pueden borrar desde la pantalla de resultado del quiz.
 Los valores de la tabla se cambian en `js/progreso.js`.
+
+## Fotos
+
+Las fotos de directores y actores vienen de **Wikimedia Commons** (sin clave ni registro).
+Para cada persona, `js/fotos.js` pregunta a la Wikipedia qué foto usa su artículo
+(campo `wiki` del JSON) y luego pregunta a Commons quién la hizo y con qué licencia.
+Solo se muestran las fotos que están en Commons, que son siempre de licencia libre.
+Cada tarjeta enseña el autor (enlace a la página de la foto) y la licencia (enlace al texto
+de la licencia), como piden las licencias Creative Commons.
+
+Las respuestas se guardan 30 días en el navegador para no repetir peticiones.
+Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
+
+Las películas siguen con emojis: sus pósteres tienen derechos de autor y no son libres.
