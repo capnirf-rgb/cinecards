@@ -97,8 +97,33 @@ function aplicarNivel(datos, nivel) {
   iniciarQuiz(document.getElementById("quiz"), datos, nivel, pintarMarcador);
 }
 
+// ---------- App instalable ----------
+// El service worker (sw.js) guarda la app para que funcione sin internet.
+function prepararInstalacion() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* sin service worker, la app sigue funcionando */ });
+  }
+  // Android/Chrome avisan cuando la app se puede instalar: entonces enseñamos el botón.
+  const boton = document.getElementById("instalar");
+  let aviso = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    aviso = e;
+    boton.hidden = false;
+  });
+  boton.addEventListener("click", async () => {
+    if (!aviso) return;
+    aviso.prompt();
+    await aviso.userChoice;
+    aviso = null;
+    boton.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { boton.hidden = true; });
+}
+
 // ---------- Arranque ----------
 activarPestanas();
+prepararInstalacion();
 cargarDatos()
   .then((datos) => {
     const progreso = leerProgreso();

@@ -18,6 +18,9 @@ Y abre http://localhost:8000 en el navegador.
 ```
 cinecards/
 ├── index.html          ← la página: cabecera, pestañas y huecos vacíos
+├── manifest.webmanifest ← nombre, colores e iconos de la app instalable
+├── sw.js               ← guarda la app en el móvil para usarla sin internet
+├── icons/              ← icono de la app en varios tamaños
 ├── css/estilos.css     ← colores, tarjetas que se voltean, botones del quiz
 ├── data/cinecards.json ← TODOS los datos (directores, actores, películas)
 └── js/
@@ -60,3 +63,17 @@ para no saturar a Wikimedia, y las respuestas se guardan 30 días en el navegado
 Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
 
 Las películas siguen con emojis: sus pósteres tienen derechos de autor y no son libres.
+
+## App instalable y sin conexión
+
+CineCards es una app web instalable:
+- **Android (Chrome):** aparece el botón «📲 Instalar app» en la cabecera,
+  o en el menú ⋮ → «Instalar aplicación».
+- **iPhone (Safari):** botón Compartir → «Añadir a pantalla de inicio».
+
+Después de abrirla una vez con internet, funciona sin conexión: tarjetas, quiz
+y las fotos que ya hayas visto. Si cambias la lista de archivos de `sw.js`,
+sube el número de `VERSION` en ese archivo.
+
+Para instalarla hace falta abrirla desde una dirección https, por ejemplo
+GitHub Pages: Settings → Pages → Branch `main`, carpeta `/ (root)` → Save.

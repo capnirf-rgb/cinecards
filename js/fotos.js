@@ -138,6 +138,7 @@ export async function ponerFoto(tarjeta, persona) {
 
   const hueco = tarjeta.querySelector(".foto-hueco");
   const img = document.createElement("img");
+  img.crossOrigin = "anonymous"; // así el service worker puede comprobar que la foto llegó bien
   img.src = foto.url;
   img.alt = `Foto de ${persona.nombre}`;
   img.loading = "lazy";
