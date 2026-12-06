@@ -1,6 +1,8 @@
 // Quiz de opción múltiple. Genera preguntas a partir de los datos del JSON.
+import { NIVELES, leerProgreso, registrarRonda, borrarProgreso } from "./progreso.js";
 
 const PREGUNTAS_POR_RONDA = 10;
+let reloj = null; // temporizador del nivel Difícil
 
 // ---------- Utilidades ----------
 const barajar = (lista) => {
@@ -81,7 +83,9 @@ function crearRonda(datos, config) {
 }
 
 // ---------- Interfaz ----------
-export function iniciarQuiz(contenedor, datos, config = { opciones: 4, puntosPorAcierto: 10, nivelMax: 3 }) {
+// nivel: "facil" | "medio" | "dificil"; alCambiarPuntos avisa al marcador de la cabecera.
+export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}) {
+  const config = NIVELES[nivel];
   let ronda, indice, puntos, aciertos;
 
   function empezar() {
@@ -97,7 +101,8 @@ export function iniciarQuiz(contenedor, datos, config = { opciones: 4, puntosPor
     contenedor.innerHTML = `
       <div class="quiz-caja">
         <div class="quiz-cabecera">
-          <span>Pregunta ${indice + 1} de ${ronda.length}</span>
+          <span>${config.nombre} · Pregunta ${indice + 1} de ${ronda.length}</span>
+          ${config.segundos ? `<span class="reloj">⏱️ ${config.segundos}s</span>` : ""}
           <span>Puntos: ${puntos}</span>
         </div>
         <p class="quiz-pregunta">${p.texto}</p>
@@ -112,9 +117,25 @@ export function iniciarQuiz(contenedor, datos, config = { opciones: 4, puntosPor
       boton.addEventListener("click", () => responder(texto));
       caja.append(boton);
     });
+    if (config.segundos) arrancarReloj(config.segundos);
+  }
+
+  function arrancarReloj(segundos) {
+    clearInterval(reloj);
+    let quedan = segundos;
+    reloj = setInterval(() => {
+      quedan--;
+      const marca = contenedor.querySelector(".reloj");
+      if (marca) {
+        marca.textContent = `⏱️ ${quedan}s`;
+        marca.classList.toggle("urgente", quedan <= 5);
+      }
+      if (quedan <= 0) responder(null); // se acabó el tiempo: cuenta como fallo
+    }, 1000);
   }
 
   function responder(elegida) {
+    clearInterval(reloj);
     const p = ronda[indice];
     const acierto = elegida === p.correcta;
     if (acierto) {
@@ -126,6 +147,10 @@ export function iniciarQuiz(contenedor, datos, config = { opciones: 4, puntosPor
       if (b.textContent === p.correcta) b.classList.add("correcta");
       else if (b.textContent === elegida) b.classList.add("incorrecta");
     });
+    if (elegida === null) {
+      const marca = contenedor.querySelector(".reloj");
+      if (marca) marca.textContent = "⏱️ ¡Tiempo!";
+    }
     const siguiente = document.createElement("button");
     siguiente.className = "boton";
     siguiente.textContent = indice + 1 < ronda.length ? "Siguiente →" : "Ver resultado";
@@ -137,14 +162,30 @@ export function iniciarQuiz(contenedor, datos, config = { opciones: 4, puntosPor
   }
 
   function mostrarResultado() {
+    const { progreso, esRecord } = registrarRonda(nivel, puntos);
+    alCambiarPuntos(progreso);
+    const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>${progreso.mejorRonda[clave]} pts</td></tr>`;
     contenedor.innerHTML = `
       <div class="quiz-caja resultado">
-        <p>¡Ronda terminada!</p>
+        <p>¡Ronda terminada! (${config.nombre})</p>
         <p class="grande">${aciertos} / ${ronda.length}</p>
         <p>Has sumado <strong>${puntos}</strong> puntos.</p>
-        <button class="boton">Jugar otra vez</button>
+        ${esRecord ? `<p class="record">🏆 ¡Nuevo récord en ${config.nombre}!</p>` : ""}
+        <table class="tabla-progreso">
+          <tr><td>Puntos totales</td><td>${progreso.puntosTotales} pts</td></tr>
+          <tr><td>Rondas jugadas</td><td>${progreso.rondasJugadas}</td></tr>
+          ${Object.keys(NIVELES).map(fila).join("")}
+        </table>
+        <button class="boton">Jugar otra vez</button><br>
+        <button class="enlace">Borrar mi progreso</button>
       </div>`;
     contenedor.querySelector(".boton").addEventListener("click", empezar);
+    contenedor.querySelector(".enlace").addEventListener("click", () => {
+      if (!confirm("¿Seguro que quieres borrar todos tus puntos?")) return;
+      borrarProgreso();
+      alCambiarPuntos(leerProgreso());
+      empezar();
+    });
   }
 
   empezar();

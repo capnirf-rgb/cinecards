@@ -1,5 +1,6 @@
 // Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca el quiz.
 import { iniciarQuiz } from "./quiz.js";
+import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
 
 async function cargarDatos() {
   const respuesta = await fetch("data/cinecards.json");
@@ -57,22 +58,46 @@ function tarjetaPelicula(f) {
   return crearTarjeta(frente, trasera);
 }
 
-function dibujarTarjetas(datos) {
+// Muestra solo lo que corresponde al nivel elegido (Fácil = nivel 1, Medio = 1 y 2, Difícil = todo).
+function dibujarTarjetas(datos, nivel) {
+  const nivelMax = NIVELES[nivel].nivelMax;
   const pintar = (vista, lista, crear) => {
     const rejilla = document.querySelector(`#vista-${vista} .rejilla`);
-    rejilla.replaceChildren(...lista.map(crear));
+    rejilla.replaceChildren(...lista.filter((x) => x.nivel <= nivelMax).map(crear));
   };
   pintar("directores", datos.directores, tarjetaPersona);
   pintar("actores", datos.actores, tarjetaPersona);
   pintar("peliculas", datos.peliculas, tarjetaPelicula);
 }
 
+// ---------- Nivel y marcador ----------
+function pintarMarcador(progreso) {
+  document.getElementById("marcador").textContent = `🏅 ${progreso.puntosTotales} pts`;
+}
+
+function aplicarNivel(datos, nivel) {
+  document.querySelectorAll(".nivel").forEach((b) => {
+    const activo = b.dataset.nivel === nivel;
+    b.classList.toggle("activo", activo);
+    b.setAttribute("aria-checked", activo);
+  });
+  dibujarTarjetas(datos, nivel);
+  iniciarQuiz(document.getElementById("quiz"), datos, nivel, pintarMarcador);
+}
+
 // ---------- Arranque ----------
 activarPestanas();
 cargarDatos()
   .then((datos) => {
-    dibujarTarjetas(datos);
-    iniciarQuiz(document.getElementById("quiz"), datos);
+    const progreso = leerProgreso();
+    pintarMarcador(progreso);
+    aplicarNivel(datos, progreso.nivel);
+    document.querySelectorAll(".nivel").forEach((boton) =>
+      boton.addEventListener("click", () => {
+        cambiarNivel(boton.dataset.nivel);
+        aplicarNivel(datos, boton.dataset.nivel);
+      })
+    );
   })
   .catch((error) => {
     document.querySelector("main").innerHTML =
