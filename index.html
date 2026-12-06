@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineCards</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 CineCards</h1>
+    <p class="lema">Aprende quién es quién en el cine</p>
+  </header>
+
+  <nav class="pestanas" role="tablist">
+    <button class="pestana activa" data-vista="directores" role="tab">Directores</button>
+    <button class="pestana" data-vista="actores" role="tab">Actores</button>
+    <button class="pestana" data-vista="peliculas" role="tab">Películas</button>
+    <button class="pestana" data-vista="quiz" role="tab">Quiz</button>
+  </nav>
+
+  <main>
+    <section id="vista-directores" class="vista activa"><div class="rejilla"></div></section>
+    <section id="vista-actores" class="vista"><div class="rejilla"></div></section>
+    <section id="vista-peliculas" class="vista"><div class="rejilla"></div></section>
+    <section id="vista-quiz" class="vista"><div id="quiz"></div></section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

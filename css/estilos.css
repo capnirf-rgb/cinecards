@@ -1,0 +1,89 @@
+:root {
+  --fondo: #14121a;
+  --panel: #1f1c28;
+  --panel-2: #2a2635;
+  --texto: #f3eee6;
+  --suave: #a9a3b5;
+  --acento: #f5b942;
+  --bien: #4cc38a;
+  --mal: #e5604d;
+  --radio: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+header { text-align: center; padding: 1.5rem 1rem 0.5rem; }
+header h1 { margin: 0; font-size: 2rem; }
+.lema { margin: 0.25rem 0 0; color: var(--suave); }
+
+.pestanas {
+  display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;
+  padding: 1rem; position: sticky; top: 0; background: var(--fondo); z-index: 5;
+}
+.pestana {
+  background: var(--panel); color: var(--texto); border: 1px solid var(--panel-2);
+  padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 1rem; cursor: pointer;
+}
+.pestana.activa { background: var(--acento); color: #1a1408; border-color: var(--acento); font-weight: 600; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 3rem; }
+.vista { display: none; }
+.vista.activa { display: block; }
+
+/* ---------- Tarjetas que se voltean ---------- */
+.rejilla {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.tarjeta {
+  perspective: 1000px; height: 300px; cursor: pointer;
+  background: none; border: none; padding: 0; color: inherit; font: inherit; text-align: center;
+}
+.tarjeta-interior {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.5s; transform-style: preserve-3d;
+}
+.tarjeta.volteada .tarjeta-interior { transform: rotateY(180deg); }
+.cara {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: var(--radio); background: var(--panel); border: 1px solid var(--panel-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1rem; gap: 0.5rem; overflow: hidden;
+}
+.cara.trasera { transform: rotateY(180deg); background: var(--panel-2); justify-content: flex-start; }
+.icono-grande { font-size: 3.5rem; line-height: 1; }
+.cara h3 { margin: 0; font-size: 1.1rem; }
+.pista { color: var(--suave); font-size: 0.8rem; }
+.dato { margin: 0; font-size: 0.9rem; }
+.dato strong { color: var(--acento); }
+.lista-obras { margin: 0.25rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.lista-obras li { padding: 0.15rem 0; }
+
+/* ---------- Quiz ---------- */
+#quiz { max-width: 620px; margin: 0 auto; }
+.quiz-caja { background: var(--panel); border-radius: var(--radio); padding: 1.5rem; border: 1px solid var(--panel-2); }
+.quiz-cabecera { display: flex; justify-content: space-between; color: var(--suave); font-size: 0.9rem; margin-bottom: 1rem; }
+.quiz-pregunta { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.quiz-visual { font-size: 3rem; text-align: center; margin: 0.5rem 0 1rem; }
+.opciones { display: grid; gap: 0.6rem; }
+.opcion {
+  background: var(--panel-2); color: var(--texto); border: 2px solid transparent;
+  padding: 0.8rem 1rem; border-radius: 10px; font-size: 1rem; text-align: left; cursor: pointer;
+}
+.opcion:hover:not(:disabled) { border-color: var(--acento); }
+.opcion.correcta { background: var(--bien); color: #06140d; }
+.opcion.incorrecta { background: var(--mal); color: #1b0703; }
+.opcion:disabled { cursor: default; }
+.boton {
+  margin-top: 1rem; background: var(--acento); color: #1a1408; border: none;
+  padding: 0.75rem 1.4rem; border-radius: 999px; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.resultado { text-align: center; }
+.resultado .grande { font-size: 3rem; margin: 0.5rem 0; }
