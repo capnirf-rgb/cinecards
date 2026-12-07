@@ -149,3 +149,5 @@ footer a { color: var(--acento); }
 .insignia-bandera { white-space: nowrap; }
 .foto-hueco.dibujo img { object-position: center; }
 .referente { margin-top: 0.5rem; font-style: italic; color: var(--suave); }
+/* Los dibujos son 4:3: el hueco toma esa forma para que se vean enteros */
+.foto-hueco.con-foto.dibujo { height: auto; aspect-ratio: 4 / 3; }
