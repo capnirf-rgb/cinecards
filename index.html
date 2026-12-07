@@ -17,6 +17,7 @@
 <body>
   <header>
     <button id="sonido" class="boton-sonido" aria-label="Sonido"></button>
+    <button id="comentar-arriba" class="boton-sonido boton-comentar" aria-label="Sugerir mejoras" title="Sugerir mejoras">💬</button>
     <h1>🎬 CineCards</h1>
     <p class="lema">Aprende quién es quién en el cine</p>
     <div class="barra-nivel">
@@ -44,11 +45,28 @@
     <section id="vista-quiz" class="vista"><div id="quiz"></div></section>
   </main>
 
+  <div class="sugerir">
+    <button id="abrir-comentarios" class="boton">💬 Sugerir mejoras</button>
+  </div>
+
+  <dialog id="comentarios" class="dialogo">
+    <h2>💬 Sugerir mejoras</h2>
+    <p>¿Qué le cambiarías o agregarías a CineCards?</p>
+    <div class="temas filtros-envolver"></div>
+    <textarea rows="5" maxlength="1500" placeholder="Escribe aquí tu comentario…"></textarea>
+    <div class="acciones">
+      <button class="boton por-whatsapp">Enviar por WhatsApp</button>
+      <button class="boton secundario por-otra">Otra app</button>
+      <button class="enlace cerrar">Cancelar</button>
+    </div>
+    <p class="nota">Se abre WhatsApp con tu mensaje listo: elige el chat y envíalo.</p>
+  </dialog>
+
   <footer>
     Fotos de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>,
     cada una con su autor y licencia en la propia tarjeta. Los pósteres de películas tienen derechos
     de autor, por eso las películas llevan dibujos originales.
-    <br><a href="privacidad.html">Política de privacidad</a>
+    <br><a href="privacidad.html">Política de privacidad</a> · <span id="version"></span>
   </footer>
 
   <script type="module" src="js/main.js"></script>

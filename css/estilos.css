@@ -127,6 +127,7 @@ footer a { color: var(--acento); }
 }
 .boton-instalar[hidden] { display: none; }
 header { position: relative; }
+.boton-comentar { right: auto !important; left: .8rem; }
 .boton-sonido {
   position: absolute; top: .8rem; right: .8rem;
   color: inherit;
@@ -171,3 +172,25 @@ header { position: relative; }
 }
 .filtro.activo { background: var(--texto); color: var(--fondo); border-color: var(--texto); font-weight: 600; }
 .filtro-num { opacity: 0.6; font-size: 0.78rem; }
+
+/* ---------- Sugerir mejoras ---------- */
+.sugerir { text-align: center; padding: 1.5rem 1rem 0.5rem; }
+.dialogo {
+  background: var(--panel); color: var(--texto); border: 1px solid var(--panel-2);
+  border-radius: var(--radio); width: min(92vw, 480px); padding: 1.2rem;
+}
+.dialogo::backdrop { background: rgba(0, 0, 0, 0.6); }
+.dialogo h2 { margin: 0 0 .3rem; font-size: 1.3rem; }
+.dialogo p { margin: .3rem 0 .8rem; color: var(--suave); }
+.filtros-envolver { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.dialogo textarea {
+  width: 100%; background: var(--fondo); color: var(--texto); border: 1px solid var(--panel-2);
+  border-radius: 10px; padding: .7rem; font: inherit; resize: vertical;
+}
+.dialogo .acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.dialogo .acciones .boton { margin-top: .6rem; }
+.boton.secundario { background: var(--panel-2); color: var(--texto); }
+.boton[hidden] { display: none; }
+.dialogo .nota { font-size: .8rem; margin-top: .8rem; }
+.dialogo .filtro { background: var(--panel-2); white-space: normal; }
+.dialogo .filtro.activo { background: var(--texto); }

@@ -1,0 +1,70 @@
+// Botón "Sugerir mejoras": arma un mensaje y lo manda por WhatsApp (u otra app).
+// No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
+import { sonar } from "./sonidos.js";
+
+export const VERSION_APP = "v12";
+
+const TEMAS = ["🐞 Algo no funciona", "💡 Idea nueva", "🎬 Falta una persona o película", "🎨 Diseño o sonidos", "💬 Otro"];
+
+export function prepararComentarios() {
+  const dialogo = document.getElementById("comentarios");
+  const texto = dialogo.querySelector("textarea");
+  const temas = dialogo.querySelector(".temas");
+  let tema = TEMAS[0];
+
+  temas.innerHTML = "";
+  TEMAS.forEach((t) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "filtro" + (t === tema ? " activo" : "");
+    b.textContent = t;
+    b.addEventListener("click", () => {
+      tema = t;
+      temas.querySelectorAll(".filtro").forEach((x) => x.classList.toggle("activo", x === b));
+      sonar("toque");
+    });
+    temas.append(b);
+  });
+
+  const mensaje = () => {
+    const pestana = document.querySelector(".pestana.activa")?.textContent.trim() ?? "";
+    return [
+      "📝 Comentario sobre CineCards",
+      `Tema: ${tema}`,
+      "",
+      texto.value.trim(),
+      "",
+      `(Versión ${VERSION_APP} · ${pestana} · pantalla ${screen.width}×${screen.height})`,
+    ].join("\n");
+  };
+
+  const listo = () => {
+    if (!texto.value.trim()) { texto.focus(); texto.placeholder = "Escribe tu comentario primero 🙂"; return false; }
+    return true;
+  };
+
+  const abrir = () => { sonar("pasar"); dialogo.showModal(); };
+  document.getElementById("abrir-comentarios").addEventListener("click", abrir);
+  document.getElementById("comentar-arriba").addEventListener("click", abrir);
+  dialogo.querySelector(".cerrar").addEventListener("click", () => dialogo.close());
+
+  dialogo.querySelector(".por-whatsapp").addEventListener("click", () => {
+    if (!listo()) return;
+    window.open(`https://wa.me/?text=${encodeURIComponent(mensaje())}`, "_blank", "noopener");
+    texto.value = "";
+    dialogo.close();
+  });
+
+  const otra = dialogo.querySelector(".por-otra");
+  if (!navigator.share) otra.hidden = true;
+  otra.addEventListener("click", async () => {
+    if (!listo()) return;
+    try {
+      await navigator.share({ text: mensaje() });
+      texto.value = "";
+      dialogo.close();
+    } catch { /* la persona canceló */ }
+  });
+
+  document.getElementById("version").textContent = `CineCards ${VERSION_APP}`;
+}

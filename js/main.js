@@ -3,6 +3,7 @@ import { iniciarQuiz } from "./quiz.js";
 import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
+import { prepararComentarios } from "./comentarios.js";
 
 async function cargarDatos() {
   const respuesta = await fetch("data/cinecards.json");
@@ -197,6 +198,7 @@ function prepararInstalacion() {
 activarPestanas();
 prepararInstalacion();
 prepararSonido();
+prepararComentarios();
 
 // ---------- Botón de sonido ----------
 function prepararSonido() {
