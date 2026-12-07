@@ -23,14 +23,20 @@ function armarOpciones(correcta, candidatos, cantidad) {
 }
 
 // ---------- Tipos de pregunta ----------
+// En las preguntas de país solo salen cineastas de fuera de Estados Unidos (es lo interesante);
+// si en un nivel no hubiera ninguno, se usan todos.
+const deFuera = (personas) => {
+  const fuera = personas.filter((p) => p.pais !== "Estados Unidos");
+  return fuera.length ? fuera : personas;
+};
 // Cada generador recibe los datos (ya filtrados) y devuelve { texto, visual, correcta, candidatos }.
 const generadores = {
   paisDirector: ({ directores }, todos) => {
-    const d = azar(directores);
+    const d = azar(deFuera(directores));
     return { texto: `¿De qué país es ${d.nombre}?`, visual: "🌍", correcta: d.pais, candidatos: todos.paises };
   },
   paisActor: ({ actores }, todos) => {
-    const a = azar(actores);
+    const a = azar(deFuera(actores));
     return { texto: `¿De qué país es ${a.nombre}?`, visual: "🌍", correcta: a.pais, candidatos: todos.paises };
   },
   quienDirigio: ({ peliculas }, todos) => {
