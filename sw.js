@@ -7,13 +7,14 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v7";
+const VERSION = "v8";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
 const ARCHIVOS_APP = [
   "./",
   "index.html",
+  "privacidad.html",
   "manifest.webmanifest",
   "css/estilos.css",
   "js/main.js",
