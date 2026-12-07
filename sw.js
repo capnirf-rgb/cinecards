@@ -1,13 +1,13 @@
 // Service worker: guarda la app en el móvil para que funcione sin internet.
 //
-// - Archivos de la app (HTML, CSS, JS, JSON, iconos): se guardan al instalar.
-//   Al abrir la app se muestra la copia guardada al instante y, si hay internet,
-//   se descarga la versión nueva por detrás para la próxima vez.
+// - Archivos de la app (HTML, CSS, JS, JSON, iconos, dibujos): se guardan al instalar.
+//   Al abrir la app se pide siempre la versión más nueva; la copia guardada solo
+//   se usa sin internet (o si la red tarda más de 3 segundos).
 // - Fotos de Wikimedia: se guardan la primera vez que se ven y luego salen de la copia.
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -47,7 +47,9 @@ const ARCHIVOS_APP = [
 ];
 
 self.addEventListener("install", (evento) => {
-  evento.waitUntil(caches.open(CACHE_APP).then((cache) => cache.addAll(ARCHIVOS_APP)));
+  evento.waitUntil(caches.open(CACHE_APP).then((cache) =>
+    cache.addAll(ARCHIVOS_APP.map((url) => new Request(url, { cache: "reload" })))
+  ));
   self.skipWaiting();
 });
 
@@ -76,22 +78,29 @@ self.addEventListener("fetch", (evento) => {
   // js/fotos.js ya guarda sus respuestas en el navegador.
 });
 
-// Responde con la copia guardada y, a la vez, pide la versión nueva para la próxima vez.
+// Primero intenta traer la versión más nueva del servidor (así los cambios se ven al momento).
+// Si no hay internet, o tarda más de 3 segundos, usa la copia guardada.
 async function copiaYActualiza(evento) {
   const peticion = evento.request;
   const cache = await caches.open(CACHE_APP);
-  const guardada = await cache.match(peticion, { ignoreSearch: true });
-  const nueva = fetch(peticion)
+  // Se pide por la dirección (peticion.url): el navegador no deja cambiar opciones
+  // de la petición de la página principal, y fallaría en silencio.
+  const deRed = fetch(peticion.url, { cache: "no-cache" })
     .then((respuesta) => {
-      if (respuesta.ok) cache.put(peticion, respuesta.clone());
+      if (respuesta.ok) evento.waitUntil(cache.put(peticion, respuesta.clone()));
       return respuesta;
-    })
-    .catch(() => null);
-  if (guardada) {
-    evento.waitUntil(nueva); // que el navegador deje terminar la descarga
-    return guardada;
+    });
+  const guardada = () => cache.match(peticion, { ignoreSearch: true })
+    .then((r) => r ?? (peticion.mode === "navigate" ? cache.match("index.html") : undefined));
+  const espera = new Promise((resolver) => setTimeout(resolver, 3000));
+
+  try {
+    const ganador = await Promise.race([deRed, espera.then(() => null)]);
+    if (ganador) return ganador;
+    return (await guardada()) ?? (await deRed); // red lenta: la copia si existe, si no seguimos esperando
+  } catch {
+    return (await guardada()) ?? Response.error(); // sin internet
   }
-  return (await nueva) ?? (await cache.match("index.html")) ?? Response.error();
 }
 
 // Para las fotos: si ya la tenemos, no gastamos datos en volver a bajarla.

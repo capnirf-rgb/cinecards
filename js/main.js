@@ -111,7 +111,17 @@ function aplicarNivel(datos, nivel) {
 // El service worker (sw.js) guarda la app para que funcione sin internet.
 function prepararInstalacion() {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => { /* sin service worker, la app sigue funcionando */ });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then((registro) => registro.update())
+      .catch(() => { /* sin service worker, la app sigue funcionando */ });
+    // Cuando llega una versión nueva de la app, recargamos una vez para enseñarla.
+    const habiaVersion = Boolean(navigator.serviceWorker.controller);
+    let recargada = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!habiaVersion || recargada) return;
+      recargada = true;
+      location.reload();
+    });
   }
   // Android/Chrome avisan cuando la app se puede instalar: entonces enseñamos el botón.
   const boton = document.getElementById("instalar");
