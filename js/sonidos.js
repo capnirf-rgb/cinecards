@@ -71,7 +71,11 @@ const SONIDOS = {
     nota(c, { frec: 660, dur: 0.12, tipo: "triangle" });
     nota(c, { frec: 990, inicio: 0.1, dur: 0.22, tipo: "triangle" });
   },
-  fallo: (c) => nota(c, { frec: 220, hasta: 120, dur: 0.35, tipo: "sawtooth", vol: 0.08 }),
+  // Dos notas que bajan ("uh-oh"), en tonos que sí suenan en la bocina del celular.
+  fallo: (c) => {
+    nota(c, { frec: 520, dur: 0.16, tipo: "square", vol: 0.12 });
+    nota(c, { frec: 370, hasta: 300, inicio: 0.17, dur: 0.32, tipo: "square", vol: 0.12 });
+  },
   tic: (c) => nota(c, { frec: 1200, dur: 0.04, tipo: "square", vol: 0.05 }),
   final: (c) => [523, 659, 784].forEach((f, i) => nota(c, { frec: f, inicio: i * 0.12, dur: 0.25, tipo: "triangle" })),
   record: (c) => [523, 659, 784, 1047].forEach((f, i) =>
