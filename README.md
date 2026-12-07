@@ -62,7 +62,10 @@ Las fotos de todas las tarjetas se piden juntas (2 peticiones por cada 25 person
 para no saturar a Wikimedia, y las respuestas se guardan 30 días en el navegador.
 Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
 
-Las películas siguen con emojis: sus pósteres tienen derechos de autor y no son libres.
+Las películas tienen un dibujo original cada una (`img/peliculas/<id>.svg`), porque
+casi todos los pósteres tienen derechos de autor. Si el artículo de la película en
+Wikipedia tiene una imagen libre (p. ej. un póster antiguo de dominio público), se
+muestra esa. El campo `referente` es un dato curioso que sale detrás de la tarjeta.
 
 ## App instalable y sin conexión
 

@@ -56,18 +56,28 @@ function tarjetaPersona(p) {
     <p class="dato"><strong>Obras clave:</strong></p>
     ${listaObras(p.obras)}`;
   const tarjeta = crearTarjeta(frente, trasera);
-  ponerFoto(tarjeta, p); // no esperamos: la foto aparece cuando llegue
+  ponerFoto(tarjeta, [{ wiki: p.wiki, alt: `Foto de ${p.nombre}` }], p.bandera); // aparece cuando llegue
   return tarjeta;
 }
 
 function tarjetaPelicula(f) {
-  const frente = `<div class="icono-grande">${f.emojis}</div><h3>${f.titulo}</h3>`;
+  // Cada película tiene un dibujo original (img/peliculas/<id>.svg). Si su artículo de
+  // Wikipedia tiene una imagen libre (p. ej. un póster antiguo de dominio público), se usa esa.
+  const frente = `
+    <div class="foto-hueco con-foto dibujo"><img src="img/peliculas/${f.id}.svg" alt="Dibujo de ${f.titulo}"></div>
+    <h3>${f.titulo}</h3>
+    <p class="credito dibujo-credito">✏️ Ilustración original de CineCards</p>`;
   const trasera = `
     <h3>${f.titulo} (${f.anio})</h3>
     <p class="dato"><strong>Dirección:</strong> ${f.director}</p>
     <p class="dato"><strong>Protagonistas:</strong> ${f.protagonistas.join(", ")}</p>
-    <p class="dato"><strong>País:</strong> ${f.pais}</p>`;
-  return crearTarjeta(frente, trasera);
+    <p class="dato"><strong>País:</strong> ${f.pais}</p>
+    ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
+  const tarjeta = crearTarjeta(frente, trasera);
+  ponerFoto(tarjeta, [{ wiki: f.wiki, alt: `Imagen de ${f.titulo}` }]).then((puesta) => {
+    if (puesta) tarjeta.querySelector(".dibujo-credito")?.remove();
+  });
+  return tarjeta;
 }
 
 // Muestra solo lo que corresponde al nivel elegido (Fácil = nivel 1, Medio = 1 y 2, Difícil = todo).

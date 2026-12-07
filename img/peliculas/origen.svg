@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6df"/><stop offset="1" stop-color="#52616b"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#f)"/>
+<g fill="#38444d"><rect x="20" y="200" width="50" height="100"/><rect x="80" y="170" width="40" height="130"/><rect x="130" y="220" width="60" height="80"/><rect x="200" y="160" width="45" height="140"/><rect x="255" y="190" width="55" height="110"/><rect x="320" y="150" width="60" height="150"/></g>
+<g fill="#6c7a86"><rect x="20" y="0" width="50" height="90"/><rect x="80" y="0" width="40" height="120"/><rect x="130" y="0" width="60" height="70"/><rect x="200" y="0" width="45" height="130"/><rect x="255" y="0" width="55" height="95"/><rect x="320" y="0" width="60" height="140"/></g>
+<g transform="translate(200 150)"><path d="M-28 -10 Q0 -30 28 -10 L4 26 L-4 26z" fill="#b08d57"/><rect x="-3" y="-34" width="6" height="18" fill="#7a5f38"/><ellipse cx="0" cy="34" rx="22" ry="4" fill="#000" opacity="0.25"/></g>
+</svg>

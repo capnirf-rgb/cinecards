@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -25,6 +25,25 @@ const ARCHIVOS_APP = [
   "icons/icono-192.png",
   "icons/icono-512.png",
   "icons/apple-touch-icon.png",
+  "img/peliculas/tiburon.svg",
+  "img/peliculas/titanic.svg",
+  "img/peliculas/forrestgump.svg",
+  "img/peliculas/jurassicpark.svg",
+  "img/peliculas/psicosis.svg",
+  "img/peliculas/origen.svg",
+  "img/peliculas/desayuno.svg",
+  "img/peliculas/laberinto.svg",
+  "img/peliculas/parasitos.svg",
+  "img/peliculas/sietesamurais.svg",
+  "img/peliculas/dolcevita.svg",
+  "img/peliculas/volver.svg",
+  "img/peliculas/secreto.svg",
+  "img/peliculas/noespais.svg",
+  "img/peliculas/septimosello.svg",
+  "img/peliculas/roma.svg",
+  "img/peliculas/stalker.svg",
+  "img/peliculas/cleo.svg",
+  "img/peliculas/persona.svg",
 ];
 
 self.addEventListener("install", (evento) => {

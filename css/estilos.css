@@ -143,3 +143,9 @@ footer a { color: var(--acento); }
   .dato, .lista-obras { font-size: 0.78rem; }
   .quiz-caja { padding: 1rem; }
 }
+
+/* ---------- Pie de foto de los referentes ---------- */
+.pie-foto { color: var(--texto); font-style: italic; }
+.insignia-bandera { white-space: nowrap; }
+.foto-hueco.dibujo img { object-position: center; }
+.referente { margin-top: 0.5rem; font-style: italic; color: var(--suave); }

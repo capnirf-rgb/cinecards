@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#8c8c8c"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#f)"/>
+<rect y="200" width="400" height="100" fill="#b3b3b3"/><path d="M0 200 q50 -8 100 0 t100 0 t100 0 t100 0" fill="none" stroke="#f2f2f2" stroke-width="3"/>
+<g transform="translate(150 175)"><rect width="100" height="12" fill="#333"/><g fill="#111"><rect x="0" width="12.5" height="6"/><rect x="25" width="12.5" height="6"/><rect x="50" width="12.5" height="6"/><rect x="75" width="12.5" height="6"/><rect x="12.5" y="6" width="12.5" height="6"/><rect x="37.5" y="6" width="12.5" height="6"/><rect x="62.5" y="6" width="12.5" height="6"/><rect x="87.5" y="6" width="12.5" height="6"/></g>
+<path d="M30 0 l4 -18 l-6 -6 a5 5 0 1 1 8 0 l-6 6 l4 18z" fill="#f2f2f2"/><path d="M66 0 l4 -22 a7 7 0 1 1 0 0 l4 22z" fill="#111"/></g>
+<path d="M290 200 L300 90 Q320 60 340 90 L355 200z" fill="#111"/><circle cx="320" cy="98" r="14" fill="#f2f2f2"/>
+<path d="M60 200 L68 110 Q80 92 92 110 L100 200z" fill="#555"/>
+</svg>

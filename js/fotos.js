@@ -130,29 +130,57 @@ function enlace(texto, href) {
   return a;
 }
 
-// Pone la foto y su crédito en la cara frontal de una tarjeta de persona.
-export async function ponerFoto(tarjeta, persona) {
-  if (!persona.wiki) return;
-  const foto = await buscarFoto(persona.wiki);
-  if (!foto) return;
+// Pone la foto y su crédito en la cara frontal de una tarjeta.
+// opciones: lista de { wiki, alt, pie } que se prueban en orden; se usa la primera con foto libre.
+// insignia (opcional): lo que se ve en la esquina de la foto, como la bandera.
+// Devuelve true si puso una foto.
+export async function ponerFoto(tarjeta, opciones, insignia) {
+  for (const opcion of opciones) {
+    if (!opcion?.wiki) continue;
+    const foto = await buscarFoto(opcion.wiki);
+    if (foto) {
+      mostrarFoto(tarjeta, foto, opcion, insignia);
+      return true;
+    }
+  }
+  return false;
+}
 
+function mostrarFoto(tarjeta, foto, { alt, pie }, textoInsignia) {
   const hueco = tarjeta.querySelector(".foto-hueco");
   const img = document.createElement("img");
   img.crossOrigin = "anonymous"; // así el service worker puede comprobar que la foto llegó bien
   img.src = foto.url;
-  img.alt = `Foto de ${persona.nombre}`;
+  img.alt = alt;
   img.loading = "lazy";
-  img.addEventListener("error", () => { hueco.classList.remove("con-foto"); img.remove(); credito.remove(); });
 
-  const insignia = document.createElement("span");
-  insignia.className = "insignia-bandera";
-  insignia.textContent = persona.bandera;
-
-  hueco.classList.add("con-foto");
-  hueco.replaceChildren(img, insignia);
+  const elementos = [img];
+  if (textoInsignia) {
+    const insignia = document.createElement("span");
+    insignia.className = "insignia-bandera";
+    insignia.textContent = textoInsignia;
+    elementos.push(insignia);
+  }
 
   const credito = document.createElement("p");
   credito.className = "credito";
+  if (pie) {
+    const nota = document.createElement("span");
+    nota.className = "pie-foto";
+    nota.textContent = pie;
+    credito.append(nota, document.createElement("br"));
+  }
   credito.append("📷 ", enlace(foto.autor, foto.pagina), " · ", enlace(foto.licencia, foto.licenciaUrl));
+
+  const respaldo = { html: hueco.innerHTML, clases: hueco.className }; // si la imagen falla, volvemos a como estaba
+  img.addEventListener("error", () => {
+    hueco.innerHTML = respaldo.html;
+    hueco.className = respaldo.clases;
+    credito.remove();
+  });
+
+  hueco.classList.add("con-foto");
+  hueco.classList.remove("dibujo");
+  hueco.replaceChildren(...elementos);
   tarjeta.querySelector(".frontal h3").after(credito);
 }
