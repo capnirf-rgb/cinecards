@@ -27,11 +27,11 @@ function armarOpciones(correcta, candidatos, cantidad) {
 const generadores = {
   paisDirector: ({ directores }, todos) => {
     const d = azar(directores);
-    return { texto: `¿De qué país es ${d.nombre}?`, visual: "🎬", correcta: d.pais, candidatos: todos.paises };
+    return { texto: `¿De qué país es ${d.nombre}?`, visual: "🌍", correcta: d.pais, candidatos: todos.paises };
   },
   paisActor: ({ actores }, todos) => {
     const a = azar(actores);
-    return { texto: `¿De qué país es ${a.nombre}?`, visual: "⭐", correcta: a.pais, candidatos: todos.paises };
+    return { texto: `¿De qué país es ${a.nombre}?`, visual: "🌍", correcta: a.pais, candidatos: todos.paises };
   },
   quienDirigio: ({ peliculas }, todos) => {
     const f = azar(peliculas);
@@ -42,9 +42,30 @@ const generadores = {
     const candidatos = todos.actores.filter((a) => !f.protagonistas.includes(a));
     return { texto: `¿Quién protagonizó «${f.titulo}» (${f.anio})?`, visual: "🎭", correcta: f.protagonistas[0], candidatos };
   },
-  bandera: ({ directores, actores }, todos) => {
-    const p = azar([...directores, ...actores]);
-    return { texto: "¿De qué país es esta bandera?", visual: p.bandera, correcta: p.pais, candidatos: todos.paises };
+  anio: ({ peliculas }) => {
+    const f = azar(peliculas);
+    // Años cercanos para que no sea demasiado fácil (y nunca en el futuro)
+    const cercanos = barajar([-12, -9, -6, -4, -2, 2, 4, 6, 9, 12])
+      .map((d) => f.anio + d)
+      .filter((a) => a <= new Date().getFullYear());
+    return { texto: `¿En qué año se estrenó «${f.titulo}»?`, visual: "📅", correcta: f.anio, candidatos: cercanos };
+  },
+  peliculaDelDirector: ({ directores }, todos) => {
+    // Solo directores que tienen películas en la tabla, y distractores de otros directores
+    const conPeliculas = directores.filter((d) => todos.peliculas.some((f) => f.director === d.nombre));
+    if (!conPeliculas.length) return null;
+    const d = azar(conPeliculas);
+    const suyas = todos.peliculas.filter((f) => f.director === d.nombre).map((f) => f.titulo);
+    const candidatos = todos.peliculas.filter((f) => f.director !== d.nombre).map((f) => f.titulo);
+    return { texto: `¿Cuál de estas películas dirigió ${d.nombre}?`, visual: "🎬", correcta: azar(suyas), candidatos };
+  },
+  peliculaDelActor: ({ actores }, todos) => {
+    const conPeliculas = actores.filter((a) => todos.peliculas.some((f) => f.protagonistas.includes(a.nombre)));
+    if (!conPeliculas.length) return null;
+    const a = azar(conPeliculas);
+    const suyas = todos.peliculas.filter((f) => f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
+    const candidatos = todos.peliculas.filter((f) => !f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
+    return { texto: `¿En cuál de estas películas actuó ${a.nombre}?`, visual: "⭐", correcta: azar(suyas), candidatos };
   },
   genero: ({ peliculas }, todos) => {
     const f = azar(peliculas.filter((x) => x.generos?.length));
@@ -74,6 +95,7 @@ function crearRonda(datos, config) {
     actores: unicos([...datos.actores.map((a) => a.nombre), ...datos.peliculas.flatMap((f) => f.protagonistas)]),
     titulos: datos.peliculas.map((f) => f.titulo),
     generos: unicos(datos.peliculas.flatMap((f) => f.generos ?? [])),
+    peliculas: datos.peliculas,
   };
 
   const tipos = Object.keys(generadores);
@@ -82,9 +104,12 @@ function crearRonda(datos, config) {
   let intentos = 0;
   while (ronda.length < PREGUNTAS_POR_RONDA && intentos++ < 200) {
     const p = generadores[azar(tipos)](filtrados, todos);
+    if (!p) continue; // ese tipo de pregunta no tiene datos en este nivel
     if (vistas.has(p.texto + p.visual)) continue; // evita preguntas repetidas
     vistas.add(p.texto + p.visual);
-    ronda.push({ ...p, opciones: armarOpciones(p.correcta, p.candidatos, config.opciones) });
+    // Todo como texto, para comparar bien con lo que pone cada botón (p. ej. los años)
+    const correcta = String(p.correcta);
+    ronda.push({ ...p, correcta, opciones: armarOpciones(correcta, p.candidatos.map(String), config.opciones) });
   }
   return ronda;
 }
