@@ -2,6 +2,7 @@
 import { iniciarQuiz } from "./quiz.js";
 import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
+import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
 
 async function cargarDatos() {
   const respuesta = await fetch("data/cinecards.json");
@@ -13,6 +14,7 @@ async function cargarDatos() {
 function activarPestanas() {
   document.querySelectorAll(".pestana").forEach((boton) => {
     boton.addEventListener("click", () => {
+      sonar("pasar");
       document.querySelectorAll(".pestana").forEach((b) => b.classList.toggle("activa", b === boton));
       document.querySelectorAll(".vista").forEach((v) =>
         v.classList.toggle("activa", v.id === `vista-${boton.dataset.vista}`)
@@ -34,7 +36,7 @@ function crearTarjeta(frente, trasera) {
       <div class="cara frontal">${frente}<span class="pista">Toca para voltear</span></div>
       <div class="cara trasera">${trasera}</div>
     </div>`;
-  const voltear = () => tarjeta.classList.toggle("volteada");
+  const voltear = () => { tarjeta.classList.toggle("volteada"); sonar("voltear"); };
   tarjeta.addEventListener("click", voltear);
   tarjeta.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); voltear(); }
@@ -194,6 +196,23 @@ function prepararInstalacion() {
 // ---------- Arranque ----------
 activarPestanas();
 prepararInstalacion();
+prepararSonido();
+
+// ---------- Botón de sonido ----------
+function prepararSonido() {
+  const boton = document.getElementById("sonido");
+  const pintar = () => {
+    boton.textContent = sonidoActivado() ? "🔊" : "🔇";
+    boton.title = sonidoActivado() ? "Silenciar sonidos" : "Activar sonidos";
+    boton.setAttribute("aria-pressed", String(sonidoActivado()));
+  };
+  boton.addEventListener("click", () => {
+    cambiarSonido(!sonidoActivado());
+    pintar();
+    sonar("toque");
+  });
+  pintar();
+}
 cargarDatos()
   .then((datos) => {
     const progreso = leerProgreso();

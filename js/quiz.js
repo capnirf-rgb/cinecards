@@ -1,5 +1,6 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
 import { NIVELES, leerProgreso, registrarRonda, borrarProgreso } from "./progreso.js";
+import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
 let reloj = null; // temporizador del nivel Difícil
@@ -168,6 +169,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         marca.textContent = `⏱️ ${quedan}s`;
         marca.classList.toggle("urgente", quedan <= 5);
       }
+      if (quedan > 0 && quedan <= 5) sonar("tic");
       if (quedan <= 0) responder(null); // se acabó el tiempo: cuenta como fallo
     }, 1000);
   }
@@ -176,6 +178,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     clearInterval(reloj);
     const p = ronda[indice];
     const acierto = elegida === p.correcta;
+    sonar(acierto ? "acierto" : "fallo");
     if (acierto) {
       aciertos++;
       puntos += config.puntosPorAcierto;
@@ -193,6 +196,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     siguiente.className = "boton";
     siguiente.textContent = indice + 1 < ronda.length ? "Siguiente →" : "Ver resultado";
     siguiente.addEventListener("click", () => {
+      sonar("pasar");
       indice++;
       indice < ronda.length ? mostrarPregunta() : mostrarResultado();
     });
@@ -202,6 +206,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
   function mostrarResultado() {
     const { progreso, esRecord } = registrarRonda(nivel, puntos);
     alCambiarPuntos(progreso);
+    sonar(esRecord ? "record" : "final");
     const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>${progreso.mejorRonda[clave]} pts</td></tr>`;
     contenedor.innerHTML = `
       <div class="quiz-caja resultado">

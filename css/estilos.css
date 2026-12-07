@@ -126,6 +126,13 @@ footer a { color: var(--acento); }
   padding: 0.35rem 0.8rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;
 }
 .boton-instalar[hidden] { display: none; }
+header { position: relative; }
+.boton-sonido {
+  position: absolute; top: .8rem; right: .8rem;
+  color: inherit;
+  background: none; border: 1px solid #3a3646; border-radius: 999px;
+  font-size: 1.1rem; line-height: 1; padding: .35rem .55rem; cursor: pointer;
+}
 
 /* ---------- Móvil ---------- */
 @media (max-width: 520px) {

@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -21,6 +21,7 @@ const ARCHIVOS_APP = [
   "js/quiz.js",
   "js/progreso.js",
   "js/fotos.js",
+  "js/sonidos.js",
   "data/cinecards.json",
   "icons/icono.svg",
   "icons/icono-192.png",
