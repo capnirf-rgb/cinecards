@@ -51,13 +51,17 @@ function soplido(c) {
   filtro.frequency.setValueAtTime(900, c.currentTime);
   filtro.frequency.exponentialRampToValueAtTime(2800, c.currentTime + dur);
   const gan = c.createGain();
-  gan.gain.value = 0.12;
+  gan.gain.value = 0.35;
   fuente.connect(filtro).connect(gan).connect(c.destination);
   fuente.start();
 }
 
 const SONIDOS = {
-  voltear: (c) => soplido(c),
+  voltear: (c) => {
+    soplido(c);
+    nota(c, { frec: 300, hasta: 750, dur: 0.14, tipo: "triangle", vol: 0.22 });
+    nota(c, { frec: 900, inicio: 0.12, dur: 0.05, tipo: "triangle", vol: 0.12 });
+  },
   pasar: (c) => {
     nota(c, { frec: 440, hasta: 880, dur: 0.12, tipo: "sine", vol: 0.12 });
     soplido(c);
