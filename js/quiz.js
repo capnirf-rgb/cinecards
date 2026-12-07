@@ -1,4 +1,4 @@
-// Quiz de opción múltiple. Genera preguntas a partir de los datos del JSON.
+// Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
 import { NIVELES, leerProgreso, registrarRonda, borrarProgreso } from "./progreso.js";
 
 const PREGUNTAS_POR_RONDA = 10;
@@ -46,6 +46,12 @@ const generadores = {
     const p = azar([...directores, ...actores]);
     return { texto: "¿De qué país es esta bandera?", visual: p.bandera, correcta: p.pais, candidatos: todos.paises };
   },
+  genero: ({ peliculas }, todos) => {
+    const f = azar(peliculas.filter((x) => x.generos?.length));
+    // Los distractores no pueden ser ninguno de los géneros de la película
+    const candidatos = todos.generos.filter((g) => !f.generos.includes(g));
+    return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: "🎞️", correcta: azar(f.generos), candidatos };
+  },
   emojis: ({ peliculas }, todos) => {
     const f = azar(peliculas);
     return { texto: "¿Qué película es?", visual: f.emojis, correcta: f.titulo, candidatos: todos.titulos };
@@ -67,6 +73,7 @@ function crearRonda(datos, config) {
     directores: unicos([...datos.directores.map((d) => d.nombre), ...datos.peliculas.map((f) => f.director)]),
     actores: unicos([...datos.actores.map((a) => a.nombre), ...datos.peliculas.flatMap((f) => f.protagonistas)]),
     titulos: datos.peliculas.map((f) => f.titulo),
+    generos: unicos(datos.peliculas.flatMap((f) => f.generos ?? [])),
   };
 
   const tipos = Object.keys(generadores);

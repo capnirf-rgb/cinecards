@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -44,6 +44,30 @@ const ARCHIVOS_APP = [
   "img/peliculas/stalker.svg",
   "img/peliculas/cleo.svg",
   "img/peliculas/persona.svg",
+  "img/peliculas/toystory.svg",
+  "img/peliculas/reyleon.svg",
+  "img/peliculas/chihiro.svg",
+  "img/peliculas/totoro.svg",
+  "img/peliculas/resplandor.svg",
+  "img/peliculas/exorcista.svg",
+  "img/peliculas/nosferatu.svg",
+  "img/peliculas/alien.svg",
+  "img/peliculas/odisea.svg",
+  "img/peliculas/regreso.svg",
+  "img/peliculas/matrix.svg",
+  "img/peliculas/metropolis.svg",
+  "img/peliculas/arca.svg",
+  "img/peliculas/madmax.svg",
+  "img/peliculas/tiempos.svg",
+  "img/peliculas/faldas.svg",
+  "img/peliculas/amelie.svg",
+  "img/peliculas/casablanca.svg",
+  "img/peliculas/cantando.svg",
+  "img/peliculas/lalaland.svg",
+  "img/peliculas/padrino.svg",
+  "img/peliculas/pulp.svg",
+  "img/peliculas/ciudaddedios.svg",
+  "img/peliculas/buenofeomalo.svg",
 ];
 
 self.addEventListener("install", (evento) => {

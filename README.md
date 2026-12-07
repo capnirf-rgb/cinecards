@@ -1,6 +1,6 @@
 # 🎬 CineCards
 
-App para aprender quién es quién en el cine: tarjetas de directores, actores y películas, y un quiz.
+App para aprender quién es quién en el cine: tarjetas de directores, actores y películas, y una trivia.
 
 ## Cómo abrirla
 
@@ -21,11 +21,11 @@ cinecards/
 ├── manifest.webmanifest ← nombre, colores e iconos de la app instalable
 ├── sw.js               ← guarda la app en el móvil para usarla sin internet
 ├── icons/              ← icono de la app en varios tamaños
-├── css/estilos.css     ← colores, tarjetas que se voltean, botones del quiz
+├── css/estilos.css     ← colores, tarjetas que se voltean, botones de la trivia
 ├── data/cinecards.json ← TODOS los datos (directores, actores, películas)
 └── js/
     ├── main.js         ← carga el JSON, dibuja las tarjetas, maneja las pestañas y el nivel
-    ├── quiz.js         ← crea las preguntas y lleva la ronda
+    ├── quiz.js         ← trivia: crea las preguntas y lleva la ronda
     ├── progreso.js     ← guarda nivel y puntos en el navegador (localStorage)
     └── fotos.js        ← busca fotos libres en Wikimedia Commons y su atribución
 ```
@@ -35,7 +35,12 @@ cinecards/
 Solo hay que editar `data/cinecards.json`. Cada persona lleva `nombre`, `pais`,
 `bandera`, `nacimiento`, `obras`, `nivel` (1, 2 o 3) y `wiki` (el título de su
 artículo en la Wikipedia en inglés). Cada película lleva `titulo`, `anio`,
-`director`, `protagonistas`, `pais`, `emojis` y `nivel`.
+`director`, `protagonistas`, `pais`, `emojis` (para la trivia), `nivel`, `generos`,
+`wiki` y, si quieres, `referente`. Cada película nueva necesita su dibujo en
+`img/peliculas/<id>.svg` (y añadirlo a la lista de `sw.js`).
+
+Directores y actores se agrupan por región según su país (tabla `REGIONES` en
+`js/main.js`); las películas, por sus `generos`.
 
 ## Niveles y puntos
 
@@ -46,7 +51,7 @@ artículo en la Wikipedia en inglés). Cada película lleva `titulo`, `anio`,
 | Difícil | todas                     | 4        | 30                 | 15 s  |
 
 Los puntos totales, las rondas jugadas y la mejor ronda de cada nivel se guardan
-en el navegador. Se pueden borrar desde la pantalla de resultado del quiz.
+en el navegador. Se pueden borrar desde la pantalla de resultado de la trivia.
 Los valores de la tabla se cambian en `js/progreso.js`.
 
 ## Fotos
@@ -74,7 +79,7 @@ CineCards es una app web instalable:
   o en el menú ⋮ → «Instalar aplicación».
 - **iPhone (Safari):** botón Compartir → «Añadir a pantalla de inicio».
 
-Después de abrirla una vez con internet, funciona sin conexión: tarjetas, quiz
+Después de abrirla una vez con internet, funciona sin conexión: tarjetas, trivia
 y las fotos que ya hayas visto. Si cambias la lista de archivos de `sw.js`,
 sube el número de `VERSION` en ese archivo.
 

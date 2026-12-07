@@ -1,4 +1,4 @@
-// Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca el quiz.
+// Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca la trivia.
 import { iniciarQuiz } from "./quiz.js";
 import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
@@ -72,6 +72,7 @@ function tarjetaPelicula(f) {
     <p class="dato"><strong>Dirección:</strong> ${f.director}</p>
     <p class="dato"><strong>Protagonistas:</strong> ${f.protagonistas.join(", ")}</p>
     <p class="dato"><strong>País:</strong> ${f.pais}</p>
+    <p class="dato"><strong>Género:</strong> ${(f.generos ?? []).join(", ")}</p>
     ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
   const tarjeta = crearTarjeta(frente, trasera);
   ponerFoto(tarjeta, [{ wiki: f.wiki, alt: `Imagen de ${f.titulo}` }]).then((puesta) => {
@@ -80,16 +81,63 @@ function tarjetaPelicula(f) {
   return tarjeta;
 }
 
-// Muestra solo lo que corresponde al nivel elegido (Fácil = nivel 1, Medio = 1 y 2, Difícil = todo).
+// ---------- Clasificación ----------
+// Directores y actores se agrupan por región (sale de su país); las películas, por género.
+const REGIONES = {
+  "Estados Unidos": "Norteamérica", "Canadá": "Norteamérica",
+  "México": "Latinoamérica", "Argentina": "Latinoamérica", "Brasil": "Latinoamérica",
+  "España": "Europa", "Reino Unido": "Europa", "Francia": "Europa", "Italia": "Europa",
+  "Alemania": "Europa", "Suecia": "Europa", "Noruega": "Europa", "Rusia": "Europa",
+  "Japón": "Asia", "Corea del Sur": "Asia", "India": "Asia",
+  "Australia": "Oceanía", "Sudáfrica": "África",
+};
+const region = (persona) => REGIONES[persona.pais] ?? "Otras";
+
+const VISTAS = {
+  directores: { lista: (d) => d.directores, crear: tarjetaPersona, grupos: (x) => [region(x)], todas: "Todas" },
+  actores: { lista: (d) => d.actores, crear: tarjetaPersona, grupos: (x) => [region(x)], todas: "Todas" },
+  peliculas: { lista: (d) => d.peliculas, crear: tarjetaPelicula, grupos: (x) => x.generos ?? [], todas: "Todos" },
+};
+const filtroActivo = { directores: null, actores: null, peliculas: null }; // null = todas
+let estado = { datos: null, nivel: "facil" };
+
+// Dibuja una pestaña: primero filtra por nivel (Fácil = nivel 1, Medio = 1 y 2, Difícil = todo),
+// luego por la región o el género elegido.
+function dibujarVista(vista) {
+  const { lista, crear, grupos, todas } = VISTAS[vista];
+  const nivelMax = NIVELES[estado.nivel].nivelMax;
+  const delNivel = lista(estado.datos).filter((x) => x.nivel <= nivelMax);
+
+  // Cuántas fichas hay de cada grupo, para los botones (de más a menos)
+  const cuenta = new Map();
+  delNivel.forEach((x) => grupos(x).forEach((g) => cuenta.set(g, (cuenta.get(g) ?? 0) + 1)));
+  if (filtroActivo[vista] && !cuenta.has(filtroActivo[vista])) filtroActivo[vista] = null;
+  const opciones = [[null, todas, delNivel.length], ...[...cuenta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g, n]) => [g, g, n])];
+
+  const filtros = document.querySelector(`#vista-${vista} .filtros`);
+  filtros.replaceChildren(...opciones.map(([valor, texto, n]) => {
+    const boton = document.createElement("button");
+    boton.className = "filtro" + (valor === filtroActivo[vista] ? " activo" : "");
+    boton.setAttribute("aria-pressed", valor === filtroActivo[vista]);
+    boton.textContent = `${texto} `;
+    const num = document.createElement("span");
+    num.className = "filtro-num";
+    num.textContent = n;
+    boton.append(num);
+    boton.addEventListener("click", () => {
+      filtroActivo[vista] = valor;
+      dibujarVista(vista);
+    });
+    return boton;
+  }));
+
+  const visibles = filtroActivo[vista] ? delNivel.filter((x) => grupos(x).includes(filtroActivo[vista])) : delNivel;
+  document.querySelector(`#vista-${vista} .rejilla`).replaceChildren(...visibles.map(crear));
+}
+
 function dibujarTarjetas(datos, nivel) {
-  const nivelMax = NIVELES[nivel].nivelMax;
-  const pintar = (vista, lista, crear) => {
-    const rejilla = document.querySelector(`#vista-${vista} .rejilla`);
-    rejilla.replaceChildren(...lista.filter((x) => x.nivel <= nivelMax).map(crear));
-  };
-  pintar("directores", datos.directores, tarjetaPersona);
-  pintar("actores", datos.actores, tarjetaPersona);
-  pintar("peliculas", datos.peliculas, tarjetaPelicula);
+  estado = { datos, nivel };
+  Object.keys(VISTAS).forEach(dibujarVista);
 }
 
 // ---------- Nivel y marcador ----------
