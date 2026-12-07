@@ -88,8 +88,10 @@ const REGIONES = {
   "México": "Latinoamérica", "Argentina": "Latinoamérica", "Brasil": "Latinoamérica",
   "España": "Europa", "Reino Unido": "Europa", "Francia": "Europa", "Italia": "Europa",
   "Alemania": "Europa", "Suecia": "Europa", "Noruega": "Europa", "Rusia": "Europa",
-  "Japón": "Asia", "Corea del Sur": "Asia", "India": "Asia",
-  "Australia": "Oceanía", "Sudáfrica": "África",
+  "Dinamarca": "Europa",
+  "Japón": "Asia", "Corea del Sur": "Asia", "India": "Asia", "China": "Asia", "Hong Kong": "Asia",
+  "Taiwán": "Asia", "Irán": "Asia", "Malasia": "Asia",
+  "Australia": "Oceanía", "Nueva Zelanda": "Oceanía", "Sudáfrica": "África",
 };
 const region = (persona) => REGIONES[persona.pais] ?? "Otras";
 
