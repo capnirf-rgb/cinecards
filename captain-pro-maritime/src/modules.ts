@@ -4,7 +4,7 @@ export type Status = 'ready' | 'beta' | 'dev'
 export interface Mod { id: string; name: string; icon: LucideIcon; status: Status; phase: number; offline: 'full' | 'partial' | 'pending' }
 // Orden de la ventana principal según el Plan Maestro; "phase" según el orden de desarrollo propuesto.
 export const MODULES: Mod[] = [
-  { id: 'navipub', name: 'NAVIPUB', icon: Map, status: 'beta', phase: 2, offline: 'pending' },
+  { id: 'navipub', name: 'NAVIPUB', icon: Map, status: 'beta', phase: 2, offline: 'partial' },
   { id: 'calc', name: 'MARINE CALC', icon: Calculator, status: 'ready', phase: 1, offline: 'full' },
   { id: 'met', name: 'OCEAN MET', icon: CloudSun, status: 'dev', phase: 8, offline: 'pending' },
   { id: 'dp', name: 'DP ASSIST', icon: Crosshair, status: 'dev', phase: 7, offline: 'pending' },

@@ -10,6 +10,7 @@ import Offline from './screens/Offline'
 import Profile from './screens/Profile'
 import Placeholder from './screens/Placeholder'
 import MarineCalc from './calc/MarineCalc'
+import Navipub from './navipub/Navipub'
 
 const TABS = [
   { id: 'home', icon: HomeIc }, { id: 'tools', icon: Wrench }, { id: 'favorites', icon: Star },
@@ -46,6 +47,7 @@ export default function App({ swActive, needRefresh, refresh }: { swActive: bool
 
   let view: JSX.Element
   if (calc && CALCS.includes(calc)) view = <MarineCalc tab={calc} go={go} />
+  else if (mod === 'navipub') view = <Navipub />
   else if (mod && MODULES.some(m => m.id === mod)) view = <Placeholder id={mod} go={go} />
   else if (route === 'tools') view = <Tools go={go} />
   else if (route === 'favorites') view = <Favorites go={go} />
@@ -82,10 +84,10 @@ export default function App({ swActive, needRefresh, refresh }: { swActive: bool
             const on = tab === id
             return (
               <button key={id} type="button" onClick={() => go(id)} aria-current={on ? 'page' : undefined}
-                className={'flex flex-col items-center justify-center gap-0.5 h-16 text-[12px] sm:text-[13px] font-semibold tracking-tight transition ' +
+                className={'flex flex-col items-center justify-center gap-0.5 h-16 text-[12px] sm:text-[13px] font-medium tracking-tighter transition ' +
                   (on ? 'text-navy-900 dark:text-gold-400' : 'text-slate-500 dark:text-slate-400')}>
                 <span className={'px-4 py-1 rounded-full ' + (on ? 'bg-gold-300/50 dark:bg-gold-500/15' : '')}><Icon size={22} /></span>
-                <span className="truncate max-w-full px-1">{t('nav.' + id)}</span>
+                <span className="truncate max-w-full">{t('nav.' + id)}</span>
               </button>
             )
           })}
