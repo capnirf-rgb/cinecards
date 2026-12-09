@@ -76,7 +76,7 @@ export default function Offline({ swActive }: { swActive: boolean }) {
       <Panel title={t('off.backup')}>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{t('off.backupBody')}</p>
         <div className="flex flex-wrap gap-2 mb-3">
-          <Btn onClick={download}>{t('off.export')}</Btn>
+          {import.meta.env.MODE !== 'single' && <Btn onClick={download}>{t('off.export')}</Btn>}
           <Btn kind="ghost" onClick={copy}>{t('off.copy')}</Btn>
         </div>
         <label className="block">
