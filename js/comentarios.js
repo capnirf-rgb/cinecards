@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v49";
+export const VERSION_APP = "v50";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🔀 Los filtros ahora empiezan por los países y géneros; «Todos» quedó al final",
   "🎨 Imágenes nuevas para Trainspotting, Taxi Driver, Pequeña Miss Sunshine, Juno, Whiplash, Perdidos en Tokio y El proyecto de la bruja de Blair",
   "🎨 Imágenes nuevas para Pinocho de Guillermo del Toro y Donnie Darko",
   "🎨 Imágenes nuevas para Wallace & Gromit, El fantástico Sr. Zorro, La naranja mecánica, El gran Lebowski, The Rocky Horror Picture Show y Donnie Darko",

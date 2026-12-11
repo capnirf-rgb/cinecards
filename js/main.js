@@ -142,7 +142,8 @@ function dibujarVista(vista) {
   const cuenta = new Map();
   delNivel.forEach((x) => grupos(x).forEach((g) => cuenta.set(g, (cuenta.get(g) ?? 0) + 1)));
   if (filtroActivo[vista] && !cuenta.has(filtroActivo[vista])) filtroActivo[vista] = null;
-  const opciones = [[null, todas, delNivel.length], ...[...cuenta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g, n]) => [g, g, n])];
+  // Primero los grupos (de más a menos) y al final "Todos/Todas".
+  const opciones = [...[...cuenta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g, n]) => [g, g, n]), [null, todas, delNivel.length]];
 
   const filtros = document.querySelector(`#vista-${vista} .filtros`);
   filtros.replaceChildren(...opciones.map(([valor, texto, n]) => {
