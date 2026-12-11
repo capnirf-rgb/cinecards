@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v50";
+const VERSION = "v51";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -26,7 +26,10 @@ const ARCHIVOS_APP = [
   "data/cinecards.json",
   "img/peliculas/alien.jpg",
   "img/peliculas/amelie.jpg",
+  "img/peliculas/anillos.jpg",
   "img/peliculas/arca.jpg",
+  "img/peliculas/avatar.jpg",
+  "img/peliculas/batman.jpg",
   "img/peliculas/bladerunner.jpg",
   "img/peliculas/brujablair.jpg",
   "img/peliculas/buenofeomalo.jpg",
@@ -45,7 +48,9 @@ const ARCHIVOS_APP = [
   "img/peliculas/extranomundo.jpg",
   "img/peliculas/faldas.jpg",
   "img/peliculas/forrestgump.jpg",
+  "img/peliculas/harrypotter.jpg",
   "img/peliculas/huye.jpg",
+  "img/peliculas/interestelar.jpg",
   "img/peliculas/juno.jpg",
   "img/peliculas/jurassicpark.jpg",
   "img/peliculas/killbill.jpg",
@@ -61,7 +66,9 @@ const ARCHIVOS_APP = [
   "img/peliculas/origen.jpg",
   "img/peliculas/padrino.jpg",
   "img/peliculas/parasitos.jpg",
+  "img/peliculas/perrosreserva.jpg",
   "img/peliculas/pinocho.jpg",
+  "img/peliculas/piratas.jpg",
   "img/peliculas/pollitos.jpg",
   "img/peliculas/psicosis.jpg",
   "img/peliculas/pulp.jpg",
@@ -76,6 +83,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/sietesamurais.jpg",
   "img/peliculas/starwars.jpg",
   "img/peliculas/taxidriver.jpg",
+  "img/peliculas/terminator2.jpg",
   "img/peliculas/tiburon.jpg",
   "img/peliculas/tiempos.jpg",
   "img/peliculas/titanic.jpg",
