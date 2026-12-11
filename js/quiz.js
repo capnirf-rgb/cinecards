@@ -1,15 +1,10 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos, monedasDeRonda } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos, monedasDeRonda, COMODINES } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
 let reloj = null; // temporizador del nivel Difícil
 
-// Comodines que se compran con las monedas acumuladas.
-const COMODINES = {
-  mitad:     { icono: "✂️", nombre: "50/50", precio: 30, ayuda: "Quita opciones incorrectas" },
-  respuesta: { icono: "💡", nombre: "Respuesta", precio: 100, ayuda: "Te marca la respuesta correcta" },
-};
 
 // ---------- Utilidades ----------
 const barajar = (lista) => {
@@ -117,7 +112,7 @@ const generadores = {
 };
 
 // ---------- Ronda ----------
-// config: { opciones, monedasPasar, monedasPerfecta, nivelMax }
+// config: { opciones, multiplicador, nivelMax }
 function crearRonda(datos, config) {
   const enNivel = (x) => x.nivel <= config.nivelMax;
   const filtrados = {
@@ -304,7 +299,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         mensajeTarjetas = `<p class="tarjeta-ganada">🏆 ¡Ronda perfecta! Ya tienes todos los premios disponibles; pronto llegan más.</p>`;
       }
     } else {
-      mensajeTarjetas = `<p class="pista-nivel">🃏 Con ${ronda.length} de ${ronda.length} ganas 🪙 ${config.monedasPerfecta} y una tarjeta de colección.</p>`;
+      mensajeTarjetas = `<p class="pista-nivel">🃏 Con ${ronda.length} de ${ronda.length} ganas 🪙 ${monedasDeRonda(nivel, ronda.length, ronda.length)} y una tarjeta de colección.</p>`;
     }
     const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>🪙 ${progreso.mejorRonda[clave]}</td></tr>`;
     contenedor.innerHTML = `

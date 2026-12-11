@@ -1,11 +1,13 @@
 // Tutorial "Cómo jugar": sale solo la primera vez y luego desde el botón ❓.
-import { NIVELES, ACIERTOS_PARA_SUBIR, MONEDAS_DE_REGALO } from "./progreso.js";
+import { ACIERTOS_PARA_SUBIR, MONEDAS_DE_REGALO, MONEDAS_POR_ACIERTOS, COMODINES } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const CLAVE = "cinecards:tutorial-visto";
 
 function pasos() {
-  const fila = (n) => `<tr><td>${n.nombre}</td><td>🪙 ${n.monedasPasar}</td><td>🪙 ${n.monedasPerfecta}</td></tr>`;
+  const fila = ([aciertos, monedas]) =>
+    `<tr><td>${aciertos} de 10</td><td>🪙 ${monedas}</td><td>${aciertos === "10" ? "🃏 Sí" : "—"}</td></tr>`;
+  const { mitad, respuesta } = COMODINES;
   return [
     { icono: "🎬", titulo: "¡Bienvenido a CineCards!",
       texto: "Aprende de cine con tarjetas, juega a la Trivia, gana monedas y llena tu colección de premios." },
@@ -15,11 +17,11 @@ function pasos() {
       texto: `Cada ronda tiene 10 preguntas. Si aciertas <strong>${ACIERTOS_PARA_SUBIR} de 10</strong> pasas y se abre el siguiente nivel:<br>🟢 Fácil → 🟡 Medio → 🔴 Difícil (con reloj ⏱️).` },
     { icono: "🪙", titulo: "Monedas",
       texto: `🎁 Empiezas con <strong>🪙 ${MONEDAS_DE_REGALO} de regalo</strong>. Al terminar una ronda ganas más:
-        <table class="tutorial-tabla"><tr><th>Nivel</th><th>${ACIERTOS_PARA_SUBIR} a 9</th><th>10 de 10</th></tr>
-        ${Object.values(NIVELES).map(fila).join("")}</table>
-        Con menos de ${ACIERTOS_PARA_SUBIR} aciertos no ganas monedas.` },
+        <table class="tutorial-tabla"><tr><th>Aciertos</th><th>Monedas</th><th>Tarjeta</th></tr>
+        ${Object.entries(MONEDAS_POR_ACIERTOS).map(fila).join("")}</table>
+        En 🟡 Medio ganas el doble y en 🔴 Difícil el triple. Con menos de ${ACIERTOS_PARA_SUBIR} aciertos no ganas monedas.` },
     { icono: "🃏", titulo: "Comodines",
-      texto: "¿No sabes una respuesta? Usa tus monedas:<br>✂️ <strong>50/50</strong> (🪙 30): quita opciones incorrectas.<br>💡 <strong>Respuesta</strong> (🪙 100): te marca la correcta." },
+      texto: `¿No sabes una respuesta? Usa tus monedas:<br>${mitad.icono} <strong>${mitad.nombre}</strong> (🪙 ${mitad.precio}): quita opciones incorrectas.<br>${respuesta.icono} <strong>${respuesta.nombre}</strong> (🪙 ${respuesta.precio}): te marca la correcta.` },
     { icono: "🏆", titulo: "Tu colección",
       texto: "Cada <strong>ronda perfecta (10 de 10)</strong> te regala una tarjeta de premio. Empiezas con los <strong>🎞️ Pósters legendarios</strong>; cuando la llenas se abre la siguiente: armas, carros, casas, atuendos y más. ¡Toca cada premio para voltearlo!" },
   ];

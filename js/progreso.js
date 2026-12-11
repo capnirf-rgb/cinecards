@@ -4,9 +4,9 @@
 const CLAVE = "cinecards:progreso";
 
 export const NIVELES = {
-  facil:   { nombre: "Fácil",   nivelMax: 1, opciones: 3, monedasPasar: 50,  monedasPerfecta: 100, segundos: null },
-  medio:   { nombre: "Medio",   nivelMax: 2, opciones: 4, monedasPasar: 100, monedasPerfecta: 200, segundos: null },
-  dificil: { nombre: "Difícil", nivelMax: 3, opciones: 4, monedasPasar: 150, monedasPerfecta: 300, segundos: 15 },
+  facil:   { nombre: "Fácil",   nivelMax: 1, opciones: 3, multiplicador: 1, segundos: null },
+  medio:   { nombre: "Medio",   nivelMax: 2, opciones: 4, multiplicador: 2, segundos: null },
+  dificil: { nombre: "Difícil", nivelMax: 3, opciones: 4, multiplicador: 3, segundos: 15 },
 };
 
 // Para abrir el siguiente nivel hay que acertar al menos esto en una ronda del nivel anterior.
@@ -107,12 +107,20 @@ export function registrarRonda(nivel, puntos, aciertos) {
   return { progreso, esRecord, nivelNuevo };
 }
 
-// Monedas que da una ronda: nada si no pasa (menos de 7), menos si pasa, el doble si es perfecta.
+// Monedas por ronda en Fácil según los aciertos (Medio da el doble y Difícil el triple).
+// Menos de 7 aciertos no da monedas; solo el 10 de 10 da además una tarjeta.
+export const MONEDAS_POR_ACIERTOS = { 7: 50, 8: 100, 9: 150, 10: 200 };
+
+// Comodines que se compran con monedas en la Trivia.
+export const COMODINES = {
+  mitad:     { icono: "✂️", nombre: "50/50", precio: 50, ayuda: "Quita opciones incorrectas" },
+  respuesta: { icono: "💡", nombre: "Respuesta", precio: 50, ayuda: "Te marca la respuesta correcta" },
+};
+
 export function monedasDeRonda(nivel, aciertos, total) {
-  const n = NIVELES[nivel];
-  if (aciertos >= total) return n.monedasPerfecta;
-  if (aciertos >= ACIERTOS_PARA_SUBIR) return n.monedasPasar;
-  return 0;
+  const base = MONEDAS_POR_ACIERTOS[Math.min(aciertos, 10)] ?? 0;
+  return aciertos >= total ? MONEDAS_POR_ACIERTOS[10] * NIVELES[nivel].multiplicador
+    : base * NIVELES[nivel].multiplicador;
 }
 
 // Gasta monedas del total (para comprar comodines). Devuelve el progreso o null si no alcanzan.
