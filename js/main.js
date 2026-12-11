@@ -77,7 +77,7 @@ function tarjetaPelicula(f) {
   const [c1, c2] = COLOR_GENERO[(f.generos ?? [])[0]] ?? ["#1d1a2e", "#55407a"];
   // Si la película tiene su propia imagen creada para CineCards, se usa esa.
   const frente = f.imagen ? `
-    <div class="foto-hueco con-foto propia"><img src="${f.imagen}" alt="Imagen de ${f.titulo}" loading="lazy"></div>
+    <div class="foto-hueco con-foto propia"><img src="${f.imagen}" alt="Imagen de ${f.titulo}" loading="lazy"${f.enfoque ? ` style="object-position:${f.enfoque}"` : ""}></div>
     <h3>${f.titulo}</h3>` : `
     <div class="foto-hueco cartel" style="--c1:${c1};--c2:${c2}">
       <span class="cartel-anio">${f.anio}</span>
