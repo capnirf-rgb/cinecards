@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v79";
+const VERSION = "v80";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -76,6 +76,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/madmax.jpg",
   "img/peliculas/matrix.jpg",
   "img/peliculas/missunshine.jpg",
+  "img/peliculas/monsters.jpg",
   "img/peliculas/naranja.jpg",
   "img/peliculas/nemo.jpg",
   "img/peliculas/noespais.jpg",
