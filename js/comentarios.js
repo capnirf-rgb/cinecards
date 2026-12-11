@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v73";
+export const VERSION_APP = "v74";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🖼️ Imágenes nuevas: El último samurái, El show de Truman, Al filo del mañana y Capitán Phillips",
   "🖼️ Nueva imagen para Los increíbles",
   "🖼️ Imágenes nuevas: Sueños de libertad, Ratatouille, El quinto elemento y Los increíbles",
   "🇺🇸 12 actores latinos de Estados Unidos: Jennifer Lopez, Zoe Saldaña, Jenna Ortega, Danny Trejo y más",
