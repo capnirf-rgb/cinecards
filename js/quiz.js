@@ -30,24 +30,31 @@ const deFuera = (personas) => {
   const fuera = personas.filter((p) => p.pais !== "Estados Unidos");
   return fuera.length ? fuera : personas;
 };
+// La imagen creada para la película (si tiene). El texto alternativo no dice el título,
+// para no regalar la respuesta.
+const imagenDe = (f) => f?.imagen
+  ? `<img src="${f.imagen}" alt="Imagen de la película"${f.enfoque ? ` style="object-position:${f.enfoque}"` : ""}>`
+  : "";
+
 // Cada generador recibe los datos (ya filtrados) y devuelve { texto, visual, correcta, candidatos }.
+// visual es la imagen de la película cuando la pregunta es de una película que tiene imagen; si no, nada.
 const generadores = {
   paisDirector: ({ directores }, todos) => {
     const d = azar(deFuera(directores));
-    return { texto: `¿De qué país es ${d.nombre}?`, visual: "🌍", correcta: d.pais, candidatos: todos.paises, ficha: ["directores", d] };
+    return { texto: `¿De qué país es ${d.nombre}?`, visual: "", correcta: d.pais, candidatos: todos.paises, ficha: ["directores", d] };
   },
   paisActor: ({ actores }, todos) => {
     const a = azar(deFuera(actores));
-    return { texto: `¿De qué país es ${a.nombre}?`, visual: "🌍", correcta: a.pais, candidatos: todos.paises, ficha: ["actores", a] };
+    return { texto: `¿De qué país es ${a.nombre}?`, visual: "", correcta: a.pais, candidatos: todos.paises, ficha: ["actores", a] };
   },
   quienDirigio: ({ peliculas }, todos) => {
     const f = azar(peliculas);
-    return { texto: `¿Quién dirigió «${f.titulo}» (${f.anio})?`, visual: f.emojis, correcta: f.director, candidatos: todos.directores, ficha: ["peliculas", f] };
+    return { texto: `¿Quién dirigió «${f.titulo}» (${f.anio})?`, visual: imagenDe(f), correcta: f.director, candidatos: todos.directores, ficha: ["peliculas", f] };
   },
   quienProtagonizo: ({ peliculas }, todos) => {
     const f = azar(peliculas);
     const candidatos = todos.actores.filter((a) => !f.protagonistas.includes(a));
-    return { texto: `¿Quién protagonizó «${f.titulo}» (${f.anio})?`, visual: "🎭", correcta: f.protagonistas[0], candidatos, ficha: ["peliculas", f] };
+    return { texto: `¿Quién protagonizó «${f.titulo}» (${f.anio})?`, visual: imagenDe(f), correcta: f.protagonistas[0], candidatos, ficha: ["peliculas", f] };
   },
   anio: ({ peliculas }) => {
     const f = azar(peliculas);
@@ -55,7 +62,7 @@ const generadores = {
     const cercanos = barajar([-12, -9, -6, -4, -2, 2, 4, 6, 9, 12])
       .map((d) => f.anio + d)
       .filter((a) => a <= new Date().getFullYear());
-    return { texto: `¿En qué año se estrenó «${f.titulo}»?`, visual: "📅", correcta: f.anio, candidatos: cercanos, ficha: ["peliculas", f] };
+    return { texto: `¿En qué año se estrenó «${f.titulo}»?`, visual: imagenDe(f), correcta: f.anio, candidatos: cercanos, ficha: ["peliculas", f] };
   },
   peliculaDelDirector: ({ directores }, todos) => {
     // Solo directores que tienen películas en la tabla, y distractores de otros directores
@@ -64,7 +71,7 @@ const generadores = {
     const d = azar(conPeliculas);
     const suyas = todos.peliculas.filter((f) => f.director === d.nombre).map((f) => f.titulo);
     const candidatos = todos.peliculas.filter((f) => f.director !== d.nombre).map((f) => f.titulo);
-    return { texto: `¿Cuál de estas películas dirigió ${d.nombre}?`, visual: "🎬", correcta: azar(suyas), candidatos, ficha: ["directores", d] };
+    return { texto: `¿Cuál de estas películas dirigió ${d.nombre}?`, visual: "", correcta: azar(suyas), candidatos, ficha: ["directores", d] };
   },
   peliculaDelActor: ({ actores }, todos) => {
     const conPeliculas = actores.filter((a) => todos.peliculas.some((f) => f.protagonistas.includes(a.nombre)));
@@ -72,17 +79,21 @@ const generadores = {
     const a = azar(conPeliculas);
     const suyas = todos.peliculas.filter((f) => f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
     const candidatos = todos.peliculas.filter((f) => !f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
-    return { texto: `¿En cuál de estas películas actuó ${a.nombre}?`, visual: "⭐", correcta: azar(suyas), candidatos, ficha: ["actores", a] };
+    return { texto: `¿En cuál de estas películas actuó ${a.nombre}?`, visual: "", correcta: azar(suyas), candidatos, ficha: ["actores", a] };
   },
   genero: ({ peliculas }, todos) => {
     const f = azar(peliculas.filter((x) => x.generos?.length));
     // Los distractores no pueden ser ninguno de los géneros de la película
     const candidatos = todos.generos.filter((g) => !f.generos.includes(g));
-    return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: "🎞️", correcta: azar(f.generos), candidatos, ficha: ["peliculas", f] };
+    return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: imagenDe(f), correcta: azar(f.generos), candidatos, ficha: ["peliculas", f] };
   },
-  emojis: ({ peliculas }, todos) => {
-    const f = azar(peliculas);
-    return { texto: "¿Qué película es?", visual: f.emojis, correcta: f.titulo, candidatos: todos.titulos, ficha: ["peliculas", f] };
+  // Adivina la película por su imagen (solo las que tienen imagen creada para CineCards).
+  imagen: ({ peliculas }, todos) => {
+    const conImagen = peliculas.filter((x) => x.imagen);
+    const lista = conImagen.length ? conImagen : todos.peliculas.filter((x) => x.imagen);
+    if (!lista.length) return null;
+    const f = azar(lista);
+    return { texto: "¿De qué película es esta imagen?", visual: imagenDe(f), correcta: f.titulo, candidatos: todos.titulos, ficha: ["peliculas", f] };
   },
 };
 
@@ -105,7 +116,8 @@ function crearRonda(datos, config) {
     peliculas: datos.peliculas,
   };
 
-  const tipos = Object.keys(generadores);
+  // La pregunta de la imagen sale el doble de veces: es la más divertida.
+  const tipos = [...Object.keys(generadores), "imagen"];
   const ronda = [];
   const vistas = new Set();
   let intentos = 0;

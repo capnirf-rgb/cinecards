@@ -297,3 +297,10 @@ header { position: relative; }
 .tarjeta.pelicula .pista { font-size: .72rem; }
 /* Los enlaces de la licencia de la foto van atrás, hasta abajo */
 .cara.trasera .credito-atras { margin-top: auto; padding-top: .2rem; font-size: .6rem; line-height: 1.2; }
+
+/* Trivia: la imagen de la película en lugar de emojis */
+.quiz-visual:empty { display: none; }
+.quiz-visual img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
