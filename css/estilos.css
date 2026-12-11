@@ -194,3 +194,64 @@ header { position: relative; }
 .dialogo .nota { font-size: .8rem; margin-top: .8rem; }
 .dialogo .filtro { background: var(--panel-2); white-space: normal; }
 .dialogo .filtro.activo { background: var(--texto); }
+
+/* ---------- Niveles bloqueados ---------- */
+.nivel.bloqueado { opacity: .55; }
+
+/* ---------- Colección ---------- */
+.coleccion-resumen { text-align: center; max-width: 520px; margin: 0 auto 1rem; padding: 0 1rem; }
+.coleccion-total { font-size: 1.15rem; margin: .2rem 0 .5rem; }
+.barra { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.barra-relleno { height: 100%; background: linear-gradient(90deg, var(--acento), #ff8a5c); border-radius: 999px; transition: width .4s; }
+.coleccion-ayuda { color: var(--suave); font-size: .85rem; }
+.r-rara { color: #6fb3ff; font-weight: 600; }
+.r-legendaria { color: #d08bff; font-weight: 600; }
+
+.tarjeta.rareza .cara { border-width: 2px; }
+.rareza-comun .cara { border-color: #b8875a; }
+.rareza-rara .cara { border-color: #6fb3ff; box-shadow: 0 0 12px rgba(111, 179, 255, .25); }
+.rareza-legendaria .cara { border-color: #d08bff; box-shadow: 0 0 16px rgba(208, 139, 255, .35); }
+.etiqueta-rareza {
+  position: absolute; top: .5rem; left: .5rem; z-index: 2;
+  font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  padding: .15rem .45rem; border-radius: 999px; background: rgba(0, 0, 0, .55);
+}
+.rareza-comun .etiqueta-rareza { color: #e0b083; }
+.rareza-rara .etiqueta-rareza { color: #8cc4ff; }
+.rareza-legendaria .etiqueta-rareza { color: #e2b4ff; }
+.sello-ganada {
+  position: absolute; top: .45rem; right: .45rem; z-index: 2; font-size: 1rem;
+  background: rgba(0, 0, 0, .55); border-radius: 999px; padding: .1rem .3rem;
+}
+
+.tarjeta.faltante { cursor: default; }
+.faltante-cara {
+  position: relative; height: 100%; border: 2px dashed; border-radius: var(--radio);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(45deg, var(--panel), var(--panel) 10px, var(--panel-2) 10px, var(--panel-2) 20px);
+  color: var(--suave); text-align: center; padding: 1rem;
+}
+.rareza-comun .faltante-cara { border-color: #7a5c40; }
+.rareza-rara .faltante-cara { border-color: #3f6c9c; }
+.rareza-legendaria .faltante-cara { border-color: #7d559c; }
+.faltante-signo { font-size: 3rem; font-weight: 800; opacity: .5; }
+
+/* ---------- Avisos de la Trivia ---------- */
+.tarjeta-ganada { color: var(--acento); font-weight: 600; text-align: center; margin: .8rem 0 0; }
+.nivel-abierto { color: var(--bien); font-size: 1.15rem; font-weight: 700; }
+.pista-nivel { color: var(--suave); }
+.aviso {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 50;
+  background: var(--panel-2); color: var(--texto); border: 1px solid var(--acento);
+  padding: .7rem 1rem; border-radius: 12px; max-width: 90vw; text-align: center; font-size: .92rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+}
+.aviso[hidden] { display: none; }
+
+/* Cinco pestañas: en el celular se deslizan de lado en vez de partirse en dos líneas. */
+.pestana { white-space: nowrap; }
+@media (max-width: 600px) {
+  .pestanas { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .pestanas::-webkit-scrollbar { display: none; }
+  .pestana { flex: none; padding: 0.5rem 0.7rem; }
+}

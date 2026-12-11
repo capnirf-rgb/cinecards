@@ -2,7 +2,7 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v13";
+export const VERSION_APP = "v14";
 
 const TEMAS = ["🐞 Algo no funciona", "💡 Idea nueva", "🎬 Falta una persona o película", "🎨 Diseño o sonidos", "💬 Otro"];
 

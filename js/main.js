@@ -1,6 +1,6 @@
 // Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca la trivia.
 import { iniciarQuiz } from "./quiz.js";
-import { NIVELES, leerProgreso, cambiarNivel } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
 import { prepararComentarios } from "./comentarios.js";
@@ -140,12 +140,116 @@ function dibujarVista(vista) {
   }));
 
   const visibles = filtroActivo[vista] ? delNivel.filter((x) => grupos(x).includes(filtroActivo[vista])) : delNivel;
-  document.querySelector(`#vista-${vista} .rejilla`).replaceChildren(...visibles.map(crear));
+  const mias = new Set(leerProgreso().coleccion);
+  document.querySelector(`#vista-${vista} .rejilla`).replaceChildren(...visibles.map((x) => {
+    const tarjeta = crear(x);
+    if (mias.has(`${vista}:${x.id}`)) marcarGanada(tarjeta);
+    return tarjeta;
+  }));
+}
+
+// ---------- Colección ----------
+// Las tarjetas se ganan acertando en la Trivia. Cada una tiene una rareza según su nivel.
+const RAREZAS = {
+  1: { nombre: "Común", clase: "comun" },
+  2: { nombre: "Rara", clase: "rara" },
+  3: { nombre: "Legendaria", clase: "legendaria" },
+};
+const TIPOS_COLECCION = [
+  ["directores", "🎬 Directores", tarjetaPersona],
+  ["actores", "⭐ Actores", tarjetaPersona],
+  ["peliculas", "🎞️ Películas", tarjetaPelicula],
+];
+let filtroColeccion = null; // null = todas
+
+function marcarGanada(tarjeta) {
+  tarjeta.classList.add("ganada");
+  const sello = document.createElement("span");
+  sello.className = "sello-ganada";
+  sello.title = "Está en tu colección";
+  sello.textContent = "🃏";
+  tarjeta.querySelector(".frontal").append(sello);
+}
+
+function ponerRareza(tarjeta, nivel) {
+  const rareza = RAREZAS[nivel] ?? RAREZAS[1];
+  tarjeta.classList.add("rareza", `rareza-${rareza.clase}`);
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "etiqueta-rareza";
+  etiqueta.textContent = rareza.nombre;
+  tarjeta.querySelector(".frontal").prepend(etiqueta);
+}
+
+function tarjetaFaltante(nivel) {
+  const rareza = RAREZAS[nivel] ?? RAREZAS[1];
+  const hueco = document.createElement("div");
+  hueco.className = `tarjeta faltante rareza rareza-${rareza.clase}`;
+  hueco.innerHTML = `<div class="faltante-cara"><span class="etiqueta-rareza">${rareza.nombre}</span>
+    <div class="faltante-signo">?</div><p>Gánala en la Trivia</p></div>`;
+  return hueco;
+}
+
+function dibujarColeccion() {
+  const vista = document.getElementById("vista-coleccion");
+  const mias = new Set(leerProgreso().coleccion);
+  const conteo = TIPOS_COLECCION.map(([tipo, texto, crear]) => {
+    const lista = estado.datos[tipo];
+    const tengo = lista.filter((x) => mias.has(`${tipo}:${x.id}`)).length;
+    return { tipo, texto, crear, lista, tengo };
+  });
+  const total = conteo.reduce((s, c) => s + c.lista.length, 0);
+  const tengo = conteo.reduce((s, c) => s + c.tengo, 0);
+  const porcentaje = total ? Math.round((tengo / total) * 100) : 0;
+
+  vista.querySelector(".coleccion-resumen").innerHTML = `
+    <p class="coleccion-total">Tienes <strong>${tengo}</strong> de ${total} tarjetas</p>
+    <div class="barra"><div class="barra-relleno" style="width:${porcentaje}%"></div></div>
+    <p class="coleccion-ayuda">Cada acierto en la Trivia te da la tarjeta de esa persona o película.
+      Las <span class="r-rara">raras</span> salen en Medio y las <span class="r-legendaria">legendarias</span> en Difícil.</p>`;
+
+  const filtros = vista.querySelector(".filtros");
+  const opciones = [[null, "Todas", `${tengo}/${total}`], ...conteo.map((c) => [c.tipo, c.texto, `${c.tengo}/${c.lista.length}`])];
+  filtros.replaceChildren(...opciones.map(([valor, texto, n]) => {
+    const boton = document.createElement("button");
+    boton.className = "filtro" + (valor === filtroColeccion ? " activo" : "");
+    boton.setAttribute("aria-pressed", valor === filtroColeccion);
+    boton.innerHTML = `${texto} <span class="filtro-num">${n}</span>`;
+    boton.addEventListener("click", () => { filtroColeccion = valor; dibujarColeccion(); });
+    return boton;
+  }));
+
+  // Primero las que tienes; después los huecos de las que faltan, de común a legendaria.
+  const tarjetas = [];
+  conteo.filter((c) => !filtroColeccion || c.tipo === filtroColeccion).forEach((c) => {
+    c.lista.filter((x) => mias.has(`${c.tipo}:${x.id}`)).forEach((x) => {
+      const tarjeta = c.crear(x);
+      ponerRareza(tarjeta, x.nivel);
+      tarjetas.push(tarjeta);
+    });
+  });
+  conteo.filter((c) => !filtroColeccion || c.tipo === filtroColeccion).forEach((c) => {
+    c.lista.filter((x) => !mias.has(`${c.tipo}:${x.id}`))
+      .sort((a, b) => a.nivel - b.nivel)
+      .forEach((x) => tarjetas.push(tarjetaFaltante(x.nivel)));
+  });
+  vista.querySelector(".rejilla").replaceChildren(...tarjetas);
+  document.querySelector('.pestana[data-vista="coleccion"]').textContent = `🃏 Colección ${tengo}`;
+}
+
+// Mensaje corto que aparece abajo y se va solo.
+let temporizadorAviso = null;
+function avisar(texto) {
+  const aviso = document.getElementById("aviso");
+  aviso.textContent = texto;
+  aviso.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => { aviso.hidden = true; }, 3200);
 }
 
 function dibujarTarjetas(datos, nivel) {
   estado = { datos, nivel };
   Object.keys(VISTAS).forEach(dibujarVista);
+  dibujarColeccion();
 }
 
 // ---------- Nivel y marcador ----------
@@ -153,14 +257,42 @@ function pintarMarcador(progreso) {
   document.getElementById("marcador").textContent = `🏅 ${progreso.puntosTotales} pts`;
 }
 
-function aplicarNivel(datos, nivel) {
+function pintarNiveles(nivel) {
+  const progreso = leerProgreso();
   document.querySelectorAll(".nivel").forEach((b) => {
     const activo = b.dataset.nivel === nivel;
+    const abierto = nivelAbierto(progreso, b.dataset.nivel);
     b.classList.toggle("activo", activo);
+    b.classList.toggle("bloqueado", !abierto);
     b.setAttribute("aria-checked", activo);
+    b.setAttribute("aria-disabled", String(!abierto));
+    b.textContent = (abierto ? b.dataset.icono : "🔒") + " " + NIVELES[b.dataset.nivel].nombre;
   });
+}
+
+function aplicarNivel(datos, nivel) {
+  pintarNiveles(nivel);
   dibujarTarjetas(datos, nivel);
-  iniciarQuiz(document.getElementById("quiz"), datos, nivel, pintarMarcador);
+  iniciarQuiz(document.getElementById("quiz"), datos, nivel, pintarMarcador, {
+    alGanarTarjeta: () => dibujarColeccion(),
+    alAbrirNivel: (nuevo) => elegirNivel(datos, nuevo),
+    alBorrar: () => { cambiarNivel("facil"); aplicarNivel(datos, "facil"); },
+  });
+}
+
+function elegirNivel(datos, nivel) {
+  const progreso = leerProgreso();
+  if (!nivelAbierto(progreso, nivel)) {
+    sonar("fallo");
+    const antes = NIVELES[nivelAnterior(nivel)].nombre;
+    avisar(`🔒 Acierta ${ACIERTOS_PARA_SUBIR} de 10 en la Trivia de ${antes} para abrir ${NIVELES[nivel].nombre}.`);
+    return;
+  }
+  sonar("toque");
+  cambiarNivel(nivel);
+  aplicarNivel(datos, nivel);
+  // Al subir de nivel desde la Trivia, nos quedamos en la Trivia para jugar ya.
+  pintarMarcador(leerProgreso());
 }
 
 // ---------- App instalable ----------
@@ -224,10 +356,7 @@ cargarDatos()
     pintarMarcador(progreso);
     aplicarNivel(datos, progreso.nivel);
     document.querySelectorAll(".nivel").forEach((boton) =>
-      boton.addEventListener("click", () => {
-        cambiarNivel(boton.dataset.nivel);
-        aplicarNivel(datos, boton.dataset.nivel);
-      })
+      boton.addEventListener("click", () => elegirNivel(datos, boton.dataset.nivel))
     );
   })
   .catch((error) => {

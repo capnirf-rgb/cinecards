@@ -22,9 +22,9 @@
     <p class="lema">Aprende quién es quién en el cine</p>
     <div class="barra-nivel">
       <div class="niveles" role="radiogroup" aria-label="Nivel">
-        <button class="nivel" data-nivel="facil">🟢 Fácil</button>
-        <button class="nivel" data-nivel="medio">🟡 Medio</button>
-        <button class="nivel" data-nivel="dificil">🔴 Difícil</button>
+        <button class="nivel" data-nivel="facil" data-icono="🟢">🟢 Fácil</button>
+        <button class="nivel" data-nivel="medio" data-icono="🟡">🟡 Medio</button>
+        <button class="nivel" data-nivel="dificil" data-icono="🔴">🔴 Difícil</button>
       </div>
       <span id="marcador" class="marcador"></span>
       <button id="instalar" class="boton-instalar" hidden>📲 Instalar app</button>
@@ -36,6 +36,7 @@
     <button class="pestana" data-vista="actores" role="tab">Actores</button>
     <button class="pestana" data-vista="peliculas" role="tab">Películas</button>
     <button class="pestana" data-vista="quiz" role="tab">Trivia</button>
+    <button class="pestana" data-vista="coleccion" role="tab">🃏 Colección</button>
   </nav>
 
   <main>
@@ -43,6 +44,11 @@
     <section id="vista-actores" class="vista"><div class="filtros" role="group" aria-label="Filtrar por región"></div><div class="rejilla"></div></section>
     <section id="vista-peliculas" class="vista"><div class="filtros" role="group" aria-label="Filtrar por género"></div><div class="rejilla"></div></section>
     <section id="vista-quiz" class="vista"><div id="quiz"></div></section>
+    <section id="vista-coleccion" class="vista">
+      <div class="coleccion-resumen"></div>
+      <div class="filtros" role="group" aria-label="Filtrar colección"></div>
+      <div class="rejilla"></div>
+    </section>
   </main>
 
   <div class="sugerir">
@@ -68,6 +74,8 @@
     de autor, por eso las películas llevan dibujos originales.
     <br><a href="privacidad.html">Política de privacidad</a> · <span id="version"></span>
   </footer>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
 
   <script type="module" src="js/main.js"></script>
 </body>

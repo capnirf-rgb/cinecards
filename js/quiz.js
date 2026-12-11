@@ -1,5 +1,5 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, leerProgreso, registrarRonda, borrarProgreso } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarTarjeta } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
@@ -34,20 +34,20 @@ const deFuera = (personas) => {
 const generadores = {
   paisDirector: ({ directores }, todos) => {
     const d = azar(deFuera(directores));
-    return { texto: `¿De qué país es ${d.nombre}?`, visual: "🌍", correcta: d.pais, candidatos: todos.paises };
+    return { texto: `¿De qué país es ${d.nombre}?`, visual: "🌍", correcta: d.pais, candidatos: todos.paises, ficha: ["directores", d] };
   },
   paisActor: ({ actores }, todos) => {
     const a = azar(deFuera(actores));
-    return { texto: `¿De qué país es ${a.nombre}?`, visual: "🌍", correcta: a.pais, candidatos: todos.paises };
+    return { texto: `¿De qué país es ${a.nombre}?`, visual: "🌍", correcta: a.pais, candidatos: todos.paises, ficha: ["actores", a] };
   },
   quienDirigio: ({ peliculas }, todos) => {
     const f = azar(peliculas);
-    return { texto: `¿Quién dirigió «${f.titulo}» (${f.anio})?`, visual: f.emojis, correcta: f.director, candidatos: todos.directores };
+    return { texto: `¿Quién dirigió «${f.titulo}» (${f.anio})?`, visual: f.emojis, correcta: f.director, candidatos: todos.directores, ficha: ["peliculas", f] };
   },
   quienProtagonizo: ({ peliculas }, todos) => {
     const f = azar(peliculas);
     const candidatos = todos.actores.filter((a) => !f.protagonistas.includes(a));
-    return { texto: `¿Quién protagonizó «${f.titulo}» (${f.anio})?`, visual: "🎭", correcta: f.protagonistas[0], candidatos };
+    return { texto: `¿Quién protagonizó «${f.titulo}» (${f.anio})?`, visual: "🎭", correcta: f.protagonistas[0], candidatos, ficha: ["peliculas", f] };
   },
   anio: ({ peliculas }) => {
     const f = azar(peliculas);
@@ -55,7 +55,7 @@ const generadores = {
     const cercanos = barajar([-12, -9, -6, -4, -2, 2, 4, 6, 9, 12])
       .map((d) => f.anio + d)
       .filter((a) => a <= new Date().getFullYear());
-    return { texto: `¿En qué año se estrenó «${f.titulo}»?`, visual: "📅", correcta: f.anio, candidatos: cercanos };
+    return { texto: `¿En qué año se estrenó «${f.titulo}»?`, visual: "📅", correcta: f.anio, candidatos: cercanos, ficha: ["peliculas", f] };
   },
   peliculaDelDirector: ({ directores }, todos) => {
     // Solo directores que tienen películas en la tabla, y distractores de otros directores
@@ -64,7 +64,7 @@ const generadores = {
     const d = azar(conPeliculas);
     const suyas = todos.peliculas.filter((f) => f.director === d.nombre).map((f) => f.titulo);
     const candidatos = todos.peliculas.filter((f) => f.director !== d.nombre).map((f) => f.titulo);
-    return { texto: `¿Cuál de estas películas dirigió ${d.nombre}?`, visual: "🎬", correcta: azar(suyas), candidatos };
+    return { texto: `¿Cuál de estas películas dirigió ${d.nombre}?`, visual: "🎬", correcta: azar(suyas), candidatos, ficha: ["directores", d] };
   },
   peliculaDelActor: ({ actores }, todos) => {
     const conPeliculas = actores.filter((a) => todos.peliculas.some((f) => f.protagonistas.includes(a.nombre)));
@@ -72,17 +72,17 @@ const generadores = {
     const a = azar(conPeliculas);
     const suyas = todos.peliculas.filter((f) => f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
     const candidatos = todos.peliculas.filter((f) => !f.protagonistas.includes(a.nombre)).map((f) => f.titulo);
-    return { texto: `¿En cuál de estas películas actuó ${a.nombre}?`, visual: "⭐", correcta: azar(suyas), candidatos };
+    return { texto: `¿En cuál de estas películas actuó ${a.nombre}?`, visual: "⭐", correcta: azar(suyas), candidatos, ficha: ["actores", a] };
   },
   genero: ({ peliculas }, todos) => {
     const f = azar(peliculas.filter((x) => x.generos?.length));
     // Los distractores no pueden ser ninguno de los géneros de la película
     const candidatos = todos.generos.filter((g) => !f.generos.includes(g));
-    return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: "🎞️", correcta: azar(f.generos), candidatos };
+    return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: "🎞️", correcta: azar(f.generos), candidatos, ficha: ["peliculas", f] };
   },
   emojis: ({ peliculas }, todos) => {
     const f = azar(peliculas);
-    return { texto: "¿Qué película es?", visual: f.emojis, correcta: f.titulo, candidatos: todos.titulos };
+    return { texto: "¿Qué película es?", visual: f.emojis, correcta: f.titulo, candidatos: todos.titulos, ficha: ["peliculas", f] };
   },
 };
 
@@ -123,15 +123,18 @@ function crearRonda(datos, config) {
 
 // ---------- Interfaz ----------
 // nivel: "facil" | "medio" | "dificil"; alCambiarPuntos avisa al marcador de la cabecera.
-export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}) {
+// alGanarTarjeta avisa cuando se gana una tarjeta nueva; alAbrirNivel, cuando se abre un nivel.
+export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}, avisos = {}) {
+  const { alGanarTarjeta = () => {}, alAbrirNivel = () => {}, alBorrar = () => {} } = avisos;
   const config = NIVELES[nivel];
-  let ronda, indice, puntos, aciertos;
+  let ronda, indice, puntos, aciertos, ganadas;
 
   function empezar() {
     ronda = crearRonda(datos, config);
     indice = 0;
     puntos = 0;
     aciertos = 0;
+    ganadas = [];
     mostrarPregunta();
   }
 
@@ -179,9 +182,16 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     const p = ronda[indice];
     const acierto = elegida === p.correcta;
     sonar(acierto ? "acierto" : "fallo");
+    let nueva = null;
     if (acierto) {
       aciertos++;
       puntos += config.puntosPorAcierto;
+      const [tipo, ficha] = p.ficha;
+      if (ganarTarjeta(`${tipo}:${ficha.id}`)) {
+        nueva = ficha.nombre ?? ficha.titulo;
+        ganadas.push(nueva);
+        alGanarTarjeta();
+      }
     }
     contenedor.querySelectorAll(".opcion").forEach((b) => {
       b.disabled = true;
@@ -191,6 +201,13 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     if (elegida === null) {
       const marca = contenedor.querySelector(".reloj");
       if (marca) marca.textContent = "⏱️ ¡Tiempo!";
+    }
+    if (nueva) {
+      const aviso = document.createElement("p");
+      aviso.className = "tarjeta-ganada";
+      aviso.textContent = `🃏 ¡Nueva tarjeta para tu colección: ${nueva}!`;
+      contenedor.querySelector(".quiz-caja").append(aviso);
+      setTimeout(() => sonar("record"), 350);
     }
     const siguiente = document.createElement("button");
     siguiente.className = "boton";
@@ -204,9 +221,20 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
   }
 
   function mostrarResultado() {
-    const { progreso, esRecord } = registrarRonda(nivel, puntos);
+    const { progreso, esRecord, nivelNuevo } = registrarRonda(nivel, puntos, aciertos);
     alCambiarPuntos(progreso);
-    sonar(esRecord ? "record" : "final");
+    sonar(esRecord || nivelNuevo ? "record" : "final");
+    const siguienteNivel = { facil: "medio", medio: "dificil" }[nivel];
+    let mensajeNivel = "";
+    if (nivelNuevo) {
+      mensajeNivel = `<p class="nivel-abierto">🔓 ¡Desbloqueaste el nivel ${NIVELES[nivelNuevo].nombre}!</p>
+        <button class="boton ir-nivel">Jugar en ${NIVELES[nivelNuevo].nombre} →</button>`;
+    } else if (siguienteNivel && !progreso.abiertos.includes(siguienteNivel)) {
+      mensajeNivel = `<p class="pista-nivel">🔒 Acierta ${ACIERTOS_PARA_SUBIR} de ${PREGUNTAS_POR_RONDA} para abrir el nivel ${NIVELES[siguienteNivel].nombre}.</p>`;
+    }
+    const mensajeTarjetas = ganadas.length
+      ? `<p class="tarjeta-ganada">🃏 Ganaste ${ganadas.length} tarjeta${ganadas.length > 1 ? "s" : ""} nueva${ganadas.length > 1 ? "s" : ""}: ${ganadas.join(", ")}</p>`
+      : "";
     const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>${progreso.mejorRonda[clave]} pts</td></tr>`;
     contenedor.innerHTML = `
       <div class="quiz-caja resultado">
@@ -214,20 +242,23 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         <p class="grande">${aciertos} / ${ronda.length}</p>
         <p>Has sumado <strong>${puntos}</strong> puntos.</p>
         ${esRecord ? `<p class="record">🏆 ¡Nuevo récord en ${config.nombre}!</p>` : ""}
+        ${mensajeTarjetas}
+        ${mensajeNivel}
         <table class="tabla-progreso">
           <tr><td>Puntos totales</td><td>${progreso.puntosTotales} pts</td></tr>
           <tr><td>Rondas jugadas</td><td>${progreso.rondasJugadas}</td></tr>
           ${Object.keys(NIVELES).map(fila).join("")}
         </table>
-        <button class="boton">Jugar otra vez</button><br>
+        <button class="boton otra-vez">Jugar otra vez</button><br>
         <button class="enlace">Borrar mi progreso</button>
       </div>`;
-    contenedor.querySelector(".boton").addEventListener("click", empezar);
+    contenedor.querySelector(".otra-vez").addEventListener("click", empezar);
+    contenedor.querySelector(".ir-nivel")?.addEventListener("click", () => alAbrirNivel(nivelNuevo));
     contenedor.querySelector(".enlace").addEventListener("click", () => {
-      if (!confirm("¿Seguro que quieres borrar todos tus puntos?")) return;
+      if (!confirm("¿Seguro que quieres borrar tus puntos, tu colección y los niveles abiertos?")) return;
       borrarProgreso();
       alCambiarPuntos(leerProgreso());
-      empezar();
+      alBorrar();
     });
   }
 
