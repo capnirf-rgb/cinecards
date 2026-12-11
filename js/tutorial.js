@@ -7,7 +7,7 @@ const CLAVE = "cinecards:tutorial-visto";
 function pasos() {
   const fila = ([aciertos, monedas]) =>
     `<tr><td>${aciertos} de 10</td><td>🪙 ${monedas}</td><td>${aciertos === "10" ? "🃏 Sí" : "—"}</td></tr>`;
-  const { mitad, respuesta } = COMODINES;
+  const { respuesta } = COMODINES;
   return [
     { icono: "🎬", titulo: "¡Bienvenido a CineCards!",
       texto: "Aprende de cine con tarjetas, juega a la Trivia, gana monedas y llena tu colección de premios." },
@@ -20,8 +20,8 @@ function pasos() {
         <table class="tutorial-tabla"><tr><th>Aciertos</th><th>Monedas</th><th>Tarjeta</th></tr>
         ${Object.entries(MONEDAS_POR_ACIERTOS).map(fila).join("")}</table>
         En 🟡 Medio ganas el doble y en 🔴 Difícil el triple. Con menos de ${ACIERTOS_PARA_SUBIR} aciertos no ganas monedas.` },
-    { icono: "🃏", titulo: "Comodines",
-      texto: `¿No sabes una respuesta? Usa tus monedas:<br>${mitad.icono} <strong>${mitad.nombre}</strong> (🪙 ${mitad.precio}): quita opciones incorrectas.<br>${respuesta.icono} <strong>${respuesta.nombre}</strong> (🪙 ${respuesta.precio}): te marca la correcta.` },
+    { icono: "💡", titulo: "Comodín",
+      texto: `¿No sabes una respuesta? Toca <strong>${respuesta.icono} ${respuesta.nombre}</strong> y paga <strong>🪙 ${respuesta.precio}</strong>: te marca la opción correcta. Puedes usarlo una vez por pregunta.` },
     { icono: "🏆", titulo: "Tu colección",
       texto: "Cada <strong>ronda perfecta (10 de 10)</strong> te regala una tarjeta de premio. Empiezas con los <strong>🎞️ Pósters legendarios</strong>; cuando la llenas se abre la siguiente: armas, carros, casas, atuendos y más. ¡Toca cada premio para voltearlo!" },
   ];

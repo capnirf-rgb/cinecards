@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v67";
+export const VERSION_APP = "v68";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "💡 Un solo comodín: Respuesta por 🪙 50, te marca la opción correcta",
   "🪙 Más monedas: 7 aciertos = 50, 8 = 100, 9 = 150 y 10 = 200 + tarjeta. Cada comodín cuesta 50",
   "🎁 Regalo: 🪙 300 monedas para tus primeros comodines",
   "❓ Nuevo tutorial «Cómo jugar»: tócalo arriba cuando quieras",

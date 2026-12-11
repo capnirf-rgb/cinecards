@@ -113,7 +113,6 @@ export const MONEDAS_POR_ACIERTOS = { 7: 50, 8: 100, 9: 150, 10: 200 };
 
 // Comodines que se compran con monedas en la Trivia.
 export const COMODINES = {
-  mitad:     { icono: "✂️", nombre: "50/50", precio: 50, ayuda: "Quita opciones incorrectas" },
   respuesta: { icono: "💡", nombre: "Respuesta", precio: 50, ayuda: "Te marca la respuesta correcta" },
 };
 

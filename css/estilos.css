@@ -337,7 +337,6 @@ header { position: relative; }
 .comodin { background: transparent; color: var(--texto); border: 1px dashed var(--acento); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.95rem; cursor: pointer; }
 .comodin small { color: var(--acento); margin-left: 0.25rem; }
 .comodin:disabled { opacity: 0.4; cursor: default; }
-.opcion.descartada { opacity: 0.25; text-decoration: line-through; }
 .opcion.pista { border-color: var(--bien); box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.35); animation: pista-brilla 1s ease-in-out 3; }
 @keyframes pista-brilla { 50% { box-shadow: 0 0 0 6px rgba(80, 200, 120, 0.15); } }
 

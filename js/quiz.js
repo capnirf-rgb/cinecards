@@ -195,7 +195,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     const caja = contenedor.querySelector(".comodines");
     if (!caja) return;
     const tengo = leerProgreso().puntosTotales;
-    caja.innerHTML = `<span class="comodines-saldo">🪙 Tienes ${tengo} monedas para comodines</span>`;
+    caja.innerHTML = `<span class="comodines-saldo">🪙 Tienes ${tengo} monedas · Comodín:</span>`;
     for (const [clave, c] of Object.entries(COMODINES)) {
       const boton = document.createElement("button");
       boton.className = "comodin";
@@ -215,16 +215,8 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     usados.add(clave);
     alCambiarPuntos(progreso);
     sonar("pasar");
-    const botones = [...contenedor.querySelectorAll(".opcion")];
-    if (clave === "mitad") {
-      const malas = barajar(botones.filter((b) => b.textContent !== p.correcta && !b.disabled));
-      malas.slice(0, Math.max(1, Math.floor(botones.length / 2))).forEach((b) => {
-        b.disabled = true;
-        b.classList.add("descartada");
-      });
-    } else {
-      botones.find((b) => b.textContent === p.correcta)?.classList.add("pista");
-    }
+    // 💡 Respuesta: marca la opción correcta.
+    [...contenedor.querySelectorAll(".opcion")].find((b) => b.textContent === p.correcta)?.classList.add("pista");
     dibujarComodines();
   }
 
