@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v28";
+export const VERSION_APP = "v29";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "👆 Tocar la tarjeta ya no te lleva a Wikipedia: los créditos de la foto ahora están atrás",
   "🎬 16 películas más: Ratatouille, Los increíbles, Monsters, Inc., Kung Fu Panda, Beetlejuice, El quinto elemento, Tron… Ahora son 117",
   "🎬 29 películas nuevas: Star Wars, Harry Potter, Shrek, Coco, Rocky, Gladiador, Batman, Mi pobre angelito… ¡y muchas más! Ahora son 101",
   "💥 Nuevo género: Acción",

@@ -170,17 +170,25 @@ function mostrarFoto(tarjeta, foto, { alt, pie }, textoInsignia) {
     nota.textContent = pie;
     credito.append(nota, document.createElement("br"));
   }
-  credito.append("📷 ", enlace(foto.autor, foto.pagina), " · ", enlace(foto.licencia, foto.licenciaUrl));
+  // Al frente el crédito es solo texto: tocarlo voltea la tarjeta y no abre Wikipedia.
+  credito.append("📷 ", enlace(foto.autor), " · ", enlace(foto.licencia));
+  // Atrás, abajo, quedan los enlaces de la licencia, para quien quiera verlos.
+  const creditoAtras = document.createElement("p");
+  creditoAtras.className = "credito credito-atras";
+  creditoAtras.append("📷 Foto: ", enlace(foto.autor, foto.pagina), " · ", enlace(foto.licencia, foto.licenciaUrl));
 
   const respaldo = { html: hueco.innerHTML, clases: hueco.className }; // si la imagen falla, volvemos a como estaba
   img.addEventListener("error", () => {
     hueco.innerHTML = respaldo.html;
     hueco.className = respaldo.clases;
     credito.remove();
+    creditoAtras.remove();
   });
 
   hueco.classList.add("con-foto");
   hueco.classList.remove("dibujo", "cartel");
   hueco.replaceChildren(...elementos);
   tarjeta.querySelector(".frontal h3").after(credito);
+  tarjeta.querySelector(".trasera .credito-atras")?.remove();
+  tarjeta.querySelector(".trasera")?.append(creditoAtras);
 }

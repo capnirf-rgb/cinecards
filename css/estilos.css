@@ -295,3 +295,5 @@ header { position: relative; }
 .tarjeta.pelicula .cara.frontal h3 { line-height: 1.15; }
 .tarjeta.pelicula .credito, .tarjeta.pelicula .pista { flex: none; }
 .tarjeta.pelicula .pista { font-size: .72rem; }
+/* Los enlaces de la licencia de la foto van atrás, hasta abajo */
+.cara.trasera .credito-atras { margin-top: auto; padding-top: .2rem; font-size: .6rem; line-height: 1.2; }
