@@ -179,7 +179,19 @@
     {"id": "ramirez", "nombre": "Édgar Ramírez", "pais": "Venezuela", "bandera": "🇻🇪", "nacimiento": 1977, "obras": ["Carlos", "Joy", "Bourne: El ultimátum"], "nivel": 3, "wiki": "Édgar_Ramírez"},
     {"id": "santoro", "nombre": "Rodrigo Santoro", "pais": "Brasil", "bandera": "🇧🇷", "nacimiento": 1975, "obras": ["300", "Simplemente amor", "Westworld"], "nivel": 2, "wiki": "Rodrigo_Santoro"},
     {"id": "moura", "nombre": "Wagner Moura", "pais": "Brasil", "bandera": "🇧🇷", "nacimiento": 1976, "obras": ["Narcos", "Tropa de élite", "Guerra civil"], "nivel": 2, "wiki": "Wagner_Moura"},
-    {"id": "braga", "nombre": "Alice Braga", "pais": "Brasil", "bandera": "🇧🇷", "nacimiento": 1983, "obras": ["Ciudad de Dios", "Soy leyenda", "Elysium"], "nivel": 3, "wiki": "Alice_Braga"}
+    {"id": "braga", "nombre": "Alice Braga", "pais": "Brasil", "bandera": "🇧🇷", "nacimiento": 1983, "obras": ["Ciudad de Dios", "Soy leyenda", "Elysium"], "nivel": 3, "wiki": "Alice_Braga"},
+    {"id": "jlo", "nombre": "Jennifer Lopez", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1969, "obras": ["Selena", "Un romance peligroso", "Estafadoras de Wall Street"], "nivel": 1, "wiki": "Jennifer_Lopez"},
+    {"id": "saldana", "nombre": "Zoe Saldaña", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1978, "obras": ["Avatar", "Guardianes de la Galaxia", "Emilia Pérez"], "nivel": 1, "wiki": "Zoe_Saldaña"},
+    {"id": "ortega", "nombre": "Jenna Ortega", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 2002, "obras": ["Merlina", "Beetlejuice Beetlejuice", "Scream"], "nivel": 1, "wiki": "Jenna_Ortega"},
+    {"id": "longoria", "nombre": "Eva Longoria", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1975, "obras": ["Esposas desesperadas", "Dora y la ciudad perdida", "El centinela"], "nivel": 2, "wiki": "Eva_Longoria"},
+    {"id": "trejo", "nombre": "Danny Trejo", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1944, "obras": ["Machete", "Abierto hasta el amanecer", "Mini espías"], "nivel": 2, "wiki": "Danny_Trejo"},
+    {"id": "pena", "nombre": "Michael Peña", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1976, "obras": ["Ant-Man", "Misión rescate", "Million Dollar Baby"], "nivel": 2, "wiki": "Michael_Peña"},
+    {"id": "alba", "nombre": "Jessica Alba", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1981, "obras": ["Sin City", "Los 4 Fantásticos", "Machete"], "nivel": 2, "wiki": "Jessica_Alba"},
+    {"id": "dawson", "nombre": "Rosario Dawson", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1979, "obras": ["Sin City", "Siete almas", "Rent"], "nivel": 2, "wiki": "Rosario_Dawson"},
+    {"id": "diaz", "nombre": "Cameron Diaz", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1972, "obras": ["La máscara", "Loco por Mary", "Los ángeles de Charlie"], "nivel": 1, "wiki": "Cameron_Diaz"},
+    {"id": "ferrera", "nombre": "America Ferrera", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1984, "obras": ["Barbie", "Betty la fea (Ugly Betty)", "Cómo entrenar a tu dragón"], "nivel": 2, "wiki": "America_Ferrera"},
+    {"id": "olmos", "nombre": "Edward James Olmos", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1947, "obras": ["Blade Runner", "Con ganas de triunfar", "Selena"], "nivel": 3, "wiki": "Edward_James_Olmos"},
+    {"id": "sheen", "nombre": "Martin Sheen", "pais": "Estados Unidos", "bandera": "🇺🇸", "nacimiento": 1940, "obras": ["Apocalypse Now", "El ala oeste de la Casa Blanca", "Atrápame si puedes"], "nivel": 3, "wiki": "Martin_Sheen"}
   ],
   "peliculas": [
     {"id": "tiburon", "titulo": "Tiburón", "anio": 1975, "director": "Steven Spielberg", "protagonistas": ["Roy Scheider", "Richard Dreyfuss"], "pais": "Estados Unidos", "emojis": "🦈🏖️🚤", "nivel": 1, "wiki": "Jaws_(film)", "referente": {"wiki": "Martha's_Vineyard", "texto": "Martha's Vineyard, la isla donde se rodó"}, "generos": ["Suspense", "Aventura"], "tema": {"wiki": "Great_white_shark", "texto": "Un gran tiburón blanco"}, "imagen": "img/peliculas/tiburon.jpg"},
