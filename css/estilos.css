@@ -330,3 +330,13 @@ header { position: relative; }
   .tarjeta.premio { height: 330px; }
   .premio-dato { font-size: .76rem; }
 }
+
+/* Comodines de la Trivia */
+.comodines { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.comodines-saldo { width: 100%; text-align: center; color: var(--suave); font-size: 0.85rem; }
+.comodin { background: transparent; color: var(--texto); border: 1px dashed var(--acento); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.95rem; cursor: pointer; }
+.comodin small { color: var(--acento); margin-left: 0.25rem; }
+.comodin:disabled { opacity: 0.4; cursor: default; }
+.opcion.descartada { opacity: 0.25; text-decoration: line-through; }
+.opcion.pista { border-color: var(--bien); box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.35); animation: pista-brilla 1s ease-in-out 3; }
+@keyframes pista-brilla { 50% { box-shadow: 0 0 0 6px rgba(80, 200, 120, 0.15); } }

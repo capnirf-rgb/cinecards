@@ -99,6 +99,15 @@ export function registrarRonda(nivel, puntos, aciertos) {
   return { progreso, esRecord, nivelNuevo };
 }
 
+// Gasta puntos del total (para comprar comodines). Devuelve el progreso o null si no alcanzan.
+export function gastarPuntos(cantidad) {
+  const progreso = leerProgreso();
+  if (progreso.puntosTotales < cantidad) return null;
+  progreso.puntosTotales -= cantidad;
+  guardar(progreso);
+  return progreso;
+}
+
 export function borrarProgreso() {
   localStorage.removeItem(CLAVE);
 }

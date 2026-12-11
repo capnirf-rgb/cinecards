@@ -1,9 +1,15 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
 let reloj = null; // temporizador del nivel Difícil
+
+// Comodines que se compran con los puntos acumulados.
+const COMODINES = {
+  mitad:     { icono: "✂️", nombre: "50/50", precio: 30, ayuda: "Quita opciones incorrectas" },
+  respuesta: { icono: "💡", nombre: "Respuesta", precio: 100, ayuda: "Te marca la respuesta correcta" },
+};
 
 // ---------- Utilidades ----------
 const barajar = (lista) => {
@@ -152,7 +158,7 @@ function crearRonda(datos, config) {
 export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}, avisos = {}) {
   const { alGanarTarjeta = () => {}, alAbrirNivel = () => {}, alBorrar = () => {} } = avisos;
   const config = NIVELES[nivel];
-  let ronda, indice, puntos, aciertos;
+  let ronda, indice, puntos, aciertos, usados = new Set();
 
   function empezar() {
     ronda = crearRonda(datos, config);
@@ -164,6 +170,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
 
   function mostrarPregunta() {
     const p = ronda[indice];
+    usados = new Set();
     contenedor.innerHTML = `
       <div class="quiz-caja">
         <div class="quiz-cabecera">
@@ -174,6 +181,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         <p class="quiz-pregunta">${p.texto}</p>
         <div class="quiz-visual">${p.visual}</div>
         <div class="opciones"></div>
+        <div class="comodines"></div>
       </div>`;
     const caja = contenedor.querySelector(".opciones");
     p.opciones.forEach((texto) => {
@@ -183,7 +191,46 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
       boton.addEventListener("click", () => responder(texto));
       caja.append(boton);
     });
+    dibujarComodines();
     if (config.segundos) arrancarReloj(config.segundos);
+  }
+
+  // Botones para comprar ayuda con los puntos acumulados (una vez cada uno por pregunta).
+  function dibujarComodines() {
+    const caja = contenedor.querySelector(".comodines");
+    if (!caja) return;
+    const tengo = leerProgreso().puntosTotales;
+    caja.innerHTML = `<span class="comodines-saldo">🏅 Tienes ${tengo} pts para comodines</span>`;
+    for (const [clave, c] of Object.entries(COMODINES)) {
+      const boton = document.createElement("button");
+      boton.className = "comodin";
+      boton.innerHTML = `${c.icono} ${c.nombre} <small>${c.precio} pts</small>`;
+      boton.title = c.ayuda;
+      boton.disabled = usados.has(clave) || tengo < c.precio;
+      boton.addEventListener("click", () => usarComodin(clave));
+      caja.append(boton);
+    }
+  }
+
+  function usarComodin(clave) {
+    const c = COMODINES[clave];
+    const p = ronda[indice];
+    const progreso = gastarPuntos(c.precio);
+    if (!progreso) return;
+    usados.add(clave);
+    alCambiarPuntos(progreso);
+    sonar("pasar");
+    const botones = [...contenedor.querySelectorAll(".opcion")];
+    if (clave === "mitad") {
+      const malas = barajar(botones.filter((b) => b.textContent !== p.correcta && !b.disabled));
+      malas.slice(0, Math.max(1, Math.floor(botones.length / 2))).forEach((b) => {
+        b.disabled = true;
+        b.classList.add("descartada");
+      });
+    } else {
+      botones.find((b) => b.textContent === p.correcta)?.classList.add("pista");
+    }
+    dibujarComodines();
   }
 
   function arrancarReloj(segundos) {
@@ -203,6 +250,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
 
   function responder(elegida) {
     clearInterval(reloj);
+    contenedor.querySelector(".comodines")?.remove();
     const p = ronda[indice];
     const acierto = elegida === p.correcta;
     sonar(acierto ? "acierto" : "fallo");
