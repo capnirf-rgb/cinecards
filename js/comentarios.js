@@ -2,11 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v21";
+export const VERSION_APP = "v22";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
-  "🎨 Imágenes nuevas en 20 películas: ahora también El resplandor, Psicosis, Los cazafantasmas, La La Land y El laberinto del fauno",
+  "🎨 Imágenes nuevas en 22 películas: ahora también Scarface, Pulp Fiction, El resplandor, Psicosis, Los cazafantasmas, La La Land y El laberinto del fauno",
   "🔔 Ahora te avisamos cuando la app se actualiza",
   "🃏 Colección de tarjetas: gánalas acertando en la Trivia",
   "🔓 Medio y Difícil se desbloquean acertando 7 de 10",
