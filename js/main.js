@@ -75,7 +75,11 @@ const COLOR_GENERO = {
 function tarjetaPelicula(f) {
   // Sin dibujos: mientras busca una foto libre se ve un cartel con el título.
   const [c1, c2] = COLOR_GENERO[(f.generos ?? [])[0]] ?? ["#1d1a2e", "#55407a"];
-  const frente = `
+  // Si la película tiene su propia imagen creada para CineCards, se usa esa.
+  const frente = f.imagen ? `
+    <div class="foto-hueco con-foto propia"><img src="${f.imagen}" alt="Imagen de ${f.titulo}" loading="lazy"></div>
+    <h3>${f.titulo}</h3>
+    <p class="credito">🎨 Imagen creada para CineCards</p>` : `
     <div class="foto-hueco cartel" style="--c1:${c1};--c2:${c2}">
       <span class="cartel-anio">${f.anio}</span>
       <span class="cartel-titulo">${f.titulo}</span>
@@ -90,6 +94,7 @@ function tarjetaPelicula(f) {
     <p class="dato"><strong>Género:</strong> ${(f.generos ?? []).join(", ")}</p>
     ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
   const tarjeta = crearTarjeta(frente, trasera);
+  if (f.imagen) return tarjeta;
   // Fotos con licencia libre, en este orden: la de la película (pósters antiguos de dominio
   // público), una imagen de algo de su historia (un dinosaurio, una pelea…) y el lugar
   // donde se rodó. Nunca caras de actores. La tarjeta dice qué se ve.

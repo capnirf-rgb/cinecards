@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v18";
+export const VERSION_APP = "v19";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎨 Imágenes nuevas para El origen, Forrest Gump, Matrix, El club de la pelea y Titanic",
   "🔔 Ahora te avisamos cuando la app se actualiza",
   "🃏 Colección de tarjetas: gánalas acertando en la Trivia",
   "🔓 Medio y Difícil se desbloquean acertando 7 de 10",

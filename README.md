@@ -70,7 +70,9 @@ Casi todos los pósteres tienen derechos de autor, así que cada película busca
 foto libre en este orden: la imagen del artículo de la película (si es libre, como
 algunos pósteres antiguos de dominio público), la del `tema` (algo de su historia:
 un dinosaurio, una pelea…) y la del `referente` (lugar de rodaje). Nunca caras de
-actores. La tarjeta dice qué se ve en la foto.
+actores. La tarjeta dice qué se ve en la foto. Si la película tiene el campo
+`imagen` (una imagen propia en `img/peliculas/<id>.jpg`, creada para CineCards),
+se usa esa en lugar de buscar en Wikimedia; hay que añadirla también a `sw.js`.
 Si no hay ninguna, se ve un cartel con el título en los colores de su género.
 
 ## Colección y niveles
