@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v52";
+export const VERSION_APP = "v53";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎨 Imagen nueva para Batman: el caballero de la noche",
   "🎨 Imagen cambiada: Piratas del Caribe, ahora con los marineros al timón",
   "🎨 Imágenes nuevas para Perros de reserva, Avatar, Interestelar, El señor de los anillos, Harry Potter, Piratas del Caribe, Terminator 2 y Batman",
   "🔀 Los filtros ahora empiezan por los países y géneros; «Todos» quedó al final",
