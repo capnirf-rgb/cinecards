@@ -4,6 +4,7 @@ import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto,
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
 import { prepararComentarios, VERSION_APP, NOVEDADES } from "./comentarios.js";
+import { prepararTutorial } from "./tutorial.js";
 
 async function leerJSON(ruta) {
   const respuesta = await fetch(ruta);
@@ -382,7 +383,9 @@ function contarNovedades() {
 
 // ---------- Arranque ----------
 activarPestanas();
-contarNovedades();
+// La primera vez sale el tutorial; si no, el aviso de novedades (nunca los dos juntos).
+if (prepararTutorial()) localStorage.setItem("cinecards:version-vista", VERSION_APP);
+else contarNovedades();
 prepararInstalacion();
 prepararSonido();
 prepararComentarios();

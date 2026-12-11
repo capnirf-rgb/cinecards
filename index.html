@@ -18,6 +18,7 @@
   <header>
     <button id="sonido" class="boton-sonido" aria-label="Sonido"></button>
     <button id="comentar-arriba" class="boton-sonido boton-comentar" aria-label="Sugerir mejoras" title="Sugerir mejoras">💬</button>
+    <button id="ayuda" class="boton-sonido boton-ayuda" aria-label="Cómo jugar" title="Cómo jugar">❓</button>
     <h1>🎬 CineCards</h1>
     <p class="lema">Aprende quién es quién en el cine</p>
     <div class="barra-nivel">
@@ -82,6 +83,16 @@
     <p class="novedades-version"></p>
     <ul class="novedades-lista"></ul>
     <button class="boton">¡Genial!</button>
+  </dialog>
+
+  <dialog id="tutorial" class="dialogo tutorial">
+    <button class="enlace saltar">Saltar</button>
+    <div class="tutorial-contenido"></div>
+    <div class="tutorial-puntos"></div>
+    <div class="tutorial-acciones">
+      <button class="boton secundario atras">← Atrás</button>
+      <button class="boton siguiente">Siguiente →</button>
+    </div>
   </dialog>
 
   <script type="module" src="js/main.js"></script>

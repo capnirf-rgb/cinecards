@@ -340,3 +340,20 @@ header { position: relative; }
 .opcion.descartada { opacity: 0.25; text-decoration: line-through; }
 .opcion.pista { border-color: var(--bien); box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.35); animation: pista-brilla 1s ease-in-out 3; }
 @keyframes pista-brilla { 50% { box-shadow: 0 0 0 6px rgba(80, 200, 120, 0.15); } }
+
+/* Tutorial */
+.boton-ayuda { right: auto !important; left: 3.6rem; }
+.tutorial { text-align: center; position: relative; }
+.tutorial .saltar { position: absolute; top: .7rem; right: .9rem; }
+.tutorial-icono { font-size: 3.2rem; margin: .8rem 0 .2rem; }
+.tutorial-texto { color: var(--suave); line-height: 1.5; min-height: 8.5rem; }
+.tutorial-texto strong { color: var(--texto); }
+.tutorial-tabla { margin: .6rem auto; border-collapse: collapse; }
+.tutorial-tabla th, .tutorial-tabla td { padding: .25rem .7rem; }
+.tutorial-tabla th { color: var(--acento); font-weight: 600; }
+.tutorial-puntos { display: flex; justify-content: center; gap: .4rem; margin: 1rem 0 .4rem; }
+.tutorial-puntos span { width: 8px; height: 8px; border-radius: 50%; background: var(--panel-2); }
+.tutorial-puntos span.activo { background: var(--acento); }
+.tutorial-acciones { display: flex; justify-content: center; gap: .6rem; }
+.tutorial-acciones .boton { margin-top: .4rem; }
+.tutorial .saltar { margin-top: 0; }
