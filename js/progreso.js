@@ -12,10 +12,12 @@ export const NIVELES = {
 // Para abrir el siguiente nivel hay que acertar al menos esto en una ronda del nivel anterior.
 export const ACIERTOS_PARA_SUBIR = 7;
 export const ORDEN_NIVELES = ["facil", "medio", "dificil"];
+export const MONEDAS_DE_REGALO = 300; // con lo que empieza cada jugador
 
 const inicial = () => ({
   nivel: "facil",
-  puntosTotales: 0,
+  puntosTotales: MONEDAS_DE_REGALO,
+  regalo: true, // ya recibió las monedas de regalo
   rondasJugadas: 0,
   mejorRonda: { facil: 0, medio: 0, dificil: 0 },
   abiertos: ["facil"],
@@ -35,6 +37,12 @@ export function leerProgreso() {
       progreso.abiertos = ORDEN_NIVELES.slice(0, hasta + 1);
     }
     if (!progreso.abiertos.includes(progreso.nivel)) progreso.nivel = "facil";
+    // Quien ya jugaba antes del regalo también lo recibe, una sola vez.
+    if (!guardado.regalo) {
+      progreso.puntosTotales = (guardado.puntosTotales ?? 0) + MONEDAS_DE_REGALO;
+      progreso.regalo = true;
+      localStorage.setItem(CLAVE, JSON.stringify(progreso));
+    }
     return progreso;
   } catch {
     return inicial(); // si el dato está roto, empezamos de cero

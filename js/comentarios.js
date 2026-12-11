@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v65";
+export const VERSION_APP = "v66";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎁 Regalo: 🪙 300 monedas para tus primeros comodines",
   "❓ Nuevo tutorial «Cómo jugar»: tócalo arriba cuando quieras",
   "🪙 Monedas: 10 de 10 da el doble y una tarjeta, 7 a 9 da menos, menos de 7 no da nada",
   "🃏 Comodines en la Trivia: usa tus monedas para quitar opciones (✂️ 50/50) o ver la respuesta (💡)",

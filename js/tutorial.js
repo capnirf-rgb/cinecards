@@ -1,5 +1,5 @@
 // Tutorial "Cómo jugar": sale solo la primera vez y luego desde el botón ❓.
-import { NIVELES, ACIERTOS_PARA_SUBIR } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, MONEDAS_DE_REGALO } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const CLAVE = "cinecards:tutorial-visto";
@@ -14,7 +14,7 @@ function pasos() {
     { icono: "🎯", titulo: "La Trivia",
       texto: `Cada ronda tiene 10 preguntas. Si aciertas <strong>${ACIERTOS_PARA_SUBIR} de 10</strong> pasas y se abre el siguiente nivel:<br>🟢 Fácil → 🟡 Medio → 🔴 Difícil (con reloj ⏱️).` },
     { icono: "🪙", titulo: "Monedas",
-      texto: `Al terminar una ronda ganas monedas:
+      texto: `🎁 Empiezas con <strong>🪙 ${MONEDAS_DE_REGALO} de regalo</strong>. Al terminar una ronda ganas más:
         <table class="tutorial-tabla"><tr><th>Nivel</th><th>${ACIERTOS_PARA_SUBIR} a 9</th><th>10 de 10</th></tr>
         ${Object.values(NIVELES).map(fila).join("")}</table>
         Con menos de ${ACIERTOS_PARA_SUBIR} aciertos no ganas monedas.` },
