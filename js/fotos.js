@@ -180,7 +180,7 @@ function mostrarFoto(tarjeta, foto, { alt, pie }, textoInsignia) {
   });
 
   hueco.classList.add("con-foto");
-  hueco.classList.remove("dibujo");
+  hueco.classList.remove("dibujo", "cartel");
   hueco.replaceChildren(...elementos);
   tarjeta.querySelector(".frontal h3").after(credito);
 }

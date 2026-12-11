@@ -36,8 +36,7 @@ Solo hay que editar `data/cinecards.json`. Cada persona lleva `nombre`, `pais`,
 `bandera`, `nacimiento`, `obras`, `nivel` (1, 2 o 3) y `wiki` (el título de su
 artículo en la Wikipedia en inglés). Cada película lleva `titulo`, `anio`,
 `director`, `protagonistas`, `pais`, `emojis` (para la trivia), `nivel`, `generos`,
-`wiki` y, si quieres, `referente`. Cada película nueva necesita su dibujo en
-`img/peliculas/<id>.svg` (y añadirlo a la lista de `sw.js`).
+`wiki` y, si quieres, `referente` (un lugar real ligado a la película).
 
 Directores y actores se agrupan por región según su país (tabla `REGIONES` en
 `js/main.js`); las películas, por sus `generos`.
@@ -67,10 +66,18 @@ Las fotos de todas las tarjetas se piden juntas (2 peticiones por cada 25 person
 para no saturar a Wikimedia, y las respuestas se guardan 30 días en el navegador.
 Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
 
-Las películas tienen un dibujo original cada una (`img/peliculas/<id>.svg`), porque
-casi todos los pósteres tienen derechos de autor. Si el artículo de la película en
-Wikipedia tiene una imagen libre (p. ej. un póster antiguo de dominio público), se
-muestra esa. El campo `referente` es un dato curioso que sale detrás de la tarjeta.
+Casi todos los pósteres tienen derechos de autor, así que cada película busca una
+foto libre en este orden: la imagen del artículo de la película (si es libre, como
+algunos pósteres antiguos de dominio público), la del `referente` (lugar de rodaje),
+la de su protagonista y la de su director. La tarjeta dice qué se ve en la foto.
+Si no hay ninguna, se ve un cartel con el título en los colores de su género.
+
+## Colección y niveles
+
+Cada acierto en la Trivia da la tarjeta de esa persona o película (pestaña
+🃏 Colección). La rareza depende del nivel de la ficha: común (1), rara (2) y
+legendaria (3). Medio y Difícil empiezan bloqueados: se abren acertando 7 de 10 en
+la Trivia del nivel anterior.
 
 ## App instalable y sin conexión
 

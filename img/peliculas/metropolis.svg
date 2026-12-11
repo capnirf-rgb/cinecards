@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#0f0d0a"/></linearGradient></defs>
-<rect width="400" height="300" fill="url(#f)"/>
-<g fill="#4a4234"><rect x="20" y="120" width="50" height="180"/><rect x="330" y="110" width="50" height="190"/></g>
-<g fill="#6b5f48"><path d="M160 300 L170 60 L200 20 L230 60 L240 300z"/><rect x="80" y="160" width="60" height="140"/><rect x="260" y="150" width="60" height="150"/></g>
-<g stroke="#c9a227" stroke-width="2" fill="none"><path d="M200 20 V300 M175 80 H225 M172 130 H228 M170 180 H230"/><path d="M0 100 L400 90"/><path d="M0 140 L400 130"/></g>
-<g transform="translate(200 255)" fill="#c9a227"><circle r="34"/><g fill="#2a2620"><circle r="14"/></g><rect x="-6" y="-44" width="12" height="14" transform="rotate(0)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(45)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(90)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(135)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(180)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(225)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(270)"/><rect x="-6" y="-44" width="12" height="14" transform="rotate(315)"/></g>
-</svg>

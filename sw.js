@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v14";
+const VERSION = "v15";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -28,49 +28,6 @@ const ARCHIVOS_APP = [
   "icons/icono-192.png",
   "icons/icono-512.png",
   "icons/apple-touch-icon.png",
-  "img/peliculas/tiburon.svg",
-  "img/peliculas/titanic.svg",
-  "img/peliculas/forrestgump.svg",
-  "img/peliculas/jurassicpark.svg",
-  "img/peliculas/psicosis.svg",
-  "img/peliculas/origen.svg",
-  "img/peliculas/desayuno.svg",
-  "img/peliculas/laberinto.svg",
-  "img/peliculas/parasitos.svg",
-  "img/peliculas/sietesamurais.svg",
-  "img/peliculas/dolcevita.svg",
-  "img/peliculas/volver.svg",
-  "img/peliculas/secreto.svg",
-  "img/peliculas/noespais.svg",
-  "img/peliculas/septimosello.svg",
-  "img/peliculas/roma.svg",
-  "img/peliculas/stalker.svg",
-  "img/peliculas/cleo.svg",
-  "img/peliculas/persona.svg",
-  "img/peliculas/toystory.svg",
-  "img/peliculas/reyleon.svg",
-  "img/peliculas/chihiro.svg",
-  "img/peliculas/totoro.svg",
-  "img/peliculas/resplandor.svg",
-  "img/peliculas/exorcista.svg",
-  "img/peliculas/nosferatu.svg",
-  "img/peliculas/alien.svg",
-  "img/peliculas/odisea.svg",
-  "img/peliculas/regreso.svg",
-  "img/peliculas/matrix.svg",
-  "img/peliculas/metropolis.svg",
-  "img/peliculas/arca.svg",
-  "img/peliculas/madmax.svg",
-  "img/peliculas/tiempos.svg",
-  "img/peliculas/faldas.svg",
-  "img/peliculas/amelie.svg",
-  "img/peliculas/casablanca.svg",
-  "img/peliculas/cantando.svg",
-  "img/peliculas/lalaland.svg",
-  "img/peliculas/padrino.svg",
-  "img/peliculas/pulp.svg",
-  "img/peliculas/ciudaddedios.svg",
-  "img/peliculas/buenofeomalo.svg",
 ];
 
 self.addEventListener("install", (evento) => {

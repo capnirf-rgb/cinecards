@@ -63,13 +63,31 @@ function tarjetaPersona(p) {
   return tarjeta;
 }
 
+// Colores del cartel según el primer género de la película.
+const COLOR_GENERO = {
+  "Terror": ["#3b0d12", "#8e1b24"], "Suspense": ["#14202e", "#2f4f6f"], "Crimen": ["#1c1c1c", "#5a3b1e"],
+  "Ciencia ficción": ["#0b1a3a", "#1f6f8b"], "Fantasía": ["#2a1145", "#7a3fa0"], "Animación": ["#0f3b5c", "#e0874b"],
+  "Stop motion": ["#3a2414", "#b4683a"], "Comedia": ["#4a2d05", "#e0a32e"], "Romance": ["#3d0f2a", "#c2477a"],
+  "Drama": ["#1d1a2e", "#55407a"], "Musical": ["#3b0f3f", "#d8579b"], "Aventura": ["#13361f", "#4f9a4a"],
+  "Western": ["#3d2410", "#b07a3c"], "Culto": ["#2b0f2f", "#e0492f"], "Independiente": ["#10302d", "#3fa38f"],
+};
+
+// Busca la página de Wikipedia de una persona: la de su ficha si la tenemos, si no su nombre.
+function wikiDe(nombre) {
+  const ficha = [...estado.datos.actores, ...estado.datos.directores].find((p) => p.nombre === nombre);
+  return ficha?.wiki ?? nombre.replace(/ /g, "_");
+}
+
 function tarjetaPelicula(f) {
-  // Cada película tiene un dibujo original (img/peliculas/<id>.svg). Si su artículo de
-  // Wikipedia tiene una imagen libre (p. ej. un póster antiguo de dominio público), se usa esa.
+  // Sin dibujos: mientras busca una foto libre se ve un cartel con el título.
+  const [c1, c2] = COLOR_GENERO[(f.generos ?? [])[0]] ?? ["#1d1a2e", "#55407a"];
   const frente = `
-    <div class="foto-hueco con-foto dibujo"><img src="img/peliculas/${f.id}.svg" alt="Dibujo de ${f.titulo}"></div>
-    <h3>${f.titulo}</h3>
-    <p class="credito dibujo-credito">✏️ Ilustración original de CineCards</p>`;
+    <div class="foto-hueco cartel" style="--c1:${c1};--c2:${c2}">
+      <span class="cartel-anio">${f.anio}</span>
+      <span class="cartel-titulo">${f.titulo}</span>
+      <span class="cartel-genero">${(f.generos ?? []).slice(0, 2).join(" · ")}</span>
+    </div>
+    <h3>${f.titulo}</h3>`;
   const trasera = `
     <h3>${f.titulo} (${f.anio})</h3>
     <p class="dato"><strong>Dirección:</strong> ${f.director}</p>
@@ -78,9 +96,15 @@ function tarjetaPelicula(f) {
     <p class="dato"><strong>Género:</strong> ${(f.generos ?? []).join(", ")}</p>
     ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
   const tarjeta = crearTarjeta(frente, trasera);
-  ponerFoto(tarjeta, [{ wiki: f.wiki, alt: `Imagen de ${f.titulo}` }]).then((puesta) => {
-    if (puesta) tarjeta.querySelector(".dibujo-credito")?.remove();
-  });
+  // Fotos con licencia libre, en este orden: la de la película (pósters antiguos de dominio
+  // público), el lugar donde se rodó, su protagonista y su director. Cada una dice qué es.
+  const protagonista = f.protagonistas[0];
+  ponerFoto(tarjeta, [
+    { wiki: f.wiki, alt: `Imagen de ${f.titulo}` },
+    f.referente && { wiki: f.referente.wiki, alt: f.referente.texto, pie: `📍 ${f.referente.texto}` },
+    protagonista && { wiki: wikiDe(protagonista), alt: `Foto de ${protagonista}`, pie: `⭐ ${protagonista}, protagonista` },
+    { wiki: wikiDe(f.director), alt: `Foto de ${f.director}`, pie: `🎬 ${f.director}, dirección` },
+  ]);
   return tarjeta;
 }
 
