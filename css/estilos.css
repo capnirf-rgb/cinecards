@@ -273,3 +273,7 @@ header { position: relative; }
   .foto-hueco.cartel { height: 150px; padding: .6rem; }
   .cartel-titulo { font-size: 1rem; }
 }
+
+/* ---------- Novedades ---------- */
+.novedades-lista { padding-left: 1.1rem; margin: .4rem 0 0; line-height: 1.6; }
+.novedades-version { font-size: .85rem; }

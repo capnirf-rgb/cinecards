@@ -4,7 +4,7 @@
   "short_name": "CineCards",
   "description": "Aprende quién es quién en el cine: tarjetas de directores, actores y películas, y una trivia.",
   "lang": "es",
-  "start_url": "./",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

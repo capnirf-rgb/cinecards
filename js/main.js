@@ -3,7 +3,7 @@ import { iniciarQuiz } from "./quiz.js";
 import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
-import { prepararComentarios } from "./comentarios.js";
+import { prepararComentarios, VERSION_APP, NOVEDADES } from "./comentarios.js";
 
 async function cargarDatos() {
   const respuesta = await fetch("data/cinecards.json");
@@ -317,7 +317,25 @@ function elegirNivel(datos, nivel) {
 function prepararInstalacion() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
-      .then((registro) => registro.update())
+      .then((registro) => {
+        registro.update();
+        // La app instalada casi nunca se cierra del todo: al volver a ella, buscamos versión nueva.
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") registro.update().catch(() => {});
+        });
+        // Tocar el número de versión de abajo busca actualizaciones a mano.
+        const version = document.getElementById("version");
+        version.style.cursor = "pointer";
+        version.title = "Buscar actualización";
+        version.addEventListener("click", () => {
+          avisar("🔎 Buscando actualización…");
+          registro.update()
+            .then(() => setTimeout(() => {
+              if (!registro.installing && !registro.waiting) avisar(`✅ Ya tienes la última versión (${VERSION_APP})`);
+            }, 2500))
+            .catch(() => avisar("📵 Sin conexión: inténtalo con internet"));
+        });
+      })
       .catch(() => { /* sin service worker, la app sigue funcionando */ });
     // Cuando llega una versión nueva de la app, recargamos una vez para enseñarla.
     const habiaVersion = Boolean(navigator.serviceWorker.controller);
@@ -325,7 +343,8 @@ function prepararInstalacion() {
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!habiaVersion || recargada) return;
       recargada = true;
-      location.reload();
+      avisar("✨ Llegó una versión nueva de CineCards. Cargando…");
+      setTimeout(() => location.reload(), 1200);
     });
   }
   // Android/Chrome avisan cuando la app se puede instalar: entonces enseñamos el botón.
@@ -346,8 +365,28 @@ function prepararInstalacion() {
   window.addEventListener("appinstalled", () => { boton.hidden = true; });
 }
 
+// ---------- Aviso de novedades ----------
+// Si la última vez se usó otra versión, contamos qué hay de nuevo (una sola vez).
+function contarNovedades() {
+  const CLAVE = "cinecards:version-vista";
+  const anterior = localStorage.getItem(CLAVE);
+  localStorage.setItem(CLAVE, VERSION_APP);
+  if (!anterior || anterior === VERSION_APP) return;
+  const ventana = document.getElementById("novedades");
+  ventana.querySelector(".novedades-version").textContent = `Versión ${VERSION_APP}`;
+  ventana.querySelector("ul").replaceChildren(...NOVEDADES.map((texto) => {
+    const li = document.createElement("li");
+    li.textContent = texto;
+    return li;
+  }));
+  ventana.querySelector(".boton").addEventListener("click", () => ventana.close(), { once: true });
+  ventana.showModal();
+  sonar("record");
+}
+
 // ---------- Arranque ----------
 activarPestanas();
+contarNovedades();
 prepararInstalacion();
 prepararSonido();
 prepararComentarios();

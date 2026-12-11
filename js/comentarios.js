@@ -2,7 +2,16 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v17";
+export const VERSION_APP = "v18";
+
+// Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
+export const NOVEDADES = [
+  "🔔 Ahora te avisamos cuando la app se actualiza",
+  "🃏 Colección de tarjetas: gánalas acertando en la Trivia",
+  "🔓 Medio y Difícil se desbloquean acertando 7 de 10",
+  "🎬 Cine de culto, independiente y stop motion",
+  "🖼️ Las películas muestran imágenes de su historia",
+];
 
 const TEMAS = ["🐞 Algo no funciona", "💡 Idea nueva", "🎬 Falta una persona o película", "🎨 Diseño o sonidos", "💬 Otro"];
 

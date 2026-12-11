@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v17";
+const VERSION = "v18";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -69,9 +69,16 @@ async function copiaYActualiza(evento) {
   const cache = await caches.open(CACHE_APP);
   // Se pide por la dirección (peticion.url): el navegador no deja cambiar opciones
   // de la petición de la página principal, y fallaría en silencio.
-  const deRed = fetch(peticion.url, { cache: "no-cache" })
+  // La página principal siempre se pide como index.html: algunos servidores (como
+  // raw.githack) no saben qué mostrar si se pide solo la carpeta.
+  const esPagina = peticion.mode === "navigate";
+  const direccion = esPagina && new URL(peticion.url).pathname.endsWith("/")
+    ? new URL("index.html", peticion.url).href
+    : peticion.url;
+  const deRed = fetch(direccion, { cache: "no-cache" })
     .then((respuesta) => {
-      if (respuesta.ok) evento.waitUntil(cache.put(peticion, respuesta.clone()));
+      if (!respuesta.ok) throw new Error(`respuesta ${respuesta.status}`);
+      evento.waitUntil(cache.put(esPagina ? "index.html" : peticion, respuesta.clone()));
       return respuesta;
     });
   const guardada = () => cache.match(peticion, { ignoreSearch: true })
@@ -81,6 +88,7 @@ async function copiaYActualiza(evento) {
   try {
     const ganador = await Promise.race([deRed, espera.then(() => null)]);
     if (ganador) return ganador;
+    deRed.catch(() => {}); // si luego falla, que no salga un error suelto
     return (await guardada()) ?? (await deRed); // red lenta: la copia si existe, si no seguimos esperando
   } catch {
     return (await guardada()) ?? Response.error(); // sin internet
