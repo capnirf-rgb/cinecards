@@ -72,12 +72,6 @@ const COLOR_GENERO = {
   "Western": ["#3d2410", "#b07a3c"], "Culto": ["#2b0f2f", "#e0492f"], "Independiente": ["#10302d", "#3fa38f"],
 };
 
-// Busca la página de Wikipedia de una persona: la de su ficha si la tenemos, si no su nombre.
-function wikiDe(nombre) {
-  const ficha = [...estado.datos.actores, ...estado.datos.directores].find((p) => p.nombre === nombre);
-  return ficha?.wiki ?? nombre.replace(/ /g, "_");
-}
-
 function tarjetaPelicula(f) {
   // Sin dibujos: mientras busca una foto libre se ve un cartel con el título.
   const [c1, c2] = COLOR_GENERO[(f.generos ?? [])[0]] ?? ["#1d1a2e", "#55407a"];
@@ -97,13 +91,12 @@ function tarjetaPelicula(f) {
     ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
   const tarjeta = crearTarjeta(frente, trasera);
   // Fotos con licencia libre, en este orden: la de la película (pósters antiguos de dominio
-  // público), el lugar donde se rodó, su protagonista y su director. Cada una dice qué es.
-  const protagonista = f.protagonistas[0];
+  // público), una imagen de algo de su historia (un dinosaurio, una pelea…) y el lugar
+  // donde se rodó. Nunca caras de actores. La tarjeta dice qué se ve.
   ponerFoto(tarjeta, [
     { wiki: f.wiki, alt: `Imagen de ${f.titulo}` },
+    f.tema && { wiki: f.tema.wiki, alt: f.tema.texto, pie: `🖼️ Imagen ilustrativa: ${f.tema.texto}` },
     f.referente && { wiki: f.referente.wiki, alt: f.referente.texto, pie: `📍 ${f.referente.texto}` },
-    protagonista && { wiki: wikiDe(protagonista), alt: `Foto de ${protagonista}`, pie: `⭐ ${protagonista}, protagonista` },
-    { wiki: wikiDe(f.director), alt: `Foto de ${f.director}`, pie: `🎬 ${f.director}, dirección` },
   ]);
   return tarjeta;
 }

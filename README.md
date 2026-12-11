@@ -68,8 +68,9 @@ Sin conexión, la tarjeta muestra la bandera en lugar de la foto.
 
 Casi todos los pósteres tienen derechos de autor, así que cada película busca una
 foto libre en este orden: la imagen del artículo de la película (si es libre, como
-algunos pósteres antiguos de dominio público), la del `referente` (lugar de rodaje),
-la de su protagonista y la de su director. La tarjeta dice qué se ve en la foto.
+algunos pósteres antiguos de dominio público), la del `tema` (algo de su historia:
+un dinosaurio, una pelea…) y la del `referente` (lugar de rodaje). Nunca caras de
+actores. La tarjeta dice qué se ve en la foto.
 Si no hay ninguna, se ve un cartel con el título en los colores de su género.
 
 ## Colección y niveles
