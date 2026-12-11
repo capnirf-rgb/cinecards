@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v41";
+const VERSION = "v42";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -27,6 +27,8 @@ const ARCHIVOS_APP = [
   "img/peliculas/alien.jpg",
   "img/peliculas/arca.jpg",
   "img/peliculas/bladerunner.jpg",
+  "img/peliculas/cantando.jpg",
+  "img/peliculas/casablanca.jpg",
   "img/peliculas/cazafantasmas.jpg",
   "img/peliculas/chihiro.jpg",
   "img/peliculas/clubpelea.jpg",
@@ -36,14 +38,17 @@ const ARCHIVOS_APP = [
   "img/peliculas/et.jpg",
   "img/peliculas/exorcista.jpg",
   "img/peliculas/extranomundo.jpg",
+  "img/peliculas/faldas.jpg",
   "img/peliculas/forrestgump.jpg",
   "img/peliculas/huye.jpg",
   "img/peliculas/jurassicpark.jpg",
   "img/peliculas/killbill.jpg",
   "img/peliculas/laberinto.jpg",
   "img/peliculas/lalaland.jpg",
+  "img/peliculas/madmax.jpg",
   "img/peliculas/matrix.jpg",
   "img/peliculas/noespais.jpg",
+  "img/peliculas/odisea.jpg",
   "img/peliculas/origen.jpg",
   "img/peliculas/padrino.jpg",
   "img/peliculas/parasitos.jpg",
@@ -56,9 +61,11 @@ const ARCHIVOS_APP = [
   "img/peliculas/rocky.jpg",
   "img/peliculas/scarface.jpg",
   "img/peliculas/secreto.jpg",
+  "img/peliculas/sexto.jpg",
   "img/peliculas/sietesamurais.jpg",
   "img/peliculas/starwars.jpg",
   "img/peliculas/tiburon.jpg",
+  "img/peliculas/tiempos.jpg",
   "img/peliculas/titanic.jpg",
   "img/peliculas/todoentodas.jpg",
   "img/peliculas/totoro.jpg",

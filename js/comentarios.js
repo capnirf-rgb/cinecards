@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v41";
+export const VERSION_APP = "v42";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎨 Imágenes nuevas para La La Land, 2001, Mad Max, Tiempos modernos, Con faldas y a lo loco, Sexto sentido, Casablanca y Cantando bajo la lluvia",
   "🎨 Imágenes nuevas para Alien, El exorcista, El viaje de Chihiro y Mi vecino Totoro",
   "🎨 Imagen ajustada: El resplandor, ahora con el laberinto nevado",
   "🎨 Imágenes nuevas para El secreto de sus ojos y No es país para viejos",
