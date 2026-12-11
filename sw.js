@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v20";
+const VERSION = "v21";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -26,17 +26,22 @@ const ARCHIVOS_APP = [
   "data/cinecards.json",
   "img/peliculas/arca.jpg",
   "img/peliculas/bladerunner.jpg",
+  "img/peliculas/cazafantasmas.jpg",
   "img/peliculas/clubpelea.jpg",
   "img/peliculas/coraline.jpg",
   "img/peliculas/extranomundo.jpg",
   "img/peliculas/forrestgump.jpg",
   "img/peliculas/jurassicpark.jpg",
   "img/peliculas/killbill.jpg",
+  "img/peliculas/laberinto.jpg",
+  "img/peliculas/lalaland.jpg",
   "img/peliculas/matrix.jpg",
   "img/peliculas/origen.jpg",
   "img/peliculas/padrino.jpg",
   "img/peliculas/pollitos.jpg",
+  "img/peliculas/psicosis.jpg",
   "img/peliculas/regreso.jpg",
+  "img/peliculas/resplandor.jpg",
   "img/peliculas/titanic.jpg",
   "img/peliculas/toystory.jpg",
   "icons/icono.svg",
