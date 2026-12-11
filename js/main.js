@@ -267,7 +267,7 @@ function dibujarTarjetas(datos, nivel) {
 
 // ---------- Nivel y marcador ----------
 function pintarMarcador(progreso) {
-  document.getElementById("marcador").textContent = `🏅 ${progreso.puntosTotales} pts`;
+  document.getElementById("marcador").textContent = `🪙 ${progreso.puntosTotales}`;
 }
 
 function pintarNiveles(nivel) {
@@ -286,7 +286,7 @@ function pintarNiveles(nivel) {
 function aplicarNivel(datos, nivel) {
   pintarNiveles(nivel);
   dibujarTarjetas(datos, nivel);
-  iniciarQuiz(document.getElementById("quiz"), datos, nivel, pintarMarcador, {
+  iniciarQuiz(document.getElementById("quiz"), datos, nivel, (p) => { pintarMarcador(p); pintarNiveles(nivel); }, {
     alGanarTarjeta: () => dibujarColeccion(),
     alAbrirNivel: (nuevo) => elegirNivel(datos, nuevo),
     alBorrar: () => { cambiarNivel("facil"); aplicarNivel(datos, "facil"); },

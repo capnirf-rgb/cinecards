@@ -1,11 +1,11 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos, monedasDeRonda } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
 let reloj = null; // temporizador del nivel Difícil
 
-// Comodines que se compran con los puntos acumulados.
+// Comodines que se compran con las monedas acumuladas.
 const COMODINES = {
   mitad:     { icono: "✂️", nombre: "50/50", precio: 30, ayuda: "Quita opciones incorrectas" },
   respuesta: { icono: "💡", nombre: "Respuesta", precio: 100, ayuda: "Te marca la respuesta correcta" },
@@ -117,7 +117,7 @@ const generadores = {
 };
 
 // ---------- Ronda ----------
-// config: { opciones, puntosPorAcierto, nivelMax }
+// config: { opciones, monedasPasar, monedasPerfecta, nivelMax }
 function crearRonda(datos, config) {
   const enNivel = (x) => x.nivel <= config.nivelMax;
   const filtrados = {
@@ -176,7 +176,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         <div class="quiz-cabecera">
           <span>${config.nombre} · Pregunta ${indice + 1} de ${ronda.length}</span>
           ${config.segundos ? `<span class="reloj">⏱️ ${config.segundos}s</span>` : ""}
-          <span>Puntos: ${puntos}</span>
+          <span>Aciertos: ${aciertos}</span>
         </div>
         <p class="quiz-pregunta">${p.texto}</p>
         <div class="quiz-visual">${p.visual}</div>
@@ -200,11 +200,11 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     const caja = contenedor.querySelector(".comodines");
     if (!caja) return;
     const tengo = leerProgreso().puntosTotales;
-    caja.innerHTML = `<span class="comodines-saldo">🏅 Tienes ${tengo} pts para comodines</span>`;
+    caja.innerHTML = `<span class="comodines-saldo">🪙 Tienes ${tengo} monedas para comodines</span>`;
     for (const [clave, c] of Object.entries(COMODINES)) {
       const boton = document.createElement("button");
       boton.className = "comodin";
-      boton.innerHTML = `${c.icono} ${c.nombre} <small>${c.precio} pts</small>`;
+      boton.innerHTML = `${c.icono} ${c.nombre} <small>🪙 ${c.precio}</small>`;
       boton.title = c.ayuda;
       boton.disabled = usados.has(clave) || tengo < c.precio;
       boton.addEventListener("click", () => usarComodin(clave));
@@ -256,7 +256,6 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     sonar(acierto ? "acierto" : "fallo");
     if (acierto) {
       aciertos++;
-      puntos += config.puntosPorAcierto;
     }
     contenedor.querySelectorAll(".opcion").forEach((b) => {
       b.disabled = true;
@@ -279,6 +278,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
   }
 
   function mostrarResultado() {
+    puntos = monedasDeRonda(nivel, aciertos, ronda.length);
     const { progreso, esRecord, nivelNuevo } = registrarRonda(nivel, puntos, aciertos);
     alCambiarPuntos(progreso);
     sonar(esRecord || nivelNuevo ? "record" : "final");
@@ -304,19 +304,23 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
         mensajeTarjetas = `<p class="tarjeta-ganada">🏆 ¡Ronda perfecta! Ya tienes todos los premios disponibles; pronto llegan más.</p>`;
       }
     } else {
-      mensajeTarjetas = `<p class="pista-nivel">🃏 Haz una ronda perfecta (${ronda.length} de ${ronda.length}) para ganar una tarjeta de colección.</p>`;
+      mensajeTarjetas = `<p class="pista-nivel">🃏 Con ${ronda.length} de ${ronda.length} ganas 🪙 ${config.monedasPerfecta} y una tarjeta de colección.</p>`;
     }
-    const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>${progreso.mejorRonda[clave]} pts</td></tr>`;
+    const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>🪙 ${progreso.mejorRonda[clave]}</td></tr>`;
     contenedor.innerHTML = `
       <div class="quiz-caja resultado">
         <p>¡Ronda terminada! (${config.nombre})</p>
         <p class="grande">${aciertos} / ${ronda.length}</p>
-        <p>Has sumado <strong>${puntos}</strong> puntos.</p>
+        ${aciertos === ronda.length
+          ? `<p class="record">🪙 ¡Ganaste <strong>${puntos}</strong> monedas por ronda perfecta!</p>`
+          : aciertos >= ACIERTOS_PARA_SUBIR
+            ? `<p>✅ ¡Pasaste! Ganaste <strong>🪙 ${puntos}</strong> monedas.</p>`
+            : `<p>❌ No pasaste: necesitas ${ACIERTOS_PARA_SUBIR} de ${ronda.length} para ganar monedas.</p>`}
         ${esRecord ? `<p class="record">🏆 ¡Nuevo récord en ${config.nombre}!</p>` : ""}
         ${mensajeTarjetas}
         ${mensajeNivel}
         <table class="tabla-progreso">
-          <tr><td>Puntos totales</td><td>${progreso.puntosTotales} pts</td></tr>
+          <tr><td>Monedas</td><td>🪙 ${progreso.puntosTotales}</td></tr>
           <tr><td>Rondas jugadas</td><td>${progreso.rondasJugadas}</td></tr>
           ${Object.keys(NIVELES).map(fila).join("")}
         </table>
@@ -326,7 +330,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     contenedor.querySelector(".otra-vez").addEventListener("click", empezar);
     contenedor.querySelector(".ir-nivel")?.addEventListener("click", () => alAbrirNivel(nivelNuevo));
     contenedor.querySelector(".enlace").addEventListener("click", () => {
-      if (!confirm("¿Seguro que quieres borrar tus puntos, tu colección y los niveles abiertos?")) return;
+      if (!confirm("¿Seguro que quieres borrar tus monedas, tu colección y los niveles abiertos?")) return;
       borrarProgreso();
       alCambiarPuntos(leerProgreso());
       alBorrar();

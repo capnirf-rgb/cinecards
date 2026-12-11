@@ -4,9 +4,9 @@
 const CLAVE = "cinecards:progreso";
 
 export const NIVELES = {
-  facil:   { nombre: "Fácil",   nivelMax: 1, opciones: 3, puntosPorAcierto: 10, segundos: null },
-  medio:   { nombre: "Medio",   nivelMax: 2, opciones: 4, puntosPorAcierto: 20, segundos: null },
-  dificil: { nombre: "Difícil", nivelMax: 3, opciones: 4, puntosPorAcierto: 30, segundos: 15 },
+  facil:   { nombre: "Fácil",   nivelMax: 1, opciones: 3, monedasPasar: 50,  monedasPerfecta: 100, segundos: null },
+  medio:   { nombre: "Medio",   nivelMax: 2, opciones: 4, monedasPasar: 100, monedasPerfecta: 200, segundos: null },
+  dificil: { nombre: "Difícil", nivelMax: 3, opciones: 4, monedasPasar: 150, monedasPerfecta: 300, segundos: 15 },
 };
 
 // Para abrir el siguiente nivel hay que acertar al menos esto en una ronda del nivel anterior.
@@ -99,7 +99,15 @@ export function registrarRonda(nivel, puntos, aciertos) {
   return { progreso, esRecord, nivelNuevo };
 }
 
-// Gasta puntos del total (para comprar comodines). Devuelve el progreso o null si no alcanzan.
+// Monedas que da una ronda: nada si no pasa (menos de 7), menos si pasa, el doble si es perfecta.
+export function monedasDeRonda(nivel, aciertos, total) {
+  const n = NIVELES[nivel];
+  if (aciertos >= total) return n.monedasPerfecta;
+  if (aciertos >= ACIERTOS_PARA_SUBIR) return n.monedasPasar;
+  return 0;
+}
+
+// Gasta monedas del total (para comprar comodines). Devuelve el progreso o null si no alcanzan.
 export function gastarPuntos(cantidad) {
   const progreso = leerProgreso();
   if (progreso.puntosTotales < cantidad) return null;
