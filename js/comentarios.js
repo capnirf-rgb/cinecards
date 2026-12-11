@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v35";
+export const VERSION_APP = "v36";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎨 Imágenes nuevas para El secreto de sus ojos y No es país para viejos",
   "🧸 Trivia renovada: adivina la película por sus objetos en 3D o por su imagen",
   "🎨 Imágenes nuevas para E.T., Parásitos, Los siete samuráis, La dolce vita, Volver y El laberinto del fauno",
   "🎨 Imágenes nuevas para Star Wars, El rey león, Rocky y Desayuno con diamantes",
