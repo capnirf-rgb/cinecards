@@ -2,11 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v39";
+export const VERSION_APP = "v40";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
-  "🎨 Imágenes nuevas para El viaje de Chihiro y Mi vecino Totoro",
+  "🎨 Imágenes nuevas para El exorcista, El viaje de Chihiro y Mi vecino Totoro",
   "🎨 Imagen ajustada: El resplandor, ahora con el laberinto nevado",
   "🎨 Imágenes nuevas para El secreto de sus ojos y No es país para viejos",
   "🧸 Trivia renovada: adivina la película por sus objetos en 3D o por su imagen",
