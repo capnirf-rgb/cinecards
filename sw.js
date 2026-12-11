@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v53";
+const VERSION = "v54";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -30,6 +30,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/arca.jpg",
   "img/peliculas/avatar.jpg",
   "img/peliculas/batman.jpg",
+  "img/peliculas/beetlejuice.jpg",
   "img/peliculas/bladerunner.jpg",
   "img/peliculas/brujablair.jpg",
   "img/peliculas/buenofeomalo.jpg",
@@ -73,6 +74,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/psicosis.jpg",
   "img/peliculas/pulp.jpg",
   "img/peliculas/regreso.jpg",
+  "img/peliculas/relatos.jpg",
   "img/peliculas/resplandor.jpg",
   "img/peliculas/reyleon.jpg",
   "img/peliculas/rocky.jpg",
@@ -80,6 +82,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/scarface.jpg",
   "img/peliculas/secreto.jpg",
   "img/peliculas/senorzorro.jpg",
+  "img/peliculas/shrek.jpg",
   "img/peliculas/sietesamurais.jpg",
   "img/peliculas/starwars.jpg",
   "img/peliculas/taxidriver.jpg",
@@ -95,6 +98,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/volver.jpg",
   "img/peliculas/wallacegromit.jpg",
   "img/peliculas/whiplash.jpg",
+  "img/peliculas/ytumama.jpg",
   "icons/icono.svg",
   "icons/icono-192.png",
   "icons/icono-512.png",
