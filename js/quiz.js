@@ -1,5 +1,5 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarTarjeta } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
@@ -152,14 +152,13 @@ function crearRonda(datos, config) {
 export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}, avisos = {}) {
   const { alGanarTarjeta = () => {}, alAbrirNivel = () => {}, alBorrar = () => {} } = avisos;
   const config = NIVELES[nivel];
-  let ronda, indice, puntos, aciertos, ganadas;
+  let ronda, indice, puntos, aciertos;
 
   function empezar() {
     ronda = crearRonda(datos, config);
     indice = 0;
     puntos = 0;
     aciertos = 0;
-    ganadas = [];
     mostrarPregunta();
   }
 
@@ -207,16 +206,9 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     const p = ronda[indice];
     const acierto = elegida === p.correcta;
     sonar(acierto ? "acierto" : "fallo");
-    let nueva = null;
     if (acierto) {
       aciertos++;
       puntos += config.puntosPorAcierto;
-      const [tipo, ficha] = p.ficha;
-      if (ganarTarjeta(`${tipo}:${ficha.id}`)) {
-        nueva = ficha.nombre ?? ficha.titulo;
-        ganadas.push(nueva);
-        alGanarTarjeta();
-      }
     }
     contenedor.querySelectorAll(".opcion").forEach((b) => {
       b.disabled = true;
@@ -226,13 +218,6 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     if (elegida === null) {
       const marca = contenedor.querySelector(".reloj");
       if (marca) marca.textContent = "⏱️ ¡Tiempo!";
-    }
-    if (nueva) {
-      const aviso = document.createElement("p");
-      aviso.className = "tarjeta-ganada";
-      aviso.textContent = `🃏 ¡Nueva tarjeta para tu colección: ${nueva}!`;
-      contenedor.querySelector(".quiz-caja").append(aviso);
-      setTimeout(() => sonar("record"), 350);
     }
     const siguiente = document.createElement("button");
     siguiente.className = "boton";
@@ -257,9 +242,22 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
     } else if (siguienteNivel && !progreso.abiertos.includes(siguienteNivel)) {
       mensajeNivel = `<p class="pista-nivel">🔒 Acierta ${ACIERTOS_PARA_SUBIR} de ${PREGUNTAS_POR_RONDA} para abrir el nivel ${NIVELES[siguienteNivel].nombre}.</p>`;
     }
-    const mensajeTarjetas = ganadas.length
-      ? `<p class="tarjeta-ganada">🃏 Ganaste ${ganadas.length} tarjeta${ganadas.length > 1 ? "s" : ""} nueva${ganadas.length > 1 ? "s" : ""}: ${ganadas.join(", ")}</p>`
-      : "";
+    // Premio de colección: solo con una ronda perfecta.
+    let mensajeTarjetas;
+    if (aciertos === ronda.length) {
+      const premio = ganarPremio(datos.colecciones ?? []);
+      if (premio) {
+        alGanarTarjeta();
+        mensajeTarjetas = `<p class="tarjeta-ganada">🏆 ¡Ronda perfecta! Ganaste para tu colección:</p>
+          <div class="premio-ganado"><img src="${premio.tarjeta.imagen}" alt="">
+            <p>${premio.coleccion.icono} <strong>${premio.tarjeta.titulo}</strong></p></div>
+          ${premio.abierta ? `<p class="nivel-abierto">🔓 ¡Completaste ${premio.coleccion.nombre}! Se abrió: ${premio.abierta.icono} ${premio.abierta.nombre}</p>` : ""}`;
+      } else {
+        mensajeTarjetas = `<p class="tarjeta-ganada">🏆 ¡Ronda perfecta! Ya tienes todos los premios disponibles; pronto llegan más.</p>`;
+      }
+    } else {
+      mensajeTarjetas = `<p class="pista-nivel">🃏 Haz una ronda perfecta (${ronda.length} de ${ronda.length}) para ganar una tarjeta de colección.</p>`;
+    }
     const fila = (clave) => `<tr><td>Mejor ronda ${NIVELES[clave].nombre}</td><td>${progreso.mejorRonda[clave]} pts</td></tr>`;
     contenedor.innerHTML = `
       <div class="quiz-caja resultado">

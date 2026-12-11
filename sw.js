@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v61";
+const VERSION = "v62";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -24,6 +24,37 @@ const ARCHIVOS_APP = [
   "js/sonidos.js",
   "js/comentarios.js",
   "data/cinecards.json",
+  "data/premios.json",
+  "img/posters/bellovivir.jpg",
+  "img/posters/benhur.jpg",
+  "img/posters/bonnie.jpg",
+  "img/posters/cantando.jpg",
+  "img/posters/casablanca.jpg",
+  "img/posters/desayuno.jpg",
+  "img/posters/diligencia.jpg",
+  "img/posters/faldas.jpg",
+  "img/posters/guerramundos.jpg",
+  "img/posters/halcon.jpg",
+  "img/posters/intriga.jpg",
+  "img/posters/kane.jpg",
+  "img/posters/kingkong.jpg",
+  "img/posters/lawrence.jpg",
+  "img/posters/mandamientos.jpg",
+  "img/posters/novicia.jpg",
+  "img/posters/oz.jpg",
+  "img/posters/pajaros.jpg",
+  "img/posters/psicosis.jpg",
+  "img/posters/rebelde.jpg",
+  "img/posters/solo.jpg",
+  "img/posters/tercerhombre.jpg",
+  "img/posters/tiburon.jpg",
+  "img/posters/tierra.jpg",
+  "img/posters/tranvia.jpg",
+  "img/posters/vacaciones.jpg",
+  "img/posters/ventana.jpg",
+  "img/posters/vertigo.jpg",
+  "img/posters/viento.jpg",
+  "img/posters/westside.jpg",
   "img/peliculas/alien.jpg",
   "img/peliculas/amelie.jpg",
   "img/peliculas/angelito.jpg",

@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v61";
+export const VERSION_APP = "v62";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🃏 Nueva Colección de premios: gana pósters legendarios con cada ronda perfecta (10 de 10) en la Trivia",
   "🎨 Imágenes nuevas para Frozen y Up",
   "🧽 Rápido y furioso: imagen sin logos de marcas",
   "🎨 Imágenes nuevas para Frozen, Rápido y furioso, It (Eso) y Ghost",

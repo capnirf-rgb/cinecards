@@ -19,7 +19,8 @@ const inicial = () => ({
   rondasJugadas: 0,
   mejorRonda: { facil: 0, medio: 0, dificil: 0 },
   abiertos: ["facil"],
-  coleccion: [], // claves "tipo:id" de las tarjetas ganadas, p. ej. "actores:pitt"
+  coleccion: [], // (antiguo) tarjetas de personas y películas; ya no se usa
+  premios: [], // claves "coleccion:id" de los premios ganados, p. ej. "posters:tiburon"
 });
 
 export function leerProgreso() {
@@ -43,13 +44,32 @@ export function leerProgreso() {
 export const nivelAbierto = (progreso, nivel) => progreso.abiertos.includes(nivel);
 export const nivelAnterior = (nivel) => ORDEN_NIVELES[ORDEN_NIVELES.indexOf(nivel) - 1];
 
-// Añade una tarjeta a la colección. Devuelve true si es nueva.
-export function ganarTarjeta(clave) {
+// ---------- Colecciones de premios ----------
+// Se llenan en orden: la siguiente se abre cuando la anterior está completa.
+const completa = (c, mios) => c.tarjetas.length > 0 && c.tarjetas.every((t) => mios.has(`${c.id}:${t.id}`));
+
+// Cuántas colecciones están abiertas (al menos la primera).
+export function coleccionesAbiertas(colecciones, progreso = leerProgreso()) {
+  const mios = new Set(progreso.premios);
+  let abiertas = 1;
+  while (abiertas < colecciones.length && completa(colecciones[abiertas - 1], mios)) abiertas++;
+  return abiertas;
+}
+
+// Da un premio al azar de la colección que se está llenando. Devuelve
+// { coleccion, tarjeta, abierta } (abierta = colección nueva desbloqueada) o null si no queda ninguno.
+export function ganarPremio(colecciones) {
   const progreso = leerProgreso();
-  if (progreso.coleccion.includes(clave)) return false;
-  progreso.coleccion.push(clave);
+  const mios = new Set(progreso.premios);
+  const actual = colecciones[coleccionesAbiertas(colecciones, progreso) - 1];
+  const faltan = actual.tarjetas.filter((t) => !mios.has(`${actual.id}:${t.id}`));
+  if (!faltan.length) return null;
+  const tarjeta = faltan[Math.floor(Math.random() * faltan.length)];
+  progreso.premios.push(`${actual.id}:${tarjeta.id}`);
   guardar(progreso);
-  return true;
+  const antes = colecciones.indexOf(actual) + 1;
+  const ahora = coleccionesAbiertas(colecciones, progreso);
+  return { coleccion: actual, tarjeta, abierta: ahora > antes ? colecciones[ahora - 1] : null };
 }
 
 function guardar(progreso) {

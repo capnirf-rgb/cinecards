@@ -1,14 +1,18 @@
 // Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca la trivia.
 import { iniciarQuiz } from "./quiz.js";
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior, coleccionesAbiertas } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
 import { prepararComentarios, VERSION_APP, NOVEDADES } from "./comentarios.js";
 
-async function cargarDatos() {
-  const respuesta = await fetch("data/cinecards.json");
-  if (!respuesta.ok) throw new Error("No se pudo leer data/cinecards.json");
+async function leerJSON(ruta) {
+  const respuesta = await fetch(ruta);
+  if (!respuesta.ok) throw new Error(`No se pudo leer ${ruta}`);
   return respuesta.json();
+}
+async function cargarDatos() {
+  const [datos, premios] = await Promise.all([leerJSON("data/cinecards.json"), leerJSON("data/premios.json")]);
+  return { ...datos, colecciones: premios.colecciones };
 }
 
 // ---------- Pestañas ----------
@@ -163,100 +167,86 @@ function dibujarVista(vista) {
   }));
 
   const visibles = filtroActivo[vista] ? delNivel.filter((x) => grupos(x).includes(filtroActivo[vista])) : delNivel;
-  const mias = new Set(leerProgreso().coleccion);
-  document.querySelector(`#vista-${vista} .rejilla`).replaceChildren(...visibles.map((x) => {
-    const tarjeta = crear(x);
-    if (mias.has(`${vista}:${x.id}`)) marcarGanada(tarjeta);
-    return tarjeta;
-  }));
+  document.querySelector(`#vista-${vista} .rejilla`).replaceChildren(...visibles.map(crear));
 }
 
-// ---------- Colección ----------
-// Las tarjetas se ganan acertando en la Trivia. Cada una tiene una rareza según su nivel.
-const RAREZAS = {
-  1: { nombre: "Común", clase: "comun" },
-  2: { nombre: "Rara", clase: "rara" },
-  3: { nombre: "Legendaria", clase: "legendaria" },
-};
-const TIPOS_COLECCION = [
-  ["directores", "🎬 Directores", tarjetaPersona],
-  ["actores", "⭐ Actores", tarjetaPersona],
-  ["peliculas", "🎞️ Películas", tarjetaPelicula],
-];
-let filtroColeccion = null; // null = todas
+// ---------- Colección de premios ----------
+// Los premios se ganan con rondas perfectas en la Trivia. Las colecciones se llenan
+// en orden: cuando completas una, se abre la siguiente.
+let coleccionElegida = null; // id de la colección que se está viendo
 
-function marcarGanada(tarjeta) {
-  tarjeta.classList.add("ganada");
-  const sello = document.createElement("span");
-  sello.className = "sello-ganada";
-  sello.title = "Está en tu colección";
-  sello.textContent = "🃏";
-  tarjeta.querySelector(".frontal").append(sello);
+function tarjetaPremio(c, t, numero) {
+  const frente = `
+    <div class="premio-imagen"><img src="${t.imagen}" alt="Póster de ${t.titulo}" loading="lazy"></div>
+    <h3>${t.titulo}</h3>
+    <span class="premio-numero">${c.icono} N.º ${numero}</span>`;
+  const trasera = `
+    <h3>${t.titulo} (${t.anio})</h3>
+    <p class="dato"><strong>Dirección:</strong> ${t.director}</p>
+    <p class="dato premio-dato">💡 ${t.dato}</p>
+    <p class="credito credito-atras">🖼️ Póster original: ${t.autor} · Dominio público (Wikimedia Commons)</p>`;
+  const tarjeta = crearTarjeta(frente, trasera);
+  tarjeta.classList.add("premio");
+  return tarjeta;
 }
 
-function ponerRareza(tarjeta, nivel) {
-  const rareza = RAREZAS[nivel] ?? RAREZAS[1];
-  tarjeta.classList.add("rareza", `rareza-${rareza.clase}`);
-  const etiqueta = document.createElement("span");
-  etiqueta.className = "etiqueta-rareza";
-  etiqueta.textContent = rareza.nombre;
-  tarjeta.querySelector(".frontal").prepend(etiqueta);
-}
-
-function tarjetaFaltante(nivel) {
-  const rareza = RAREZAS[nivel] ?? RAREZAS[1];
+function premioFaltante(c, numero) {
   const hueco = document.createElement("div");
-  hueco.className = `tarjeta faltante rareza rareza-${rareza.clase}`;
-  hueco.innerHTML = `<div class="faltante-cara"><span class="etiqueta-rareza">${rareza.nombre}</span>
-    <div class="faltante-signo">?</div><p>Gánala en la Trivia</p></div>`;
+  hueco.className = "tarjeta faltante premio";
+  hueco.innerHTML = `<div class="faltante-cara"><div class="faltante-signo">?</div>
+    <p>${c.icono} N.º ${numero}</p><p>Gánala con una ronda perfecta</p></div>`;
   return hueco;
 }
 
 function dibujarColeccion() {
   const vista = document.getElementById("vista-coleccion");
-  const mias = new Set(leerProgreso().coleccion);
-  const conteo = TIPOS_COLECCION.map(([tipo, texto, crear]) => {
-    const lista = estado.datos[tipo];
-    const tengo = lista.filter((x) => mias.has(`${tipo}:${x.id}`)).length;
-    return { tipo, texto, crear, lista, tengo };
-  });
-  const total = conteo.reduce((s, c) => s + c.lista.length, 0);
-  const tengo = conteo.reduce((s, c) => s + c.tengo, 0);
+  const colecciones = estado.datos.colecciones ?? [];
+  const progreso = leerProgreso();
+  const mios = new Set(progreso.premios);
+  const abiertas = coleccionesAbiertas(colecciones, progreso);
+  const tengoDe = (c) => c.tarjetas.filter((t) => mios.has(`${c.id}:${t.id}`)).length;
+  const actual = colecciones[abiertas - 1];
+  if (!coleccionElegida || colecciones.findIndex((c) => c.id === coleccionElegida) >= abiertas) coleccionElegida = actual.id;
+  const vistaCol = colecciones.find((c) => c.id === coleccionElegida);
+  const tengo = tengoDe(vistaCol);
+  const total = vistaCol.tarjetas.length;
   const porcentaje = total ? Math.round((tengo / total) * 100) : 0;
 
-  vista.querySelector(".coleccion-resumen").innerHTML = `
-    <p class="coleccion-total">Tienes <strong>${tengo}</strong> de ${total} tarjetas</p>
+  vista.querySelector(".coleccion-resumen").innerHTML = total ? `
+    <p class="coleccion-total">${vistaCol.icono} ${vistaCol.nombre}: tienes <strong>${tengo}</strong> de ${total}</p>
     <div class="barra"><div class="barra-relleno" style="width:${porcentaje}%"></div></div>
-    <p class="coleccion-ayuda">Cada acierto en la Trivia te da la tarjeta de esa persona o película.
-      Las <span class="r-rara">raras</span> salen en Medio y las <span class="r-legendaria">legendarias</span> en Difícil.</p>`;
+    <p class="coleccion-ayuda">Gana una tarjeta cada vez que hagas una <strong>ronda perfecta</strong> (10 de 10) en la Trivia.
+      Cuando completes esta colección se abre la siguiente.</p>` : `
+    <p class="coleccion-total">${vistaCol.icono} ${vistaCol.nombre}</p>
+    <p class="coleccion-ayuda">🛠️ Esta colección llega pronto. ¡Sigue jugando!</p>`;
 
   const filtros = vista.querySelector(".filtros");
-  const opciones = [[null, "Todas", `${tengo}/${total}`], ...conteo.map((c) => [c.tipo, c.texto, `${c.tengo}/${c.lista.length}`])];
-  filtros.replaceChildren(...opciones.map(([valor, texto, n]) => {
+  filtros.replaceChildren(...colecciones.map((c, i) => {
+    const abierta = i < abiertas;
     const boton = document.createElement("button");
-    boton.className = "filtro" + (valor === filtroColeccion ? " activo" : "");
-    boton.setAttribute("aria-pressed", valor === filtroColeccion);
-    boton.innerHTML = `${texto} <span class="filtro-num">${n}</span>`;
-    boton.addEventListener("click", () => { filtroColeccion = valor; dibujarColeccion(); });
+    boton.className = "filtro" + (c.id === coleccionElegida ? " activo" : "") + (abierta ? "" : " bloqueado");
+    boton.setAttribute("aria-pressed", c.id === coleccionElegida);
+    boton.innerHTML = abierta
+      ? `${c.icono} ${c.nombre} <span class="filtro-num">${tengoDe(c)}/${c.tarjetas.length || "?"}</span>`
+      : `🔒 ${c.nombre}`;
+    boton.addEventListener("click", () => {
+      if (!abierta) {
+        sonar("fallo");
+        avisar(`🔒 Completa ${colecciones[i - 1].icono} ${colecciones[i - 1].nombre} para abrir ${c.nombre}.`);
+        return;
+      }
+      sonar("toque");
+      coleccionElegida = c.id;
+      dibujarColeccion();
+    });
     return boton;
   }));
 
-  // Primero las que tienes; después los huecos de las que faltan, de común a legendaria.
-  const tarjetas = [];
-  conteo.filter((c) => !filtroColeccion || c.tipo === filtroColeccion).forEach((c) => {
-    c.lista.filter((x) => mias.has(`${c.tipo}:${x.id}`)).forEach((x) => {
-      const tarjeta = c.crear(x);
-      ponerRareza(tarjeta, x.nivel);
-      tarjetas.push(tarjeta);
-    });
-  });
-  conteo.filter((c) => !filtroColeccion || c.tipo === filtroColeccion).forEach((c) => {
-    c.lista.filter((x) => !mias.has(`${c.tipo}:${x.id}`))
-      .sort((a, b) => a.nivel - b.nivel)
-      .forEach((x) => tarjetas.push(tarjetaFaltante(x.nivel)));
-  });
-  vista.querySelector(".rejilla").replaceChildren(...tarjetas);
-  document.querySelector('.pestana[data-vista="coleccion"]').textContent = `🃏 Colección ${tengo}`;
+  // Todas en su orden: las que tienes se ven y se voltean; las demás son huecos con su número.
+  vista.querySelector(".rejilla").replaceChildren(...vistaCol.tarjetas.map((t, i) =>
+    mios.has(`${vistaCol.id}:${t.id}`) ? tarjetaPremio(vistaCol, t, i + 1) : premioFaltante(vistaCol, i + 1)));
+  const totalPremios = colecciones.reduce((s, c) => s + tengoDe(c), 0);
+  document.querySelector('.pestana[data-vista="coleccion"]').textContent = `🃏 Colección ${totalPremios}`;
 }
 
 // Mensaje corto que aparece abajo y se va solo.
