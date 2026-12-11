@@ -36,6 +36,14 @@ const imagenDe = (f) => f?.imagen
   ? `<img src="${f.imagen}" alt="Imagen de la película"${f.enfoque ? ` style="object-position:${f.enfoque}"` : ""}>`
   : "";
 
+// Los objetos de la adivinanza: cada emoji se dibuja con su ícono 3D (Fluent Emoji de
+// Microsoft, licencia MIT, en img/iconos). Si un ícono no carga, se ve el emoji normal.
+const segmentador = new Intl.Segmenter("es", { granularity: "grapheme" });
+const archivoIcono = (g) => [...g.replace(/\uFE0F/g, "")].filter((c) => c !== "\u200D")
+  .map((c) => c.codePointAt(0).toString(16)).join("-");
+const iconos = (texto) => `<div class="iconos-3d">${[...segmentador.segment(texto)].map(({ segment: g }) =>
+  `<img src="img/iconos/${archivoIcono(g)}.webp" alt="${g}" onerror="this.replaceWith(this.alt)">`).join("")}</div>`;
+
 // Cada generador recibe los datos (ya filtrados) y devuelve { texto, visual, correcta, candidatos }.
 // visual es la imagen de la película cuando la pregunta es de una película que tiene imagen; si no, nada.
 const generadores = {
@@ -87,6 +95,11 @@ const generadores = {
     const candidatos = todos.generos.filter((g) => !f.generos.includes(g));
     return { texto: `¿De qué género es «${f.titulo}» (${f.anio})?`, visual: imagenDe(f), correcta: azar(f.generos), candidatos, ficha: ["peliculas", f] };
   },
+  // Adivinanza: tres objetos que recuerdan la película.
+  objetos: ({ peliculas }, todos) => {
+    const f = azar(peliculas);
+    return { texto: "Adivina la película por sus objetos", visual: iconos(f.emojis), correcta: f.titulo, candidatos: todos.titulos, ficha: ["peliculas", f] };
+  },
   // Adivina la película por su imagen (solo las que tienen imagen creada para CineCards).
   imagen: ({ peliculas }, todos) => {
     const conImagen = peliculas.filter((x) => x.imagen);
@@ -116,8 +129,8 @@ function crearRonda(datos, config) {
     peliculas: datos.peliculas,
   };
 
-  // La pregunta de la imagen sale el doble de veces: es la más divertida.
-  const tipos = [...Object.keys(generadores), "imagen"];
+  // Las adivinanzas (imagen y objetos) salen el doble de veces: son las más divertidas.
+  const tipos = [...Object.keys(generadores), "imagen", "objetos"];
   const ronda = [];
   const vistas = new Set();
   let intentos = 0;

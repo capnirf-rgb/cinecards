@@ -95,3 +95,10 @@ sube el número de `VERSION` en ese archivo.
 
 Para instalarla hace falta abrirla desde una dirección https, por ejemplo
 GitHub Pages: Settings → Pages → Branch `main`, carpeta `/ (root)` → Save.
+
+## Íconos 3D de la Trivia
+La adivinanza "Adivina la película por sus objetos" dibuja los `emojis` de cada película con los
+íconos 3D de [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft, licencia MIT,
+copia en `img/iconos/LICENSE-fluentui-emoji.txt`). Están en `img/iconos/<código>.webp`, donde el
+código son los puntos de código del emoji en hexadecimal, unidos con "-" (sin FE0F ni ZWJ).
+Si agregas una película con un emoji nuevo, hay que agregar su ícono; si falta, se ve el emoji normal.
