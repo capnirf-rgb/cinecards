@@ -78,8 +78,7 @@ function tarjetaPelicula(f) {
   // Si la película tiene su propia imagen creada para CineCards, se usa esa.
   const frente = f.imagen ? `
     <div class="foto-hueco con-foto propia"><img src="${f.imagen}" alt="Imagen de ${f.titulo}" loading="lazy"></div>
-    <h3>${f.titulo}</h3>
-    <p class="credito">🎨 Imagen creada para CineCards</p>` : `
+    <h3>${f.titulo}</h3>` : `
     <div class="foto-hueco cartel" style="--c1:${c1};--c2:${c2}">
       <span class="cartel-anio">${f.anio}</span>
       <span class="cartel-genero">${(f.generos ?? []).slice(0, 2).join(" · ")}</span>
@@ -91,8 +90,10 @@ function tarjetaPelicula(f) {
     <p class="dato"><strong>Protagonistas:</strong> ${f.protagonistas.join(", ")}</p>
     <p class="dato"><strong>País:</strong> ${f.pais}</p>
     <p class="dato"><strong>Género:</strong> ${(f.generos ?? []).join(", ")}</p>
-    ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}`;
+    ${f.referente ? `<p class="dato referente">📍 ${f.referente.texto}</p>` : ""}
+    ${f.imagen ? `<p class="credito">🎨 Imagen creada para CineCards</p>` : ""}`;
   const tarjeta = crearTarjeta(frente, trasera);
+  tarjeta.classList.add("pelicula"); // la imagen ocupa casi toda la cara; el texto va abajo
   if (f.imagen) return tarjeta;
   // Fotos con licencia libre, en este orden: la de la película (pósters antiguos de dominio
   // público), una imagen de algo de su historia (un dinosaurio, una pelea…) y el lugar

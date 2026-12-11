@@ -281,3 +281,17 @@ header { position: relative; }
 /* Imágenes propias de las películas (16:9): se ven completas */
 .foto-hueco.con-foto.propia { height: auto; aspect-ratio: 16 / 9; }
 .foto-hueco.propia img { object-position: center; }
+
+/* Películas: la imagen ocupa todo el espacio libre y el texto queda hasta abajo */
+.tarjeta.pelicula .cara.frontal { justify-content: flex-start; gap: .3rem; }
+.tarjeta.pelicula .foto-hueco,
+.tarjeta.pelicula .foto-hueco.con-foto,
+.tarjeta.pelicula .foto-hueco.con-foto.propia { flex: 1 1 auto; min-height: 0; height: auto; aspect-ratio: auto; }
+.tarjeta.pelicula .foto-hueco.con-foto { margin-bottom: .2rem; }
+.tarjeta.pelicula .foto-hueco.cartel { width: calc(100% + 2rem); margin: -1rem -1rem .2rem; border-radius: 0; }
+@media (max-width: 520px) {
+  .tarjeta.pelicula .foto-hueco.cartel { width: calc(100% + 1.5rem); margin: -.75rem -.75rem .2rem; }
+}
+.tarjeta.pelicula .cara.frontal h3 { line-height: 1.15; }
+.tarjeta.pelicula .credito, .tarjeta.pelicula .pista { flex: none; }
+.tarjeta.pelicula .pista { font-size: .72rem; }

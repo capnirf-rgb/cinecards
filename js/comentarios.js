@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v25";
+export const VERSION_APP = "v26";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🖼️ Imágenes más grandes en las tarjetas de películas: el nombre ahora va abajo",
   "🎨 Imagen renovada para Toy Story, y nuevas para Tiburón, ¡Huye! y Todo en todas partes al mismo tiempo",
   "🔔 Ahora te avisamos cuando la app se actualiza",
   "🃏 Colección de tarjetas: gánalas acertando en la Trivia",
