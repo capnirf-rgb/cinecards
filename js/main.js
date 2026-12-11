@@ -69,7 +69,7 @@ const COLOR_GENERO = {
   "Ciencia ficción": ["#0b1a3a", "#1f6f8b"], "Fantasía": ["#2a1145", "#7a3fa0"], "Animación": ["#0f3b5c", "#e0874b"],
   "Stop motion": ["#3a2414", "#b4683a"], "Comedia": ["#4a2d05", "#e0a32e"], "Romance": ["#3d0f2a", "#c2477a"],
   "Drama": ["#1d1a2e", "#55407a"], "Musical": ["#3b0f3f", "#d8579b"], "Aventura": ["#13361f", "#4f9a4a"],
-  "Western": ["#3d2410", "#b07a3c"], "Culto": ["#2b0f2f", "#e0492f"], "Independiente": ["#10302d", "#3fa38f"],
+  "Western": ["#3d2410", "#b07a3c"], "Acción": ["#2a0f0a", "#d4572a"], "Culto": ["#2b0f2f", "#e0492f"], "Independiente": ["#10302d", "#3fa38f"],
 };
 
 function tarjetaPelicula(f) {

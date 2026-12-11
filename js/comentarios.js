@@ -2,10 +2,12 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v26";
+export const VERSION_APP = "v27";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎬 29 películas nuevas: Star Wars, Harry Potter, Shrek, Coco, Rocky, Gladiador, Batman, Mi pobre angelito… ¡y muchas más! Ahora son 101",
+  "💥 Nuevo género: Acción",
   "🖼️ Imágenes más grandes en las tarjetas de películas: el nombre ahora va abajo",
   "🎨 Imagen renovada para Toy Story, y nuevas para Tiburón, ¡Huye! y Todo en todas partes al mismo tiempo",
   "🔔 Ahora te avisamos cuando la app se actualiza",
