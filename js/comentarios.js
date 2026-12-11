@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v46";
+export const VERSION_APP = "v47";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🎨 Imágenes nuevas para Wallace & Gromit, El fantástico Sr. Zorro, La naranja mecánica, El gran Lebowski, The Rocky Horror Picture Show y Donnie Darko",
   "🎨 Imagen nueva para El cadáver de la novia",
   "🎨 Imagen nueva para El bueno, el feo y el malo",
   "🎨 Imagen corregida: el cuarto con el osito ahora está en Amélie",

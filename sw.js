@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v46";
+const VERSION = "v47";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -38,6 +38,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/coraline.jpg",
   "img/peliculas/desayuno.jpg",
   "img/peliculas/dolcevita.jpg",
+  "img/peliculas/donniedarko.jpg",
   "img/peliculas/et.jpg",
   "img/peliculas/exorcista.jpg",
   "img/peliculas/extranomundo.jpg",
@@ -48,8 +49,10 @@ const ARCHIVOS_APP = [
   "img/peliculas/killbill.jpg",
   "img/peliculas/laberinto.jpg",
   "img/peliculas/lalaland.jpg",
+  "img/peliculas/lebowski.jpg",
   "img/peliculas/madmax.jpg",
   "img/peliculas/matrix.jpg",
+  "img/peliculas/naranja.jpg",
   "img/peliculas/noespais.jpg",
   "img/peliculas/odisea.jpg",
   "img/peliculas/origen.jpg",
@@ -62,8 +65,10 @@ const ARCHIVOS_APP = [
   "img/peliculas/resplandor.jpg",
   "img/peliculas/reyleon.jpg",
   "img/peliculas/rocky.jpg",
+  "img/peliculas/rockyhorror.jpg",
   "img/peliculas/scarface.jpg",
   "img/peliculas/secreto.jpg",
+  "img/peliculas/senorzorro.jpg",
   "img/peliculas/sietesamurais.jpg",
   "img/peliculas/starwars.jpg",
   "img/peliculas/tiburon.jpg",
@@ -73,6 +78,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/totoro.jpg",
   "img/peliculas/toystory.jpg",
   "img/peliculas/volver.jpg",
+  "img/peliculas/wallacegromit.jpg",
   "icons/icono.svg",
   "icons/icono-192.png",
   "icons/icono-512.png",
