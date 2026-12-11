@@ -124,6 +124,7 @@ const REGIONES = {
   "Australia": "Oceanía", "Nueva Zelanda": "Oceanía", "Sudáfrica": "África",
   "Austria": "Europa", "Suiza": "Europa",
   "Chile": "Latinoamérica", "Cuba": "Latinoamérica", "Puerto Rico": "Latinoamérica",
+  "Colombia": "Latinoamérica", "Guatemala": "Latinoamérica", "Venezuela": "Latinoamérica",
   "Senegal": "África",
 };
 const region = (persona) => REGIONES[persona.pais] ?? "Otras";

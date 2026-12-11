@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v69";
+export const VERSION_APP = "v70";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🌎 18 actores latinos nuevos: Sofía Vergara, Óscar Isaac, Eiza González, Demián Bichir, Anthony Quinn y más",
   "🎬 13 películas nuevas: El show de Truman, Pelotón, El último samurái, Al filo del mañana, Como agua para chocolate y más",
   "💡 Un solo comodín: Respuesta por 🪙 50, te marca la opción correcta",
   "🪙 Más monedas: 7 aciertos = 50, 8 = 100, 9 = 150 y 10 = 200 + tarjeta. Cada comodín cuesta 50",
