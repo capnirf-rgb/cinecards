@@ -82,7 +82,6 @@ function tarjetaPelicula(f) {
     <p class="credito">🎨 Imagen creada para CineCards</p>` : `
     <div class="foto-hueco cartel" style="--c1:${c1};--c2:${c2}">
       <span class="cartel-anio">${f.anio}</span>
-      <span class="cartel-titulo">${f.titulo}</span>
       <span class="cartel-genero">${(f.generos ?? []).slice(0, 2).join(" · ")}</span>
     </div>
     <h3>${f.titulo}</h3>`;
