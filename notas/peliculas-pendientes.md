@@ -5,7 +5,7 @@ Lista del usuario, guardada para agregar después.
 1. Lancelot, el primer caballero (First Knight, 1995)
 2. El ciempiés humano (The Human Centipede, 2009) — dudosa: muy gráfica, no taquillera
 3. El hombre elefante (The Elephant Man, 1980)
-4. La morsa — POR CONFIRMAR (¿Tusk, 2014, de Kevin Smith?)
+4. Tusk (El hombre morsa, 2014, de Kevin Smith) — no fue taquillera
 5. El contador (The Accountant, 2016)
 6. La propuesta (The Proposal, 2009)
 7. La ventana indiscreta (Rear Window, 1954)
