@@ -179,16 +179,23 @@ let coleccionElegida = null; // id de la colección que se está viendo
 
 function tarjetaPremio(c, t, numero) {
   const frente = `
-    <div class="premio-imagen"><img src="${t.imagen}" alt="Póster de ${t.titulo}" loading="lazy"></div>
+    <div class="premio-imagen"><img src="${t.imagen}" alt="${t.pelicula ? "" : "Póster de "}${t.titulo}" loading="lazy"></div>
     <h3>${t.titulo}</h3>
     <span class="premio-numero">${c.icono} N.º ${numero}</span>`;
-  const trasera = `
+  // Tarjetas con ilustración propia (casas, carros…): dicen de qué película son y dónde está.
+  const trasera = t.pelicula ? `
+    <h3>${t.titulo}</h3>
+    <p class="dato"><strong>🎬 Película:</strong> ${t.pelicula} (${t.anio})</p>
+    ${t.lugar ? `<p class="dato"><strong>📍 Dónde:</strong> ${t.lugar}</p>` : ""}
+    <p class="dato premio-dato">💡 ${t.dato}</p>
+    <p class="credito credito-atras">🖼️ Ilustración original de CineCards</p>` : `
     <h3>${t.titulo} (${t.anio})</h3>
     <p class="dato"><strong>Dirección:</strong> ${t.director}</p>
     <p class="dato premio-dato">💡 ${t.dato}</p>
     <p class="credito credito-atras">🖼️ Póster original: ${t.autor} · Dominio público (Wikimedia Commons)</p>`;
   const tarjeta = crearTarjeta(frente, trasera);
   tarjeta.classList.add("premio");
+  if (t.pelicula) tarjeta.classList.add("premio-ancho");
   return tarjeta;
 }
 

@@ -320,6 +320,7 @@ header { position: relative; }
 .tarjeta.premio .pista { flex: none; font-size: .72rem; }
 .tarjeta.premio .cara.trasera { text-align: left; align-items: stretch; }
 .tarjeta.premio .cara.trasera h3 { text-align: center; }
+.tarjeta.premio.premio-ancho .premio-imagen img { object-fit: cover; border-radius: 8px; }
 .premio-dato { background: var(--panel); border-radius: 10px; padding: .55rem .6rem; line-height: 1.35; }
 .filtro.bloqueado { opacity: .55; }
 .premio-ganado { display: flex; flex-direction: column; align-items: center; gap: .3rem; margin: .6rem auto 0; }
@@ -356,3 +357,8 @@ header { position: relative; }
 .tutorial-acciones { display: flex; justify-content: center; gap: .6rem; }
 .tutorial-acciones .boton { margin-top: .4rem; }
 .tutorial .saltar { margin-top: 0; }
+
+/* Tarjetas de premio con ilustración horizontal (casas, carros…) */
+.tarjeta.premio.premio-ancho .premio-imagen { flex: none; aspect-ratio: 16 / 9; height: auto; }
+.tarjeta.premio.premio-ancho .cara.frontal { justify-content: center; }
+.tarjeta.premio.premio-ancho .cara.trasera { overflow-y: auto; }
