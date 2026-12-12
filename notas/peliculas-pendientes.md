@@ -12,5 +12,5 @@ Lista del usuario, guardada para agregar después.
 8. La sociedad de los poetas muertos (Dead Poets Society, 1989)
 9. El nombre de la rosa (The Name of the Rose, 1986)
 10. Christine (1983)
-11. Carrie — ¿1976 o 2013?
+11. Carrie (2013, con Chloë Grace Moretz)
 12. Conan el bárbaro (Conan the Barbarian, 1982) — nota abogado: el personaje Conan es marca registrada
