@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v96";
+export const VERSION_APP = "v97";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🏨 Nueva tarjeta en Casas de película: el Hotel Overlook",
   "🏠 Nueva colección de premios: Casas de película. Toca cada tarjeta para voltearla y ver su historia",
   "📖 Nuevo botón «Cómo jugar» para ver las instrucciones cuando quieras (abajo de la página, al terminar la Trivia y con el ❓ de arriba)",
   "🔓 Cambio: ahora para abrir Medio o Difícil hay que aprobar 10 rondas (7 de 10 o más) en el nivel anterior",
