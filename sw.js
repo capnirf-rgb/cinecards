@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v88";
+const VERSION = "v89";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -60,20 +60,24 @@ const ARCHIVOS_APP = [
   "img/peliculas/extranomundo.jpg",
   "img/peliculas/faldas.jpg",
   "img/peliculas/forrestgump.jpg",
+  "img/peliculas/frankenweenie.jpg",
   "img/peliculas/frozen.jpg",
   "img/peliculas/ghost.jpg",
   "img/peliculas/gladiador.jpg",
   "img/peliculas/granhotel.jpg",
+  "img/peliculas/guerreros.jpg",
   "img/peliculas/harrypotter.jpg",
   "img/peliculas/huye.jpg",
   "img/peliculas/imperdonables.jpg",
   "img/peliculas/increibles.jpg",
   "img/peliculas/intensamente.jpg",
   "img/peliculas/interestelar.jpg",
+  "img/peliculas/isladeperros.jpg",
   "img/peliculas/it.jpg",
   "img/peliculas/juno.jpg",
   "img/peliculas/jurassicpark.jpg",
   "img/peliculas/killbill.jpg",
+  "img/peliculas/kubo.jpg",
   "img/peliculas/kungfupanda.jpg",
   "img/peliculas/laberinto.jpg",
   "img/peliculas/lalaland.jpg",
@@ -83,6 +87,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/matrix.jpg",
   "img/peliculas/missunshine.jpg",
   "img/peliculas/monsters.jpg",
+  "img/peliculas/moonlight.jpg",
   "img/peliculas/naranja.jpg",
   "img/peliculas/nemo.jpg",
   "img/peliculas/noespais.jpg",
@@ -122,6 +127,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/starwars.jpg",
   "img/peliculas/suenos.jpg",
   "img/peliculas/sully.jpg",
+  "img/peliculas/suspiria.jpg",
   "img/peliculas/taxidriver.jpg",
   "img/peliculas/terminator2.jpg",
   "img/peliculas/tiburon.jpg",
