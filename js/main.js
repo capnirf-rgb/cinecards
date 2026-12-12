@@ -1,6 +1,6 @@
 // Punto de entrada: carga los datos del JSON, dibuja las tarjetas y arranca la trivia.
 import { iniciarQuiz } from "./quiz.js";
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior, coleccionesAbiertas } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, RONDAS_PARA_SUBIR, leerProgreso, cambiarNivel, nivelAbierto, nivelAnterior, coleccionesAbiertas } from "./progreso.js";
 import { ponerFoto } from "./fotos.js";
 import { sonar, sonidoActivado, cambiarSonido } from "./sonidos.js";
 import { prepararComentarios, VERSION_APP, NOVEDADES } from "./comentarios.js";
@@ -300,7 +300,8 @@ function elegirNivel(datos, nivel) {
   if (!nivelAbierto(progreso, nivel)) {
     sonar("fallo");
     const antes = NIVELES[nivelAnterior(nivel)].nombre;
-    avisar(`🔒 Acierta ${ACIERTOS_PARA_SUBIR} de 10 en la Trivia de ${antes} para abrir ${NIVELES[nivel].nombre}.`);
+    const llevas = Math.min(progreso.aprobadas?.[nivelAnterior(nivel)] ?? 0, RONDAS_PARA_SUBIR);
+    avisar(`🔒 Aprueba ${RONDAS_PARA_SUBIR} rondas (${ACIERTOS_PARA_SUBIR} de 10 o más) en la Trivia de ${antes} para abrir ${NIVELES[nivel].nombre}. Llevas ${llevas} de ${RONDAS_PARA_SUBIR}.`);
     return;
   }
   sonar("toque");

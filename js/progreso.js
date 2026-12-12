@@ -11,6 +11,8 @@ export const NIVELES = {
 
 // Para abrir el siguiente nivel hay que acertar al menos esto en una ronda del nivel anterior.
 export const ACIERTOS_PARA_SUBIR = 7;
+// Y hay que aprobar (7 o más aciertos) esta cantidad de rondas en un nivel para abrir el siguiente.
+export const RONDAS_PARA_SUBIR = 10;
 export const ORDEN_NIVELES = ["facil", "medio", "dificil"];
 export const MONEDAS_DE_REGALO = 300; // con lo que empieza cada jugador
 
@@ -21,6 +23,7 @@ const inicial = () => ({
   rondasJugadas: 0,
   mejorRonda: { facil: 0, medio: 0, dificil: 0 },
   abiertos: ["facil"],
+  aprobadas: { facil: 0, medio: 0, dificil: 0 }, // rondas aprobadas en cada nivel
   coleccion: [], // (antiguo) tarjetas de personas y películas; ya no se usa
   premios: [], // claves "coleccion:id" de los premios ganados, p. ej. "posters:tiburon"
 });
@@ -30,6 +33,7 @@ export function leerProgreso() {
     const guardado = JSON.parse(localStorage.getItem(CLAVE));
     if (!guardado) return inicial();
     const progreso = { ...inicial(), ...guardado };
+    progreso.aprobadas = { ...inicial().aprobadas, ...guardado.aprobadas };
     // Quien jugaba antes de que existieran los niveles bloqueados conserva lo que ya usaba.
     if (!guardado.abiertos) {
       const usados = ORDEN_NIVELES.filter((n) => n === guardado.nivel || (guardado.mejorRonda?.[n] ?? 0) > 0);
@@ -99,7 +103,8 @@ export function registrarRonda(nivel, puntos, aciertos) {
   if (esRecord) progreso.mejorRonda[nivel] = puntos;
   let nivelNuevo = null;
   const siguiente = ORDEN_NIVELES[ORDEN_NIVELES.indexOf(nivel) + 1];
-  if (siguiente && aciertos >= ACIERTOS_PARA_SUBIR && !progreso.abiertos.includes(siguiente)) {
+  if (aciertos >= ACIERTOS_PARA_SUBIR) progreso.aprobadas[nivel] = (progreso.aprobadas[nivel] ?? 0) + 1;
+  if (siguiente && progreso.aprobadas[nivel] >= RONDAS_PARA_SUBIR && !progreso.abiertos.includes(siguiente)) {
     progreso.abiertos.push(siguiente);
     nivelNuevo = siguiente;
   }

@@ -1,5 +1,5 @@
 // Tutorial "Cómo jugar": sale solo la primera vez y luego desde el botón ❓.
-import { ACIERTOS_PARA_SUBIR, MONEDAS_DE_REGALO, MONEDAS_POR_ACIERTOS, COMODINES } from "./progreso.js";
+import { ACIERTOS_PARA_SUBIR, RONDAS_PARA_SUBIR, MONEDAS_DE_REGALO, MONEDAS_POR_ACIERTOS, COMODINES } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const CLAVE = "cinecards:tutorial-visto";
@@ -14,7 +14,7 @@ function pasos() {
     { icono: "🎞️", titulo: "Tarjetas de cine",
       texto: "En <strong>Películas</strong>, <strong>Actores</strong> y <strong>Directores</strong> toca una tarjeta para <strong>voltearla</strong> y ver sus datos. Usa los botones de arriba para filtrar por género o país." },
     { icono: "🎯", titulo: "La Trivia",
-      texto: `Cada ronda tiene 10 preguntas. Si aciertas <strong>${ACIERTOS_PARA_SUBIR} de 10</strong> pasas y se abre el siguiente nivel:<br>🟢 Fácil → 🟡 Medio → 🔴 Difícil (con reloj ⏱️).` },
+      texto: `Cada ronda tiene 10 preguntas. Si aciertas <strong>${ACIERTOS_PARA_SUBIR} de 10</strong> o más, apruebas la ronda. Cuando apruebas <strong>${RONDAS_PARA_SUBIR} rondas</strong> en un nivel, se abre el siguiente:<br>🟢 Fácil → 🟡 Medio → 🔴 Difícil (con reloj ⏱️).` },
     { icono: "🪙", titulo: "Monedas",
       texto: `🎁 Empiezas con <strong>🪙 ${MONEDAS_DE_REGALO} de regalo</strong>. Al terminar una ronda ganas más:
         <table class="tutorial-tabla"><tr><th>Aciertos</th><th>Monedas</th><th>Tarjeta</th></tr>

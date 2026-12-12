@@ -1,5 +1,5 @@
 // Trivia de opción múltiple. Genera preguntas a partir de los datos del JSON.
-import { NIVELES, ACIERTOS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos, monedasDeRonda, COMODINES } from "./progreso.js";
+import { NIVELES, ACIERTOS_PARA_SUBIR, RONDAS_PARA_SUBIR, leerProgreso, registrarRonda, borrarProgreso, ganarPremio, gastarPuntos, monedasDeRonda, COMODINES } from "./progreso.js";
 import { sonar } from "./sonidos.js";
 
 const PREGUNTAS_POR_RONDA = 10;
@@ -275,7 +275,8 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
       mensajeNivel = `<p class="nivel-abierto">🔓 ¡Desbloqueaste el nivel ${NIVELES[nivelNuevo].nombre}!</p>
         <button class="boton ir-nivel">Jugar en ${NIVELES[nivelNuevo].nombre} →</button>`;
     } else if (siguienteNivel && !progreso.abiertos.includes(siguienteNivel)) {
-      mensajeNivel = `<p class="pista-nivel">🔒 Acierta ${ACIERTOS_PARA_SUBIR} de ${PREGUNTAS_POR_RONDA} para abrir el nivel ${NIVELES[siguienteNivel].nombre}.</p>`;
+      const llevas = Math.min(progreso.aprobadas[nivel] ?? 0, RONDAS_PARA_SUBIR);
+      mensajeNivel = `<p class="pista-nivel">🔒 Rondas aprobadas en ${config.nombre}: <strong>${llevas} de ${RONDAS_PARA_SUBIR}</strong>. Aprueba ${RONDAS_PARA_SUBIR} rondas (${ACIERTOS_PARA_SUBIR} de ${PREGUNTAS_POR_RONDA} o más) para abrir el nivel ${NIVELES[siguienteNivel].nombre}.</p>`;
     }
     // Premio de colección: solo con una ronda perfecta.
     let mensajeTarjetas;
