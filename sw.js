@@ -7,7 +7,7 @@
 //
 // Si cambias la LISTA de archivos de abajo, sube el número de VERSION.
 
-const VERSION = "v86";
+const VERSION = "v87";
 const CACHE_APP = `cinecards-app-${VERSION}`;
 const CACHE_FOTOS = "cinecards-fotos";
 
@@ -45,6 +45,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/casablanca.jpg",
   "img/peliculas/cazafantasmas.jpg",
   "img/peliculas/chihiro.jpg",
+  "img/peliculas/ciudaddedios.jpg",
   "img/peliculas/clubpelea.jpg",
   "img/peliculas/coco.jpg",
   "img/peliculas/coraline.jpg",
@@ -62,6 +63,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/frozen.jpg",
   "img/peliculas/ghost.jpg",
   "img/peliculas/gladiador.jpg",
+  "img/peliculas/granhotel.jpg",
   "img/peliculas/harrypotter.jpg",
   "img/peliculas/huye.jpg",
   "img/peliculas/imperdonables.jpg",
@@ -89,6 +91,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/origen.jpg",
   "img/peliculas/padrino.jpg",
   "img/peliculas/parasitos.jpg",
+  "img/peliculas/paseonubes.jpg",
   "img/peliculas/peloton.jpg",
   "img/peliculas/perrosreserva.jpg",
   "img/peliculas/pinocho.jpg",
@@ -105,6 +108,7 @@ const ARCHIVOS_APP = [
   "img/peliculas/reyleon.jpg",
   "img/peliculas/rocky.jpg",
   "img/peliculas/rockyhorror.jpg",
+  "img/peliculas/roma.jpg",
   "img/peliculas/ronin.jpg",
   "img/peliculas/scarface.jpg",
   "img/peliculas/secreto.jpg",
