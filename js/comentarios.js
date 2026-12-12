@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v98";
+export const VERSION_APP = "v99";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🏚️ Nueva tarjeta en Casas de película: la mansión Addams",
   "🏰 Nueva tarjeta en Casas de película: el castillo de Chitty Chitty Bang Bang",
   "🏨 Nueva tarjeta en Casas de película: el Hotel Overlook",
   "🏠 Nueva colección de premios: Casas de película. Toca cada tarjeta para voltearla y ver su historia",
