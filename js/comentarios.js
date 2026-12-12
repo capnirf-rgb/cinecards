@@ -2,10 +2,11 @@
 // No guarda nada ni usa servidores: el mensaje sale del teléfono de quien lo escribe.
 import { sonar } from "./sonidos.js";
 
-export const VERSION_APP = "v82";
+export const VERSION_APP = "v83";
 
 // Lo que se cuenta al abrir la app después de actualizarse (lo más nuevo primero).
 export const NOVEDADES = [
+  "🖼️ Imagen nueva: Spider-Man: Un nuevo universo",
   "🖼️ Imagen nueva: Kung Fu Panda",
   "🖼️ Imagen nueva: Intensamente",
   "🖼️ Imagen nueva: Monsters, Inc.",
