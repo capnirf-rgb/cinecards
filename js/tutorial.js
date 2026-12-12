@@ -63,6 +63,10 @@ export function prepararTutorial() {
 
   const abrir = () => { paso = 0; pintar(); ventana.showModal(); };
   document.getElementById("ayuda").addEventListener("click", () => { sonar("toque"); abrir(); });
+  // Cualquier botón con la clase "abrir-tutorial" (abajo de la página, en el resultado de la Trivia...) también lo abre.
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".abrir-tutorial")) { sonar("toque"); abrir(); }
+  });
 
   // Primera vez: se abre solo. Devuelve true si se abrió.
   if (!localStorage.getItem(CLAVE)) { abrir(); return true; }

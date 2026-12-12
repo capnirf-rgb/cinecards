@@ -313,6 +313,7 @@ export function iniciarQuiz(contenedor, datos, nivel, alCambiarPuntos = () => {}
           ${Object.keys(NIVELES).map(fila).join("")}
         </table>
         <button class="boton otra-vez">Jugar otra vez</button><br>
+        <button class="boton abrir-tutorial">📖 Cómo jugar</button><br>
         <button class="enlace">Borrar mi progreso</button>
       </div>`;
     contenedor.querySelector(".otra-vez").addEventListener("click", empezar);

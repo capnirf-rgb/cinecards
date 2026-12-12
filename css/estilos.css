@@ -174,7 +174,7 @@ header { position: relative; }
 .filtro-num { opacity: 0.6; font-size: 0.78rem; }
 
 /* ---------- Sugerir mejoras ---------- */
-.sugerir { text-align: center; padding: 1.5rem 1rem 0.5rem; }
+.sugerir { text-align: center; padding: 1.5rem 1rem 0.5rem; display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
 .dialogo {
   background: var(--panel); color: var(--texto); border: 1px solid var(--panel-2);
   border-radius: var(--radio); width: min(92vw, 480px); padding: 1.2rem;
